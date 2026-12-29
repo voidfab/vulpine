@@ -1,0 +1,41 @@
+{
+  "name": "@voidfab/vulpine-vigil",
+  "version": "0.1.0",
+  "license": "MIT OR Apache-2.0",
+  "description": "Vigil, a browser client for the Vulpine voice gateway.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/voidfab/vulpine.git"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "bun check -p tsconfig.json",
+    "typecheck:tsc": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@voidfab/vulpine-protocol": "workspace:*",
+    "@voidfab/vulpine-voice-client": "workspace:*",
+    "@voidfab/vulpine-voice-ui": "workspace:*",
+    "@voidfab/vulpine-voice-ui-state": "workspace:*",
+    "effect": "4.2.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.0",
+    "@types/node": "^25.9.2",
+    "@types/react": "^19.2.15",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "@vitejs/plugin-react": "6.1.1",
+    "happy-dom": "20.14.5",
+    "typescript": "7.0.2",
+    "vite": "8.2.2"
+  }
+}

@@ -1,0 +1,359 @@
+/* Vigil frames. */
+
+.log .line.you .textCol{color:#b8d9c4}
+
+.shell{place-items:stretch;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.cframe{position:relative;width:100%;height:100%;min-height:0;container-type:size;overflow:hidden}
+.cframe button{cursor:pointer}
+
+/* ---------- portraits: every phase shows ---------- */
+.portraitScreen{position:relative;overflow:hidden;background:#010604;min-height:0;height:100%}
+.portraitArt{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:var(--portrait-filter,grayscale(1) sepia(.45) hue-rotate(70deg) saturate(1.7) brightness(.85) contrast(1.35));opacity:.72;transition:opacity .25s,filter .25s}
+.portraitScreen[data-active="true"] .portraitArt{opacity:1;filter:var(--portrait-filter-lit,grayscale(1) sepia(.5) hue-rotate(70deg) saturate(2.2) brightness(1.05) contrast(1.45))}
+.portraitScreen[data-state="thinking"][data-role="support"] .portraitArt{animation:portraitThink 1.4s steps(4) infinite}
+.portraitScreen[data-tool="running"]{box-shadow:inset 0 0 0 1px rgba(120,220,160,.45)}
+.portraitScreen[data-tool="success"]{box-shadow:inset 0 0 0 2px rgba(120,230,150,.8)}
+.portraitScreen[data-tool="error"]{box-shadow:inset 0 0 0 2px rgba(255,122,92,.9)}
+.portraitScreen[data-state="asleep"] .portraitArt,.portraitScreen[data-state="idle"] .portraitArt{opacity:.55}
+.portraitScreen[data-state="error"] .portraitArt{opacity:.35}
+/* The ASCII effects pass over the art; the art hides only while the pass draws */
+.portraitEffect{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.portraitScreen[data-effect] .portraitArt{visibility:hidden}
+/* The operator's camera in the You position; under the ASCII pass the video is the pass's source, kept decoding (opacity, not visibility) */
+.portraitFeed{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;filter:var(--portrait-filter-lit,grayscale(1) sepia(.5) hue-rotate(70deg) saturate(2.2) brightness(1.05) contrast(1.45))}
+.portraitFeed[data-mirror]{transform:scaleX(-1)}
+.portraitScreen[data-effect] .portraitFeed{opacity:0}
+.portraitBlank{width:100%;height:100%}
+/* The Live2D portrait: the model's own colors (no portrait filter), a hint line while it loads or with no model set */
+.live2dStage{position:absolute;inset:0;overflow:hidden}
+.live2dCanvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.live2dHint{position:absolute;inset:auto 6% 8% 6%;font-size:.72rem;line-height:1.25;text-align:center;opacity:.8;overflow-wrap:anywhere}
+.portraitStatic{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:.75;mix-blend-mode:screen;filter:var(--static-filter,sepia(1) hue-rotate(70deg) saturate(2) brightness(.7))}
+.portraitScreen[data-state="tuning"] .portraitStatic{opacity:.95}
+.portraitScan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 5px);mix-blend-mode:multiply}
+@keyframes portraitThink{0%,100%{opacity:.95}50%{opacity:.62}}
+/* The outgoing mouth frame dissolves over the new one (MOUTH_CROSSFADE_MS) */
+.portraitArtFade{pointer-events:none;animation:mouthCrossfade 80ms linear forwards}
+@keyframes mouthCrossfade{from{opacity:1}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.portraitArtFade{display:none}}
+/* The clip rig (a whole-body fox, smooth art): its clip is the motion, so no pixel snapping and no thinking pulse */
+.rigClipBox{position:absolute;inset:0;display:block}
+.rigStage{position:absolute;inset:0;display:block}
+.rigClip{image-rendering:auto}
+.rigAtlas{image-rendering:pixelated;filter:none}
+.rigCanvas,.rigMatrix{image-rendering:auto;filter:none}
+.portraitScreen[data-rig="clip"] .portraitArt,.portraitScreen[data-rig="atlas"] .portraitArt,.portraitScreen[data-rig="canvas"] .portraitArt,.portraitScreen[data-rig="matrix"] .portraitArt{animation:none}
+
+.softKey{border:0;background:transparent;color:inherit;font:inherit;letter-spacing:.14em;text-transform:uppercase;padding:round(.35em,var(--vg-step)) round(.6em,var(--vg-step));min-width:44px;min-height:44px}
+.softKey:hover{color:var(--key-hot,#9be7a0)}
+/* Keyboard focus draws a ring, not only the hot color (in the Transceiver the key color
+   rule below wins over the color change, so focus painted nothing there at all) */
+.softKey:focus-visible{color:var(--key-hot,#9be7a0);outline:2px solid var(--key-hot,#9be7a0);outline-offset:2px}
+.softKey.hot{color:#d8d965;animation:callBlink .8s steps(2) infinite}
+.frameCorner{position:absolute;right:0;bottom:0;display:flex;gap:var(--vg-4);font-family:"Share Tech Mono","VT323","Michroma",sans-serif;font-size:1rem;color:#4f9a63}
+@keyframes callBlink{50%{opacity:.35}}
+
+.vigilToast{position:fixed;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;margin:0;padding:var(--vg-8) var(--vg-14);background:#010503ee;border:1px solid #2a6141;color:#9be7a0;font-family:"Share Tech Mono","Michroma",monospace;font-size:.85rem;letter-spacing:.05em}
+/* With Operations open the toast sits inside the dialog, above its bottom edge (the dialog is centered,
+   min(780px,90vh) tall); with the transcript drawer open it is centered in the drawer, not across its edge */
+@media(min-width:761px){.shell:has(>.operationsOverlay)>.vigilToast{bottom:calc(max(5vh,50vh - 390px) + .75rem)}}
+.shell:has(>.transcriptDrawer)>.vigilToast{left:auto;right:min(320px,50vw);transform:translateX(50%);max-width:calc(min(640px,100vw) - 2rem)}
+
+/* ---------- 1 · RESTORED ---------- */
+.restored{display:grid;grid-template-rows:minmax(0,52%) minmax(0,1fr);gap:round(4cqh,var(--vg-step));color:#6dcc78;font-family:"Michroma","Eurostile Extended","Arial Black",sans-serif;letter-spacing:.08em;padding-block:round(3cqh,var(--vg-step)) round(5cqh,var(--vg-step))}
+.rsTop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:round(3cqw,var(--vg-step));min-height:0}
+.rsPort{margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:var(--vg-10);min-height:0}
+.rsPort .portraitScreen{aspect-ratio:5/6;max-width:100%;justify-self:center;border:2px solid #1f4a33;transition:border-color .3s,box-shadow .3s}
+.rsPort .portraitScreen[data-active="true"]{border-color:#6dcc78;box-shadow:0 0 18px #6dcc7844}
+.rsPort figcaption{text-align:center;font-size:clamp(.7rem,1.6cqw,1.1rem);color:#3f8c56;letter-spacing:.14em}
+.rsMid{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0}
+.rsMid>.rsDial{grid-row:2}.rsMid>.rsKeys{grid-row:3}
+.rsDial{position:relative;min-height:0;height:100%}
+.rsDial{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:center;gap:4%}
+.rsDial .meter{position:static;width:100%;height:84%;overflow:visible}
+.rsDial .meter .dim{fill:#15372f}.rsDial .meter .lit{fill:#6dcc78;filter:drop-shadow(0 0 1px #88e58d)}
+.rsDial .meterLabel{fill:#2f6b4a;font-family:"Michroma",sans-serif;font-size:16px;letter-spacing:.2em}
+.rsFreq{justify-self:start;display:inline-flex;align-items:center;min-height:44px;border:0;background:transparent;padding:0;color:#8fe39a;font:inherit;font-size:clamp(1.3rem,4.3cqw,3.4rem);line-height:1;letter-spacing:.04em;font-variant-numeric:tabular-nums;text-shadow:0 0 6px #6dcc7866;white-space:nowrap}
+.rsFreq:hover{filter:brightness(1.25)}
+.rsKeys{display:flex;justify-content:space-between;color:#4a9460;font-size:clamp(.625rem,1.4cqw,.95rem)}
+.rsSub{display:grid;align-content:end;justify-items:center;gap:.5rem;min-height:0;overflow:hidden;padding-inline:round(8cqw,var(--vg-step));text-align:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:600;font-size:clamp(1rem,2.2cqw,1.7rem);line-height:1.35;letter-spacing:.01em;color:#dfe9e1;text-shadow:2px 2px 0 #000}
+.rsSub p{margin:0;max-width:62ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rsSub .you{color:#9fc9aa;font-weight:400;font-style:italic}
+.rsSub .live{opacity:.8}
+.rsSub .sys{font-family:"Share Tech Mono","Michroma",monospace;font-weight:400;font-size:.8em;letter-spacing:.1em;color:#4f9a63}
+/* The call banner is the middle column's first row (RestoredFrame.tsx), wrapping inside it, never over a portrait */
+.rsCall{grid-row:1;justify-self:center;display:inline-flex;align-items:center;min-height:44px;max-width:100%;margin:0 0 .5em;padding:0;border:0;background:transparent;color:#d8d965;font:inherit;font-size:clamp(.6rem,1.25cqw,.9rem);line-height:1.35;letter-spacing:.18em;text-align:center;white-space:normal;text-wrap:balance;overflow-wrap:anywhere;animation:callBlink .8s steps(2) infinite}
+
+/* ---------- memory: portrait cards ---------- */
+.memoryGrid{grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr))}
+/* The empty line spans the card grid and reads as a hint, not five rows of display caps */
+.memoryGrid>p{grid-column:1/-1;margin:0;padding:.25rem .1rem;font-family:"Courier New",monospace;font-size:.85rem;line-height:1.45;letter-spacing:0;color:#739082}
+.memoryCard{display:grid;grid-template-rows:auto auto;gap:.45rem;padding:.5rem}
+.memoryFace{display:block;aspect-ratio:5/6;background:#010604;overflow:hidden}
+.memoryFace img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:grayscale(1) sepia(.45) hue-rotate(70deg) saturate(1.7) brightness(.85) contrast(1.35)}
+.memoryCard.active .memoryFace img,.memoryCard.selected .memoryFace img{filter:grayscale(1) sepia(.5) hue-rotate(70deg) saturate(2.2) brightness(1.05) contrast(1.45)}
+.memoryCard .memoryLine{flex-direction:column;align-items:flex-start;gap:.15rem}
+.memoryCard .memoryName{font-size:.8rem;max-width:100%}
+.memoryCard .memoryMeta{font-size:.8rem}
+/* A card's station name wraps (at its spaces; anywhere only for a word wider than the card) and is never
+   cut: "Operator: Vulpine" took 208 px of a 147 px card. Its lines are 1.25 em, not that face's 5 em line box, so two lines are
+   shorter than the one was; the name and the frequency under it are lifted by the shared helper's --display-lift so
+   their capitals sit in their lines (the overlays' rule, fonts/display.css), and the card closes up under them */
+.memoryCard .memoryName,.memoryCard .memoryMeta{line-height:1.25;position:relative;top:var(--display-lift)}
+.memoryCard .memoryName{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.memoryCard .memoryMeta{margin-top:.3rem}
+
+/* ---------- operations: the dressing room ---------- */
+.operationsModal.dressingRoom{grid-template-rows:auto auto auto minmax(0,1fr)}
+/* The overlays' type. The former display face (replaced by Michroma) set a line box five times its type, so at
+   line-height normal every overlay line was five times its type (74 px buttons, 80 px tabs, one word per 80 px line in
+   Memory's empty state), and at any line height its capitals draw below the middle of their line box. So in the
+   overlays a display-face button takes --display-drop more padding below than above, and a display-face label is lifted by
+   --display-lift. Both are the shared helper's: fonts/display.css declares them, with their derivation, and
+   styles.css imports it first. Both are em, so each follows its own element's size. The overlays name their face, so
+   the showcase (whose page sets a system face) draws them as the live page does. The floor (the Vigil section of
+   docs/frontend-interfaces.md): no text under 10 px in an overlay, no tap target under 24 px on the phone. The face is
+   not modified to fix its metrics: its license allows no derivative (see fonts/display.css). */
+.operationsModal,.memoryModal{font-family:"Michroma","Eurostile Extended","Microgramma D Extended","Arial Black","Courier New",monospace}
+.operationsModal{grid-template-columns:minmax(0,1fr);line-height:1.25}
+.operationsModal>header{gap:1rem;padding:var(--vg-10) var(--vg-20)}
+.operationsModal h2{line-height:normal}
+.operationsEyebrow,.operationsSection h3,.operationsGrid dt,.opsModel>span,.memoryModal h2{position:relative;top:var(--display-lift)}
+.memoryModal h2{line-height:1.25}
+.operationsModal button,.memoryModal header button{line-height:.625;white-space:nowrap;padding:var(--vg-4) var(--vg-12) round(calc(var(--vg-4) + var(--display-drop)),var(--vg-step))}
+.operationsModal .frameTiles button{white-space:normal;line-height:1.25}
+.operationsModal .modelDropdownButton{padding:.3rem .5rem}
+.operationsModal .modelDropdownButton>span{padding-bottom:var(--display-drop)}
+/* in the overlay's scrolling body, the model menu opens down, and on the phone the row wraps so the menu spans the section */
+.operationsModal .modelDropdownMenu{top:calc(100% + .35rem);bottom:auto}
+.operationsModal .modelDropdownSearch{font-family:"Courier New",monospace;font-size:.8rem;letter-spacing:0}
+.operationsSection h3{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem .75rem}
+.diagnosticsSection>header{flex-wrap:wrap;gap:var(--vg-10) var(--vg-12);margin-bottom:.85rem}
+.diagnosticsSection>header h3{margin:0}
+/* One line per action at every width (the longest, copy transcript verbatim, is 310 px at this face; the
+   narrowest column, Session at 1280, holds 327 px), so every action is one height */
+.operationsActions{display:flex;flex-wrap:wrap}
+.operationsActions>button{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;padding-inline:.5rem;font-size:.66rem}
+.operationsGrid dt{font-size:.7rem}
+.opsPane .operationsGrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr))}
+.operationsGrid+.operationsGrid{margin-top:.42rem}
+.operationsGrid+.operationsActions{margin-top:.5rem}
+.operationsBody{scrollbar-gutter:stable;overscroll-behavior:contain}
+.diagnosticsLog time{color:#6f8f7f}
+.diagnosticsLog code{white-space:pre-wrap;overflow-wrap:anywhere}
+/* An event name longer than its column wraps inside it, after an underscore (the shared rows mark each
+   one; a run with none breaks anywhere), instead of running into the payload or past the log's edge
+   (gateway_mic_stopped_unlinked is 188 px; the column is 167 px on a phone and 171 px at 1024) */
+.diagnosticsLog article>span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){.operationsSection{padding:.85rem 1rem}.opsModel:has(>.modelDropdown){flex-wrap:wrap}.opsModel>.modelDropdown{flex:1 1 100%;max-width:none}.operationsModal .modelDropdownMenu{width:100%}}
+@media(max-width:800px){.memoryModal header button{padding:.45rem .8rem calc(.45rem + var(--display-drop))}}
+.opsMirror{display:flex;align-items:center;gap:1rem;padding:var(--vg-8) var(--vg-20);border-bottom:1px solid #214f3d;background:#020a07}
+.opsMirrorFaces{display:flex;gap:.5rem}
+.mirrorFace{width:2.6rem;height:3.1rem;border:1px solid #1f4a33}
+.mirrorFace[data-active="true"]{border-color:#6dcc78}
+.opsMirrorCaption{margin:0;color:#8cbe9a;font-family:"Courier New",monospace;font-size:.8rem;letter-spacing:.02em}
+.opsMirrorCaption b{color:#d8d965;font-family:"VT323",monospace;font-weight:400;letter-spacing:.1em}
+.opsTabs{display:flex;gap:1px;background:#214f3d;border-bottom:1px solid #214f3d}
+.opsTabs button{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;border:0;background:#03100c;color:#739082;padding:.35rem .5rem calc(.35rem + var(--display-drop))}
+.opsTabs button.selected{background:#0a261a;color:#d8d965}
+/* On the phone each tab sizes to its word, so DIAGNOSTICS fits whole in 390 px */
+@media(max-width:760px){.opsTabs button{flex:1 1 auto;padding-inline:.35rem;font-size:.66rem}}
+.opsPanes{display:block;background:#03100c}
+/* Sections wrap in rows and the last row's sections grow to its end, so no empty cell ever shows the 1 px
+   divider color (the grid left a 733x390 block of it beside Runtime at 1280) */
+.opsPane{display:flex;flex-wrap:wrap;gap:1px;background:#214f3d}
+.opsPane>*{flex:1 1 min(100%,22rem)}
+.opsPane[hidden]{display:none}
+.opsPane .diagnosticsSection{flex-basis:100%}
+.frameTiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.5rem}
+.frameTiles button{display:grid;gap:var(--vg-4);text-align:left;text-transform:none!important;padding:var(--vg-10) var(--vg-12)!important}
+.frameTiles b{font-family:"VT323",monospace;font-weight:400;font-size:.9rem;letter-spacing:.08em;color:#bde3c4}
+.frameTiles span{font-family:"Courier New",monospace;font-size:.72rem;letter-spacing:0;color:#8aa99a;line-height:1.35}
+.frameTiles button.armed b,.frameTiles button.armed span{color:#020806}
+.moodChips{display:flex;flex-wrap:wrap;gap:var(--vg-6)}
+.opsModel{display:flex;align-items:center;gap:.7rem;margin-top:.8rem;color:#668a76;font-size:.7rem;text-transform:uppercase;letter-spacing:.14em}
+.micChoice select,.micChoice input[type="number"]{height:2.75rem;min-height:44px;background:#06160f;color:#bde3c4;border:1px solid #173b2d;font-family:"Courier New",monospace;font-size:.8rem;padding:.25rem .4rem;max-width:100%}
+.micChoice input[type="number"]{width:4.5rem}
+.opsToggle{display:flex;align-items:center;gap:.5rem;margin-top:.8rem;color:#8aa99a;font-family:"Courier New",monospace;font-size:.78rem}
+.opsToggle input[type="checkbox"]{flex:none;width:1.5rem;height:1.5rem;margin:0}
+.micLevel{height:.55rem;margin-top:.8rem;border:1px solid #173b2d;background:#020806;overflow:hidden}
+.micLevel span{display:block;height:100%;background:#4fd08a;transition:width 80ms linear}
+@media (prefers-reduced-motion:reduce){.micLevel span{transition:none}}
+.opsSummary{margin-left:auto;color:#668a76;letter-spacing:.06em}
+/* A section's "more" key (src/operations/MoreOptions.tsx) and what it holds; closed, it is one quiet
+   line that names its contents */
+.operationsModal button.opsMoreKey{display:flex;align-items:baseline;gap:.2rem;margin-top:.8rem;min-height:2rem;padding:.3rem .6rem;border-style:dashed;background:transparent;color:#8aa99a}
+.opsMoreHolds{text-transform:none;letter-spacing:.02em;color:#668a76;font-family:"Courier New",monospace}
+.opsMore[hidden]{display:none}
+.opsMoreSection .opsMore>.operationsSection{padding:.6rem 0 0;background:transparent}
+.pluginRows{margin:0;padding:0;list-style:none;display:grid;gap:.35rem;font-family:"Courier New",monospace;font-size:.78rem;letter-spacing:0;color:#b7d9bd}
+.pluginRows li{padding:.4rem .5rem;border:1px solid #173b2d;background:#06160f}
+.pluginRows li[data-tone="attention"]{border-color:#d8684c;color:#ffc4b2}
+.pluginRows time{color:#6f8f7f;margin-left:.4rem}
+
+/* The frames' phone layout keys on the screen the frame is drawn on (the shell, the size
+   container vigil-screen in styles.css: the live page's window less its gutter, or a showcase stage), not on the window,
+   so a desk stage keeps its desk layout in a narrow window and a phone stage draws the phone layout in a wide one. */
+@container vigil-screen (max-width:640px){
+  .restored{grid-template-rows:minmax(0,46%) minmax(0,1fr)}
+  .rsTop{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto}
+  .rsMid{grid-column:1/-1;grid-row:2;min-height:7rem}
+  /* Restored is the phone's codec frame now; an error reads whole (the subtitles scroll), never cut at three lines */
+  .rsSub{overflow-y:auto;overscroll-behavior:contain}
+  .rsSub .err{display:block;-webkit-line-clamp:none;overflow:visible}
+}
+/* the Operations overlay is drawn over the page, not on a frame's screen: its phone rule stays keyed on the window */
+@media (max-width:640px){
+  .opsMirror{gap:.75rem;padding-inline:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .portraitScreen .portraitArt,.softKey.hot,.rsCall{animation:none!important}
+  .portraitArt{transition:none!important}
+}
+
+/* ---------- link lamp, errors, transcript drawer (follow-up) ---------- */
+.linkLamp{display:inline-flex;align-items:center;gap:.45em;font-family:"Share Tech Mono","Michroma",monospace;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#6dcc78}
+.linkLamp i{width:.6em;height:.6em;border-radius:50%;background:#6dcc78;box-shadow:0 0 6px #6dcc78}
+.linkLamp[data-linked="false"]{color:#c9785f}
+.linkLamp[data-linked="false"] i{background:#b3503f;box-shadow:0 0 6px #b3503f;animation:callBlink 1s steps(2) infinite}
+.frameLink{position:absolute;left:0;bottom:.8rem}
+.rsSub .err{color:#ff9a7e;font-family:"Share Tech Mono",monospace;font-weight:400;letter-spacing:.06em}
+.transcriptDrawer{position:fixed;top:0;right:0;bottom:0;z-index:55;width:min(640px,100vw);display:grid;grid-template-rows:auto minmax(0,1fr);background:#010503f5;border-left:1px solid #2a6141;box-shadow:-20px 0 60px #000;color:#aebbb0;padding-bottom:env(safe-area-inset-bottom)}
+.transcriptDrawer header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:calc(var(--vg-14) + env(safe-area-inset-top)) var(--vg-16) var(--vg-14);border-bottom:1px solid #214f3d}
+.transcriptDrawer h2{margin:0;font:400 1.3rem/1 "VT323",monospace;letter-spacing:.14em;color:#bde3c4}
+.transcriptDrawer header div{display:flex;gap:var(--vg-6)}
+.transcriptDrawer header button{border:1px solid #376d4e;background:#071a13;color:#89c196;padding:.45rem .7rem;font-family:"Share Tech Mono",monospace;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;min-height:40px}
+.transcriptDrawer .log{padding:.8rem 1rem;overflow:auto;overscroll-behavior:contain;font-size:1rem;line-height:1.4;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.transcriptDrawer time{color:#6f8f7f;margin-left:.4rem}
+.transcriptDrawer .drawerObserving{margin:0;font:400 .8rem/1.2 "Share Tech Mono",monospace;letter-spacing:.06em;color:#7fa98d}
+.transcriptDrawer .line.observed{border-left:2px solid #2a6141;padding-left:.6rem;opacity:.82}
+.drawerEmpty{color:#6f8f7f}
+@media (prefers-reduced-motion:reduce){.linkLamp i{animation:none!important}}
+/* The STT fault banner sits over every frame, under the dialogs. */
+.vigilSttFault{position:fixed;left:50%;top:max(1rem,env(safe-area-inset-top));transform:translateX(-50%);z-index:65;margin:0;max-width:min(40rem,calc(100vw - 2rem));padding:.5rem .9rem;background:#140603ee;border:1px solid #8a3a2a;color:#f0b49a;font-family:"Share Tech Mono","Michroma",monospace;font-size:.85rem;letter-spacing:.05em;text-align:center}
+.vigilSttFault[data-recoverable="false"]{border-color:#c0503a}
+/* Calm notice when hello receives update_needed; holds over every frame until Try again. */
+.vigilUpdateNeeded{position:fixed;left:50%;top:max(1rem,env(safe-area-inset-top));transform:translateX(-50%);z-index:66;display:grid;gap:.35rem;justify-items:center;width:min(36rem,calc(100vw - 2rem));margin:0;padding:.75rem 1rem;background:#010503ee;border:1px solid #3d8a5c;color:#b4ffcf;font-family:"Share Tech Mono","Michroma",monospace;font-size:.85rem;letter-spacing:.04em;text-align:center;overflow-wrap:anywhere}
+.vigilUpdateNeeded p{margin:0}
+.vigilUpdateNeededTitle{font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.vigilUpdateNeededRetry{min-width:44px;min-height:44px;margin-top:.25rem;padding:.35rem .9rem;border:1px solid #3d8a5c;background:#06140b;color:#b4ffcf;font:inherit;cursor:pointer}
+.vigilUpdateNeededRetry:hover,.vigilUpdateNeededRetry:focus-visible{background:#0a2014;outline:2px solid #d8d965;outline-offset:2px}
+/* The browser STT fallback, under the STT fault banner. */
+.vigilBrowserStt{position:fixed;left:50%;top:calc(max(1rem,env(safe-area-inset-top)) + 3rem);transform:translateX(-50%);z-index:65;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;max-width:min(40rem,calc(100vw - 2rem));padding:.35rem .8rem;background:#010503dd;border:1px solid #2a6141;color:#9be7a0;font-family:"Share Tech Mono","Michroma",monospace;font-size:.8rem;letter-spacing:.05em}
+.vigilBrowserStt button{font:inherit;color:inherit;background:#06140b;border:1px solid #2a6141;padding:.2rem .6rem;cursor:pointer}
+/* On a phone the offer's control is a 44 px tap target, like every Vigil control at 390 */
+@media (max-width:800px){.vigilBrowserStt button{min-height:44px;padding:var(--vg-4) var(--vg-12)}}
+.vigilBrowserSttBadge{padding:.1rem .45rem;border:1px solid #d8c27a;color:#d8c27a;text-transform:uppercase}
+.vigilReadingPosition{position:fixed;left:50%;bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 2.75rem);transform:translateX(-50%);z-index:60;margin:0;max-width:min(40rem,calc(100vw - 2rem));padding:.35rem .8rem;background:#010503dd;border:1px solid #2a6141;color:#9be7a0;font-family:"Share Tech Mono","Michroma",monospace;font-size:.8rem;letter-spacing:.05em;text-align:center}
+.vigilReadingPosition[data-state="paused"]{color:#d8c27a;border-color:#6a5a2a}
+.vigilCueNotice{position:fixed;left:50%;top:max(1rem,env(safe-area-inset-top));transform:translateX(-50%);z-index:64;margin:0;max-width:min(32rem,calc(100vw - 2rem));padding:.35rem .8rem;background:#010503dd;border:1px solid #2a6141;color:#9be7a0;font-family:"Share Tech Mono","Michroma",monospace;font-size:.8rem;letter-spacing:.05em;text-align:center}
+.vigilCueNotice[data-cue-critical="true"]{border-color:#c0503a;color:#f0b49a}
+.vigilCueNotice[data-cue-kind="laughter"]{border-color:#6a5a2a;color:#d8c27a}
+/* The render panel (hidden until a render arrives); the theme owns every color */
+.renderPanel{position:fixed;right:max(1rem,env(safe-area-inset-right));top:max(1rem,env(safe-area-inset-top));z-index:30;width:min(24rem,calc(100vw - 2rem));max-height:60vh;overflow:auto;padding:var(--vg-8) var(--vg-12) var(--vg-12);background:#010503ee;border:1px solid #2a6141;box-shadow:0 0 18px #000;color:#9be7a0;font-family:"Share Tech Mono","Michroma",monospace;letter-spacing:.04em}
+.renderPanel header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.4rem;font-size:.8rem;text-transform:uppercase;color:#d8d965}
+.renderDismiss{background:transparent;border:1px solid #2a6141;color:#89c196;cursor:pointer;line-height:1;padding:var(--vg-2) var(--vg-8)}
+.renderBody svg{display:block;width:100%;height:auto}
+.renderLabel,.renderValue{fill:#8cbe9a;font-size:11px;font-family:ui-monospace,Menlo,monospace}
+.renderTrack{fill:#06140f}
+.renderBarFill{fill:#6dcc78}
+.renderHeatCell{fill:#6dcc78}
+.renderAxes line{stroke:#214f3d}
+.renderLinePath{stroke:#6dcc78;stroke-width:1.5}
+.renderLinePath[data-series="1"]{stroke:#d8d965}
+.renderLinePath[data-series="2"]{stroke:#9ad4e6}
+.renderTable{width:100%;border-collapse:collapse;font-family:ui-monospace,Menlo,monospace;font-size:.78rem}
+.renderTable th,.renderTable td{border:1px solid #214f3d;padding:.15rem .35rem;text-align:left;color:#aebbb0}
+.renderTable th{color:#bde3c4}
+.renderFallback{margin:0;color:#8cbe9a;font-size:.8rem}
+.renderKindTag{color:#d8d965}
+@media(max-width:640px){.renderPanel{left:max(.5rem,env(safe-area-inset-left));right:max(.5rem,env(safe-area-inset-right));width:auto;top:auto;bottom:calc(3.5rem + env(safe-area-inset-bottom));max-height:40vh}.renderDismiss{min-width:44px;min-height:44px}}
+/* Each frame's panel home (src/frame/registry.tsx panelHome; src/frame/types.ts PANEL_HOMES says
+   where each sits). center and mid-sheet move it to the place Restored leaves clear; rail is inline. The
+   live/panel-<frame> states of the visual gate hold each one clear of the frame's controls and portraits. */
+.renderPanel[data-panel-home="center"]{left:50%;right:auto;top:52vh;translate:-50% 0;max-height:34vh}
+.renderPanel[data-panel-home="mid-sheet"]{top:52vh;bottom:auto;max-height:24vh}
+/* The options drawer's fields in Operations (Look: the clip folder, roam, the effect's
+   knobs; Session: the observe picker, the panel sample), in the mic choice's look; the wake-lock badge and the links
+   on the Diagnostics tab. The overlays' floor holds: no text under 10 px, no phone tap target under 24 px. */
+.vigilOptions .opsModel{flex-wrap:wrap}
+.vigilOptions .opsModel>label{flex:none}
+.vigilOptions .opsModel>label>span{position:relative;top:var(--display-lift)}
+.vigilOptions select,.vigilOptions input[type="text"]{flex:1 1 12rem;min-width:0;max-width:100%;height:2.75rem;min-height:44px;background:#06160f;color:#bde3c4;border:1px solid #173b2d;font-family:"Courier New",monospace;font-size:.8rem;letter-spacing:0;text-transform:none;padding:.25rem .4rem}
+.vigilOptions input[type="range"]{flex:1 1 8rem;min-width:0;height:1.5rem;margin:0;accent-color:#73c886}
+.vigilOptions output{color:#b7d9bd;font-family:"Courier New",monospace;font-size:.8rem;letter-spacing:0;text-transform:none}
+.vigilOptions .optionKnob output{flex:none;width:2.75rem;text-align:right}
+.vigilOptions select:disabled,.vigilOptions input:disabled{opacity:.5;border-style:dashed}
+.vigilOptions .optionCamera output[data-state="denied"],.vigilOptions .optionCamera output[data-state="error"]{color:#ffc4b2}
+.optionClips{margin-top:.8rem;gap:var(--vg-6)}
+.optionClips>button{flex:0 1 auto}
+.optionBadge{display:inline-block;padding:.1rem .45rem;border:1px solid #376d4e;color:#b7d9bd;font-size:.74rem;line-height:1.3;white-space:normal}
+.optionBadge[data-state="held"]{color:#020806;background:#73c886;border-color:#9be7a0}
+.optionBadge[data-state="refused"]{color:#ffc4b2;border-color:#d8684c}
+.optionLinks{margin-top:.8rem;gap:.5rem}
+.optionLink{flex:0 1 auto;display:inline-block;min-height:1.5rem;padding:var(--vg-4) var(--vg-12);border:1px solid #376d4e;background:#071a13;color:#9be7a0;font-family:"Courier New",monospace;font-size:.78rem;letter-spacing:0;text-decoration:none}
+.optionLink:hover,.optionLink:focus-visible{color:#d8d965;border-color:#d8d965;outline:none}
+/* A linked CALL, END or INTERRUPT press echoes for 300 ms
+   (data-armed): a ring and a glow in the key's own color fading out; under reduced motion the ring alone, held
+   still for the same time. A no-link press never echoes (the toast answers it). */
+.softKey[data-armed],button[data-armed]{animation:keyArmed .3s ease-out}
+@keyframes keyArmed{from{box-shadow:inset 0 0 0 2px currentColor,0 0 14px -2px currentColor;text-shadow:0 0 8px currentColor}to{box-shadow:inset 0 0 0 2px transparent,0 0 0 transparent;text-shadow:none}}
+@media (prefers-reduced-motion:reduce){.softKey[data-armed],button[data-armed]{animation:none;box-shadow:inset 0 0 0 2px currentColor}}
+/* "observing <id> · read only" on every frame: a hollow-ring chip in mono caps, the frame's own ink; the whole
+   line is its title; a line wider than its frame wraps rather than ending in an ellipsis ("observer · read
+   only · asking for the g…" in two since-retired frames at 390 px). 10 px is the floor. */
+.observeChip{display:inline-block;max-width:100%;min-width:0;padding:.18em .7em;border:1px solid currentColor;border-radius:1em;font:400 clamp(.625rem,1.1cqw,.8rem)/1.3 "Share Tech Mono","Courier New",monospace;letter-spacing:.1em;text-transform:uppercase;white-space:normal;overflow-wrap:anywhere;text-shadow:none}
+.observeChip i{font-style:normal;margin-right:.45em}
+.observeChip[data-observing="asking"]{border-style:dashed;opacity:.85}
+.rsSub>.observeChip{justify-self:center;font-size:max(.625rem,.6em);color:#7fd58e}
+/* the overlay's checkboxes (raw capture, Observe, the clip route) take its green, not the system blue */
+.opsToggle input[type="checkbox"]{accent-color:#4fd08a}
+/* "try the microphone again" sits under the blocked reason, in the action row's look */
+.micRetry{margin-top:.4rem}
+/* the clip line under "send through the gateway", in the answer's tone */
+.operationsHint[data-line="clip-route"][data-tone="routed"]{color:#9be7a0}
+.operationsHint[data-line="clip-route"][data-tone="refused"]{color:#ffc4b2}
+/* the overlay's sliders in its own green (WebKit drew its white default track): a 4 px track filled to the
+   value (--fill, set by the knob), a 16 px thumb, the overlay's focus ring; 44 px of hit height (the
+   drawn track and thumb are unchanged) */
+.vigilOptions input[type="range"]{-webkit-appearance:none;appearance:none;height:2.75rem;min-height:44px;background:transparent;cursor:pointer;accent-color:auto}
+.vigilOptions input[type="range"]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#4fd08a var(--fill,0%),#173b2d var(--fill,0%));box-shadow:inset 0 0 0 1px #2a6141}
+.vigilOptions input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#9be7a0;border:2px solid #06160f;box-shadow:0 0 0 1px #4fd08a}
+.vigilOptions input[type="range"]::-moz-range-track{height:4px;border-radius:2px;background:#173b2d;border:1px solid #2a6141}
+.vigilOptions input[type="range"]::-moz-range-progress{height:4px;border-radius:2px;background:#4fd08a}
+.vigilOptions input[type="range"]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#9be7a0;border:2px solid #06160f}
+.vigilOptions input[type="range"]:focus-visible{outline:2px solid #d8d965;outline-offset:2px}
+.vigilOptions input[type="range"]:focus-visible::-webkit-slider-thumb{background:#d8d965}
+/* an overlay or panel that throws says so in its place (ErrorBoundary.tsx), on the live page and the showcase */
+.vigilFault{display:grid;gap:.5rem;justify-items:start;margin:0;padding:1rem 1.2rem;border:1px solid #8a3a2a;border-radius:12px;background:#140603;color:#f0b49a;font:500 .85rem/1.45 ui-monospace,Menlo,monospace}
+.vigilFault code{color:#ffd2c2;white-space:pre-wrap;overflow-wrap:anywhere}
+.vigilFault button{font:inherit;color:inherit;background:transparent;border:1px solid #8a3a2a;border-radius:999px;padding:.4rem .8rem;min-height:24px;cursor:pointer}
+.vigilFaultOverlay{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:80;width:min(36rem,calc(100vw - 2rem));box-shadow:0 0 0 100vmax #000a}
+
+/* The Look pane. Its sections and its controls sit on
+   the 2 px scale (a mood chip's display drop is rounded to it), every Mood Color chip is 44 px tall on a phone, and every
+   control in it draws a clear keyboard focus ring: an armed tile or chip (filled, ink dark) drew nothing for its focus
+   before, as the focus color lost to the armed one. */
+#ops-pane-look .operationsSection{padding:var(--vg-16) var(--vg-20)}
+#ops-pane-look button{padding:var(--vg-4) var(--vg-12) round(calc(var(--vg-4) + var(--display-drop)),var(--vg-step))}
+#ops-pane-look .operationsActions>button{padding-inline:var(--vg-8)}
+#ops-pane-look .opsModel{gap:var(--vg-12)}
+#ops-pane-look :is(button,select,input,textarea,a[href]):focus-visible{outline:2px solid #d8d965;outline-offset:2px}
+@media(max-width:760px){
+  #ops-pane-look .operationsSection{padding:var(--vg-14) var(--vg-16)}
+  #ops-pane-look button{min-width:44px;min-height:44px}
+  #ops-pane-look #vigil-camera-device{-webkit-appearance:menulist-button;appearance:menulist-button;height:44px}
+  /* the drawer-parity controls (motion plan, voice, room, reconnect) land at 44 px on a phone. */
+  #ops-pane-session button,#vigil-room{min-width:44px;min-height:44px}
+  #vigil-voice{-webkit-appearance:menulist-button;appearance:menulist-button;height:44px}
+  /* Every overlay button and checkbox lands at 44 px on a phone, as the Look and
+     Session panes already did */
+  .operationsModal button,.memoryModal header button{min-width:44px;min-height:44px}
+  .opsToggle input[type="checkbox"]{width:44px;height:44px}
+}
+/* The camera-on indicator, over every frame while the camera runs; a 44 px tap target that stops it */
+.cameraOnBadge{position:fixed;top:max(.75rem,env(safe-area-inset-top));right:max(.75rem,env(safe-area-inset-right));z-index:71;min-height:44px;min-width:44px;padding:var(--vg-4) var(--vg-12);background:#010503ee;border:1px solid #8a2b2b;color:#ffb4b4;font-family:"Share Tech Mono","Michroma",monospace;font-size:.8rem;letter-spacing:.06em;cursor:pointer}
+.cameraOnBadge .cameraOnDot{color:#ff4d4d}
+/* A tappable chip's key (the missed-address offer's "Run it"), over every frame; 44 px at 390 */
+.chipTapKey{position:fixed;bottom:max(5.5rem,calc(env(safe-area-inset-bottom) + 4.5rem));left:50%;translate:-50% 0;z-index:71;min-height:44px;min-width:44px;max-width:calc(100vw - 2rem);padding:var(--vg-4) var(--vg-16);background:#010503ee;border:1px solid #3d8a5c;color:#b4ffcf;font-family:"Share Tech Mono","Michroma",monospace;font-size:.85rem;letter-spacing:.06em;cursor:pointer}
+.chipTapKey:hover,.chipTapKey:focus-visible{background:#0a2014ee;outline:1px solid #b4ffcf}

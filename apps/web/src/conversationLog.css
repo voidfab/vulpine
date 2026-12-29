@@ -1,0 +1,165 @@
+/* The conversation log in Vigil's drawer — field equipment over the HUD's dark green: mono serials
+   and clock times, a hairline per turn, chips for actions, rows for jobs, panels inline. Every text color holds AA
+   (4.5:1) on the drawer's ground #010503; nothing is under 11 px; motion only where the OS allows it.
+   The panel looks (Operations › Session › Panel look) re-tint Vigil's own panel frame and charts under
+   [data-panel-look] on the page; graphite is the frame as it was. */
+
+.conversationDrawer{--cl-ground:#010503;--cl-well:#04120d;--cl-hair:#173b2c;--cl-ink:#c3d3c7;--cl-bright:#e3efe6;--cl-quiet:#7fa98d;--cl-green:#9be7a0;--cl-amber:#d8d965;--cl-red:#ff8a7a;--cl-blue:#9ad4e6;--cl-mono:"Share Tech Mono","Michroma",ui-monospace,Menlo,monospace;--cl-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.conversationDrawer .clScroller{display:block;padding:var(--vg-6) var(--vg-16) var(--vg-20);scroll-padding-bottom:1rem;overflow-anchor:none}
+.clRunning{position:sticky;top:-.4rem;z-index:2;margin:0 -1rem .6rem;padding:.55rem 1rem .6rem;background:var(--cl-ground);border-bottom:1px solid #2a6141;box-shadow:0 8px 14px #010503}
+.clRunning h3{margin:0 0 .35rem;font:400 .72rem/1.2 var(--cl-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cl-amber)}
+.clLog{list-style:none;margin:0;padding:0;display:grid;gap:var(--vg-2);font-family:var(--cl-sans)}
+.clTurn{position:relative;display:grid;gap:.4rem;padding:.75rem 0 .85rem .9rem;border-top:1px solid var(--cl-hair)}
+.clTurn::before{content:"";position:absolute;left:0;top:.95rem;bottom:.9rem;width:2px;background:var(--cl-hair)}
+.clTurn[data-readout]::before{background:#2c5f6b}
+.clTurn[data-kind="door"]::before{background:#5b5a2a}
+.clTurn[data-interrupted]::before{background:repeating-linear-gradient(#7a3a32 0 4px,transparent 4px 8px)}
+.clTurn[data-observed]{opacity:.86}
+.clMeta{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .6rem;font:400 .72rem/1.2 var(--cl-mono);letter-spacing:.08em;color:var(--cl-quiet);text-transform:uppercase}
+.clSerial{color:var(--cl-green);letter-spacing:.12em}
+.conversationDrawer .clMeta time{margin:0;color:var(--cl-quiet);font-variant-numeric:tabular-nums}
+.clBadge{padding:1px var(--vg-6);border:1px solid #2c5f6b;color:var(--cl-blue);letter-spacing:.1em}
+.clBadge[data-badge="door"]{border-color:#5b5a2a;color:var(--cl-amber)}
+.clBadge[data-badge="observed"]{border-color:#3a5a48;color:var(--cl-quiet)}
+.clTag{color:var(--cl-quiet)}
+.clTag[data-tone="cut"]{color:var(--cl-red)}
+.clLine{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:.6rem;align-items:baseline;margin:0}
+.clWho{font:400 .72rem/1.4 var(--cl-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cl-quiet);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clText{margin:0;min-width:0;overflow-wrap:break-word;font-size:1rem;line-height:1.45}
+.clUser .clText{color:var(--cl-bright);font-weight:600}
+.clUser .clWho{color:var(--cl-green)}
+.clReply .clText{color:var(--cl-ink)}
+.clReply .clText>*{margin:.2rem 0}
+.clReply .clText>:first-child{margin-top:0}
+.clReply .clText>:last-child{margin-bottom:0}
+.clTurn:not([data-interrupted="true"]) .clReply[data-done="false"] .clText>:last-child::after{content:"▍";margin-left:.15em;color:var(--cl-green)}
+.clLive .clText{color:var(--cl-quiet);font-style:italic;font-weight:400}
+.clAsk{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:.1rem .6rem;padding:.45rem .6rem;margin-left:-.6rem;background:var(--cl-well);border:1px dashed #3a6d52}
+.clAsk .clWho{color:var(--cl-amber)}
+.clAsk .clText{color:var(--cl-bright);font-size:.95rem}
+.clAskOptions{color:var(--cl-quiet)}
+.clAskAnswer{grid-column:2;margin:0;font:400 .78rem/1.3 var(--cl-mono);letter-spacing:.04em;color:var(--cl-green)}
+.clChips{list-style:none;margin:0 0 0 5.2rem;padding:0;display:flex;flex-wrap:wrap;gap:var(--vg-6)}
+.clChip{display:inline-flex;align-items:center;gap:var(--vg-6);min-height:1.6rem;padding:.12rem .5rem;border:1px solid #2a6141;background:var(--cl-well);font:400 .78rem/1.2 var(--cl-mono);letter-spacing:.05em;color:var(--cl-green)}
+.clChip[data-state="running"]{border-color:#6d6c2c;color:var(--cl-amber)}
+.clChip[data-state="error"]{border-color:#7a3a32;color:var(--cl-red)}
+.clChip[data-state="settled"]{border-color:var(--cl-hair);color:var(--cl-quiet)}
+.clChipMark{font-family:ui-monospace,Menlo,monospace}
+.clChip[data-state="running"] .clChipMark{display:inline-block}
+.clChipMs{color:var(--cl-quiet)}
+.clNote{margin:0 0 0 5.2rem;font-size:.85rem;color:var(--cl-quiet)}
+.clJobs{list-style:none;margin:0 0 0 5.2rem;padding:0;display:grid;gap:var(--vg-4)}
+.clRunning .clJobs{margin-left:0;gap:var(--vg-4)}
+.clJob.clJobCompact{grid-template-columns:auto minmax(0,1fr) auto auto;padding:var(--vg-4) var(--vg-8)}
+.conversationDrawer .clJobCompact .clJobTime{grid-column:auto;white-space:nowrap}
+.clJob{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--vg-2) var(--vg-8);align-items:baseline;padding:var(--vg-6) var(--vg-8);background:var(--cl-well);border-left:3px solid #2a6141;font-size:.85rem}
+.clJob[data-state="running"],.clJob[data-state="ringing"],.clJob[data-state="paused"],.clJob[data-state="blocked"],.clJob[data-state="idle"]{border-left-color:var(--cl-amber)}
+.clJob[data-state="failed"],.clJob[data-state="cancelled"]{border-left-color:#c2584b}
+.clJob[data-inferred]{border-left-style:dashed}
+.clJobKind{font:400 .72rem/1.3 var(--cl-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cl-quiet)}
+.clJobLabel{color:var(--cl-bright);min-width:0;overflow-wrap:break-word}
+.clJobState{font:400 .74rem/1.3 var(--cl-mono);letter-spacing:.06em;color:var(--cl-green);white-space:nowrap}
+.clJob[data-state="running"] .clJobState,.clJob[data-state="ringing"] .clJobState,.clJob[data-state="paused"] .clJobState,.clJob[data-state="blocked"] .clJobState{color:var(--cl-amber)}
+.clJob[data-state="failed"] .clJobState,.clJob[data-state="cancelled"] .clJobState{color:var(--cl-red)}
+.clJobDetail{grid-column:2/4;color:var(--cl-ink);font-size:.82rem;min-width:0;overflow-wrap:break-word}
+.conversationDrawer .clJobTime{grid-column:2/4;margin:0;font:400 .72rem/1.2 var(--cl-mono);letter-spacing:.06em;color:var(--cl-quiet)}
+.clPanels{display:grid;gap:.45rem;margin-left:5.2rem}
+.clPanel{margin:0;padding:.5rem .65rem .6rem;background:#010503;border:1px solid #2a6141;color:#9be7a0;font-family:var(--cl-mono);letter-spacing:.04em}
+.clPanel figcaption{display:flex;justify-content:space-between;gap:.6rem;margin-bottom:.35rem;font-size:.78rem;text-transform:uppercase;color:#d8d965}
+.clPanelStatus{color:var(--cl-quiet);text-transform:none}
+.clPanelNote{margin:0;font:400 .78rem/1.3 var(--cl-mono);letter-spacing:.04em;color:var(--cl-quiet)}
+.clError{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:.6rem;margin:0;font-size:.9rem;color:var(--cl-red)}
+.clError .clWho{color:var(--cl-red)}
+.clDivider{display:flex;align-items:center;gap:.6rem;margin:.6rem 0;font:400 .74rem/1.2 var(--cl-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cl-blue)}
+.clDivider::before,.clDivider::after{content:"";flex:1;height:1px;background:#2c5f6b}
+.clDividerWhy{color:var(--cl-quiet);letter-spacing:.06em;text-transform:none}
+.clEnd,.clDropped{margin:.6rem 0 0;padding:.5rem 0;border-top:1px solid var(--cl-hair);font:400 .74rem/1.2 var(--cl-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cl-quiet);text-align:center}
+.clDropped{border-top:0;border-bottom:1px solid var(--cl-hair)}
+@media(prefers-reduced-motion:no-preference){.clChip[data-state="running"] .clChipMark{animation:cl-spin 1.6s steps(8) infinite}@keyframes cl-spin{to{transform:rotate(1turn)}}}
+@media(max-width:640px){.clLine,.clAsk,.clError{grid-template-columns:minmax(0,1fr);gap:.1rem}.clAskAnswer{grid-column:1}.clChips,.clJobs,.clNote,.clPanels{margin-left:0}.clTurn{padding-left:.7rem}.clText{font-size:.98rem}.clJob.clJobCompact{grid-template-columns:auto minmax(0,1fr) auto}.conversationDrawer .clJobCompact .clJobTime{grid-column:2/4}}
+
+/* the panel looks: field kit (black, acid, bracket corners) and porcelain (bone and lacquer, a red mark) */
+[data-panel-look="field-kit"] :is(.renderPanel,.clPanel){position:relative;background:#08090a;border-color:#3a3f45;color:#c9d1d9;box-shadow:none}
+[data-panel-look="field-kit"] :is(.renderPanel,.clPanel)::before,[data-panel-look="field-kit"] :is(.renderPanel,.clPanel)::after{content:"";position:absolute;width:.7rem;height:.7rem;border:2px solid #c8ff1a;pointer-events:none}
+[data-panel-look="field-kit"] :is(.renderPanel,.clPanel)::before{left:-2px;top:-2px;border-right:0;border-bottom:0}
+[data-panel-look="field-kit"] :is(.renderPanel,.clPanel)::after{right:-2px;bottom:-2px;border-left:0;border-top:0}
+[data-panel-look="field-kit"] :is(.renderPanel header,.clPanel figcaption){color:#c8ff1a;letter-spacing:.16em}
+[data-panel-look="field-kit"] .renderDismiss{border-color:#3a3f45;color:#c8ff1a}
+[data-panel-look="field-kit"] :is(.renderBarFill,.renderHeatCell){fill:#c8ff1a}
+[data-panel-look="field-kit"] .renderTrack{fill:#15181b}
+[data-panel-look="field-kit"] :is(.renderLabel,.renderValue){fill:#9aa3ad}
+[data-panel-look="field-kit"] .renderAxes line{stroke:#3a3f45}
+[data-panel-look="field-kit"] .renderLinePath{stroke:#c8ff1a}
+[data-panel-look="field-kit"] .renderLinePath[data-series="1"]{stroke:#ff5a1f}
+[data-panel-look="field-kit"] .renderLinePath[data-series="2"]{stroke:#7d93ff}
+[data-panel-look="field-kit"] :is(.renderTable th,.renderTable td){border-color:#3a3f45;color:#c9d1d9}
+[data-panel-look="field-kit"] .renderTable th{color:#c8ff1a}
+[data-panel-look="field-kit"] :is(.renderFallback,.clPanelStatus){color:#9aa3ad}
+[data-panel-look="porcelain"] :is(.renderPanel,.clPanel){background:#ece6dc;border-color:#8c847a;color:#0d0b0c;box-shadow:0 0 0 1px #d8d0c2,0 10px 28px #0008}
+[data-panel-look="porcelain"] :is(.renderPanel header,.clPanel figcaption){color:#0d0b0c;letter-spacing:.12em}
+[data-panel-look="porcelain"] :is(.renderPanel header,.clPanel figcaption)::before{content:"";display:inline-block;width:.55rem;height:.55rem;margin-right:.45rem;border-radius:50%;background:#d3263a;vertical-align:.05em}
+[data-panel-look="porcelain"] .renderDismiss{border-color:#8c847a;color:#0d0b0c}
+[data-panel-look="porcelain"] :is(.renderBarFill,.renderHeatCell){fill:#d3263a}
+[data-panel-look="porcelain"] .renderTrack{fill:#ddd5c8}
+[data-panel-look="porcelain"] :is(.renderLabel,.renderValue){fill:#3a3530}
+[data-panel-look="porcelain"] .renderAxes line{stroke:#8c847a}
+[data-panel-look="porcelain"] .renderLinePath{stroke:#d3263a}
+[data-panel-look="porcelain"] .renderLinePath[data-series="1"]{stroke:#0d0b0c}
+[data-panel-look="porcelain"] .renderLinePath[data-series="2"]{stroke:#8a6a2e}
+[data-panel-look="porcelain"] :is(.renderTable th,.renderTable td){border-color:#c9c0b2;color:#0d0b0c}
+[data-panel-look="porcelain"] :is(.renderFallback,.clPanelStatus){color:#4a443d}
+[data-panel-look="porcelain"] .renderKindTag{color:#a01c2c}
+
+/* Read / inspect: a reading column with a quiet metadata gutter, not a compressed HUD.
+   The footer makes pausing follow and returning to the stream an explicit journey. */
+/* The wider reader can bisect any frame's background readout. Keep its layout and portraits,
+   but suppress the readout as a whole until the drawer closes; full status also remains in Diagnostics. */
+.shell:has(>.conversationDrawer)>.cframe .rsSub{visibility:hidden}
+.shell:has(>.conversationDrawer)>:is(.minimalFrame,.erosFrame) :is([role="status"],[role="alert"],.minimalVoiceInfo){visibility:hidden}
+.transcriptDrawer.conversationDrawer{--cl-mono:"Courier New",ui-monospace,Menlo,monospace;width:min(880px,100vw);grid-template-rows:auto minmax(0,1fr) auto;background:#010503}
+.conversationDrawer>header{flex-wrap:wrap;gap:var(--vg-12);padding-inline:var(--vg-24)}
+.conversationDrawer>header .drawerTitle{display:block;min-width:0;flex:1 1 240px}
+.conversationDrawer .drawerCount{margin:var(--vg-8) 0 0;font:400 .8rem/1.4 "Courier New",monospace;color:var(--cl-quiet);letter-spacing:0}
+.conversationDrawer .drawerObserving{margin-top:var(--vg-8);overflow-wrap:anywhere;font:400 .8rem/1.4 var(--cl-mono);letter-spacing:0}
+.conversationDrawer>header .drawerActions{flex-wrap:wrap;gap:var(--vg-8)}
+.conversationDrawer>header button,.drawerReadBar button{min-height:44px;white-space:normal;font:400 .85rem/1.2 "Courier New",monospace;letter-spacing:.06em}
+.conversationDrawer .clScroller{padding:var(--vg-12) var(--vg-24) var(--vg-24);scrollbar-width:thin;scrollbar-color:#376d4e #010503;scroll-padding-block:var(--vg-20)}
+.conversationDrawer .clLog,.conversationDrawer .clRunning{min-width:0;max-width:100%}
+.conversationDrawer .clTurn{min-width:0;padding:var(--vg-24) 0 var(--vg-24) 116px;gap:var(--vg-12)}
+.conversationDrawer .clTurn::before{display:none}
+.conversationDrawer .clMeta{position:absolute;top:var(--vg-24);left:0;width:100px;display:grid;justify-items:start;gap:var(--vg-8);line-height:1.4}
+.conversationDrawer .clLine,.conversationDrawer .clAsk,.conversationDrawer .clError{grid-template-columns:minmax(0,1fr);gap:var(--vg-6);min-width:0}
+.conversationDrawer .clWho{overflow:visible;white-space:normal;font-size:.8rem;letter-spacing:.1em}
+.conversationDrawer .clText{font-size:1.04rem;line-height:1.6;overflow-wrap:anywhere}
+.conversationDrawer :is(.clChips,.clJobs,.clNote,.clPanels){margin-left:0;min-width:0}
+.conversationDrawer .clAskAnswer{grid-column:1}
+.conversationDrawer .clPanels{gap:var(--vg-12)}
+.conversationDrawer .clPanel{min-width:0;padding:var(--vg-12)}
+.conversationDrawer .clPanel .renderBody{min-width:0;overflow:auto}
+.conversationDrawer .clRunning{top:calc(-1 * var(--vg-12));margin:calc(-1 * var(--vg-12)) 0 0;padding:var(--vg-16) 0;background:#010503;box-shadow:none}
+.conversationDrawer .clRunning .clJobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--vg-8)}
+.conversationDrawer .clJob.clJobCompact{grid-template-columns:auto minmax(0,1fr);gap:var(--vg-6) var(--vg-8);padding:var(--vg-10) var(--vg-12);min-width:0}
+.conversationDrawer .clJobCompact .clJobKind{grid-column:1;grid-row:1}
+.conversationDrawer .clJobCompact .clJobState{grid-column:2;grid-row:1;text-align:right;white-space:normal;overflow-wrap:anywhere}
+.conversationDrawer .clJobCompact .clJobLabel{grid-column:1/-1;grid-row:2;font-size:.9rem;line-height:1.35}
+.conversationDrawer .clJobCompact .clJobTime{grid-column:1/-1;grid-row:3;font-size:.75rem;white-space:normal}
+.drawerReadBar{display:flex;align-items:center;justify-content:space-between;gap:var(--vg-12);padding:var(--vg-8) var(--vg-24);border-top:1px solid #214f3d;background:#06160f;color:var(--cl-quiet);font:400 .8rem/1.4 "Courier New",monospace;letter-spacing:0}
+.drawerReadBar button{flex:none;border:1px solid #376d4e;background:#071a13;color:#9be7a0;padding:var(--vg-8) var(--vg-12);text-transform:uppercase;cursor:pointer}
+.conversationDrawer :is(button,.clScroller):focus-visible{outline:2px solid #d8d965;outline-offset:-3px}
+@media(max-width:640px){
+  .conversationDrawer>header{padding-inline:var(--vg-16);gap:var(--vg-8)}
+  .conversationDrawer>header .drawerTitle{flex-basis:100%}
+  .conversationDrawer>header .drawerActions{width:100%;justify-content:space-between}
+  .conversationDrawer .clScroller{padding-inline:var(--vg-16)}
+  .conversationDrawer .clTurn{padding:var(--vg-20) 0;gap:var(--vg-12)}
+  .conversationDrawer .clMeta{position:static;width:auto;display:flex;gap:var(--vg-6) var(--vg-10);font-size:.75rem}
+  .conversationDrawer .clText{font-size:1rem;line-height:1.55}
+  .conversationDrawer .clRunning .clJobs{grid-template-columns:minmax(0,1fr)}
+  .conversationDrawer .clJob.clJobCompact{grid-template-columns:auto minmax(0,1fr) auto;gap:var(--vg-4) var(--vg-8)}
+  .conversationDrawer .clJobCompact .clJobKind{grid-column:1}
+  .conversationDrawer .clJobCompact .clJobState{grid-column:3}
+  .conversationDrawer .clJobCompact .clJobLabel{grid-column:1/-1;grid-row:2}
+  .conversationDrawer .clJobCompact .clJobTime{grid-column:1/-1;grid-row:3}
+  .drawerReadBar{padding-inline:var(--vg-16);font-size:.75rem}
+  .drawerReadBar button{font-size:.8rem}
+}

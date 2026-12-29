@@ -1,0 +1,12 @@
+{
+  "characters": [
+    {
+      "id": "operator",
+      "displayName": "Operator: Vulpine",
+      "speakerName": "Operator",
+      "frequency": "140.85",
+      "avatar": "portrait",
+      "enabled": true
+    }
+  ]
+}

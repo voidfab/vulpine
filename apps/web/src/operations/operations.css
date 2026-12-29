@@ -1,0 +1,97 @@
+/* Configure / operate: task navigation is stable; only the selected task scrolls.
+   Scoped to the workbench, leaving the loading/error shells and every vigil frame alone. */
+.operationsModal.opsWorkbench{width:min(1180px,94vw);height:min(840px,94dvh);grid-template-rows:auto minmax(0,1fr);background:#03100c}
+.opsWorkbench .opsWorkspace{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:0}
+.opsWorkbench .opsSidebar{display:flex;flex-direction:column;min-height:0;border-right:1px solid #214f3d;background:#020a07}
+.opsWorkbench .opsMirror{display:grid;gap:var(--vg-12);padding:var(--vg-20);background:transparent}
+.opsWorkbench .mirrorFace{width:3.2rem;height:3.8rem}
+.opsWorkbench .opsMirrorCaption{font:400 .85rem/1.5 "Courier New",monospace;overflow-wrap:anywhere}
+.opsWorkbench .opsMirrorCaption b{font-size:1.1rem;color:#bde3c4}
+.opsWorkbench .opsMirrorCaption>span{display:block;color:#8aa99a}
+.opsWorkbench .opsTabs{display:grid;gap:var(--vg-4);padding:var(--vg-12);background:transparent;border:0}
+.opsWorkbench .opsTabs button{display:flex;align-items:baseline;gap:var(--vg-12);min-height:64px;padding:var(--vg-14) var(--vg-12);text-align:left;border:1px solid transparent;color:#9abbac;overflow:visible;font:700 .9rem/1.2 "Courier New",monospace;letter-spacing:.08em;white-space:normal}
+.opsWorkbench .opsTabs button.selected{background:#0a261a;border-color:#376d4e;color:#d8d965}
+.opsWorkbench .opsTabIndex{color:#7fa98d;font:400 .8rem/1.3 "Courier New",monospace;letter-spacing:0}
+.opsWorkbench .opsTabs small{display:block;margin-top:var(--vg-8);color:#9abbac;font:400 .78rem/1.35 "Courier New",monospace;text-transform:none;letter-spacing:0}
+.opsWorkbench .opsLinkState{margin:auto var(--vg-20) var(--vg-20);padding-top:var(--vg-16);color:#b8ac84;font:400 .78rem/1.5 "Courier New",monospace;overflow-wrap:anywhere}
+.opsWorkbench .opsLinkState[data-linked="true"]{color:#9be7a0}
+.opsWorkbench .opsTask{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0}
+.opsWorkbench .opsTaskHead{padding:var(--vg-20) var(--vg-24);border-bottom:1px solid #214f3d;background:#06160f}
+.opsWorkbench .opsTaskHead h3{color:#d7e9dc;font:600 1.25rem/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.01em}
+.opsWorkbench .opsTaskHead p{margin-top:var(--vg-8);max-width:70ch;color:#9abbac;font:400 .85rem/1.5 "Courier New",monospace;letter-spacing:0}
+.opsWorkbench .opsPanes{scrollbar-width:thin;scrollbar-color:#376d4e #020a07}
+.opsWorkbench .opsPane{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:0;background:#03100c;min-height:100%}
+.opsWorkbench .opsPane[hidden]{display:none}
+.opsWorkbench .operationsSection{padding:var(--vg-24);border-bottom:1px solid #173b2d;background:transparent}
+.opsWorkbench .operationsSection[data-primary],.opsWorkbench .diagnosticsSection{grid-column:1/-1}
+.opsWorkbench .operationsSection h3{font:700 .9rem/1.3 "Courier New",monospace;letter-spacing:.12em;top:0;margin-bottom:var(--vg-16)}
+.opsWorkbench .frameTiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--vg-8)}
+.opsWorkbench .frameTiles button{min-height:98px;align-content:start;padding:var(--vg-12)!important;border-color:#214f3d;background:#06160f;gap:var(--vg-8)}
+.opsWorkbench .frameTiles b{font-size:1rem;line-height:1.2;letter-spacing:.04em}
+.opsWorkbench .frameTiles span{font-size:.8rem;line-height:1.4;color:#a0bbab}
+.opsWorkbench .frameTiles button.armed{background:#73c886;border-color:#9be7a0}
+.opsWorkbench .frameTiles button.armed span{color:#020806}
+.opsWorkbench button,.opsWorkbench .optionLink{min-height:44px}
+.opsWorkbench button:not(.modelDropdownButton):not([role="tab"]):not([role="radio"]){white-space:normal;overflow-wrap:anywhere}
+.opsWorkbench .operationsActions{gap:var(--vg-8)}
+.opsWorkbench .operationsActions>button{flex:0 1 auto;min-width:132px;font-size:.72rem;line-height:1.25;text-overflow:clip;overflow:visible}
+.opsWorkbench [data-voice-capture]>button{flex:1 1 auto;min-height:54px}
+.opsWorkbench [data-voice-session]{margin-top:var(--vg-20);padding-top:var(--vg-16);border-top:1px solid #214f3d}
+.opsWorkbench .operationsHint,.opsWorkbench .pluginRows{font-size:.82rem;line-height:1.5;color:#9abbac}
+.opsWorkbench .operationsHint[data-tone="blocked"]{color:#e8b46a}
+.opsWorkbench .opsLinkHelp{align-items:center;margin-top:var(--vg-8)}
+.opsWorkbench .opsLinkHelp .operationsHint{margin:0}
+.opsWorkbench .opsLinkHelp>button{flex:0 1 auto;min-width:0;padding:var(--vg-8) var(--vg-12);font:400 .82rem/1.3 "Courier New",monospace;letter-spacing:0;text-transform:none}
+.opsWorkbench .operationsGrid{gap:var(--vg-8)}
+.opsWorkbench .operationsGrid>div{padding:var(--vg-10) var(--vg-12)}
+.opsWorkbench .operationsGrid dd{font-size:.85rem;line-height:1.5}
+.opsWorkbench .operationsGrid dt,.opsWorkbench .opsModel>span{color:#9abbac}
+.opsWorkbench .opsModel{flex-wrap:wrap;gap:var(--vg-8);margin-top:var(--vg-16)}
+.opsWorkbench .opsModel input:not([type="range"]),.opsWorkbench .opsModel select{min-height:44px;min-width:0;max-width:100%;font-size:.85rem}
+.opsWorkbench .opsModel select{background:#06160f;color:#bde3c4;border:1px solid #376d4e;font-family:"Courier New",monospace;padding:var(--vg-8)}
+.opsWorkbench .opsToggle{min-height:44px;line-height:1.5;font-size:.85rem;color:#b0c7b9}
+.opsWorkbench button.opsMoreKey{align-items:center;flex-wrap:wrap;line-height:1.4;min-height:44px;padding:var(--vg-8) var(--vg-12)}
+.opsWorkbench .opsMoreHolds{font-size:.78rem;color:#9abbac}
+.opsWorkbench :is(button,input,select,a,[role="tabpanel"]):focus-visible{outline:2px solid #d8d965;outline-offset:-3px}
+.opsWorkbench .opsSummary{font:400 .78rem/1.4 "Courier New",monospace;color:#9abbac;text-transform:none}
+.opsWorkbench>header>button{flex:none;white-space:nowrap!important}
+.opsWorkbench>header>div{min-width:0}
+@media(max-width:760px){
+  .operationsOverlay:has(.opsWorkbench){padding:0;background:#020806}
+  .operationsModal.opsWorkbench{width:100%;height:100dvh;max-height:none;border:0}
+  .opsWorkbench>header{padding:calc(var(--vg-8) + env(safe-area-inset-top)) var(--vg-16) var(--vg-8)}
+  .opsWorkbench .opsWorkspace{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .opsWorkbench .opsSidebar{border-right:0;border-bottom:1px solid #214f3d;display:grid;grid-template-columns:minmax(0,1fr)}
+  .opsWorkbench .opsMirror{display:flex;gap:var(--vg-12);padding:var(--vg-8) var(--vg-16);border-bottom:0}
+  .opsWorkbench .mirrorFace{width:1.8rem;height:2.2rem}
+  .opsWorkbench .opsMirrorCaption{font-size:.74rem;line-height:1.3}
+  .opsWorkbench .opsMirrorCaption b{font-size:.9rem}
+  .opsWorkbench .opsTabs{display:grid;grid-template-columns:.8fr .8fr 1fr 1.4fr;padding:0;gap:0}
+  .opsWorkbench .opsTabs button{display:block;min-height:48px;padding:var(--vg-8) var(--vg-4);font-size:.75rem;letter-spacing:0;text-align:center}
+  .opsWorkbench .opsTabs small,.opsWorkbench .opsTabIndex{display:none}
+  .opsWorkbench .opsLinkState{display:none}
+  .opsWorkbench .opsTaskHead{padding:var(--vg-12) var(--vg-16)}
+  .opsWorkbench .opsTaskHead h3{font-size:1.1rem}
+  .opsWorkbench .opsTaskHead p{font-size:.78rem;line-height:1.4;margin-top:var(--vg-6)}
+  .opsWorkbench .opsPane{grid-template-columns:minmax(0,1fr)}
+  .opsWorkbench .operationsSection{padding:var(--vg-16)}
+  .opsWorkbench .frameTiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opsWorkbench .frameTiles button{min-height:110px}
+  .opsWorkbench .operationsActions>button{flex:1 1 130px;min-width:0}
+  .opsWorkbench .opsPanes{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:380px){.opsWorkbench>header{gap:var(--vg-8)}.opsWorkbench>header h2{font-size:1.25rem;letter-spacing:.08em}.opsWorkbench .operationsEyebrow{font-size:.58rem;letter-spacing:.16em}}
+[data-options="hardpoint-transition"] .optionBadge[data-state="ok"]{color:#9be7a0;border-color:#376d4e}
+[data-options="hardpoint-transition"] .optionBadge[data-state="pending"]{color:#a9d6e5;border-color:#3a6b7c}
+[data-options="hardpoint-transition"] .optionBadge[data-state="warn"]{color:#e8b46a;border-color:#8f6a2e}
+[data-options="hardpoint-transition"] .optionBadge[data-state="bad"]{color:#ffc4b2;border-color:#d8684c}
+[data-options="hardpoint-transition"] .hardpointSlotBadges{display:flex;flex-wrap:wrap;gap:var(--vg-4);margin-top:var(--vg-4)}
+[data-options="hardpoint-transition"] .hardpointHealthAdvisor{display:grid;gap:var(--vg-8);margin-top:var(--vg-10);padding:var(--vg-10) var(--vg-12);border:1px solid #173b2d;border-left:3px solid #376d4e;background:rgba(6,22,15,.55)}
+[data-options="hardpoint-transition"] .hardpointHealthAdvisor[data-health-status="transitioning"]{border-left-color:#3a6b7c}
+[data-options="hardpoint-transition"] .hardpointHealthAdvisor[data-health-status="rollback_in_progress"],[data-options="hardpoint-transition"] .hardpointHealthAdvisor[data-health-status="degraded"]{border-left-color:#8f6a2e}
+[data-options="hardpoint-transition"] .hardpointHealthAdvisor[data-health-status="unhealthy"]{border-left-color:#d8684c}
+[data-options="hardpoint-transition"] .hardpointHealthMeta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--vg-6);margin:0}
+[data-options="hardpoint-transition"] .hardpointFlapCallout{margin:0;padding:var(--vg-8) var(--vg-10);border:1px solid #d8684c;background:rgba(216,104,76,.12);color:#ffc4b2;font-size:.82rem;line-height:1.45}
+[data-options="hardpoint-transition"] .hardpointInspectDetails{font-size:.8rem;color:#9abbac}
+[data-options="hardpoint-transition"] .hardpointInspectDetails summary{cursor:pointer;color:#bde3c4}
+[data-options="hardpoint-transition"] .hardpointHealthReasons{margin:var(--vg-6) 0;padding-left:1.25rem;display:grid;gap:var(--vg-4)}

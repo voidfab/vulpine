@@ -1,0 +1,43 @@
+.textComposer {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  color: inherit;
+  font: inherit;
+}
+.textComposer .textComposerLabel { font-size: .875rem; font-weight: 600; }
+.textComposer .textComposerEntry { display: flex; align-items: flex-end; gap: 8px; min-width: 0; }
+.textComposer textarea {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  min-height: 64px;
+  max-height: 200px;
+  resize: vertical;
+  padding: 12px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.textComposer textarea::placeholder { color: inherit; opacity: .65; }
+.textComposer button {
+  flex: none;
+  min-width: 64px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.textComposer button:disabled { opacity: .5; cursor: not-allowed; }
+.textComposer textarea:focus-visible, .textComposer button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.textComposer .textComposerHint { margin: 0; font-size: .8125rem; line-height: 1.5; overflow-wrap: anywhere; }

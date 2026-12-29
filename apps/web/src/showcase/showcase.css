@@ -1,0 +1,87 @@
+/* The showcase is a page, not the vigil: it scrolls and has its own ground. The document scrolls on html
+   only. A body that scrolls too (overflow other than visible) is the sticky bar's scrollport, and it moves with the
+   page, so the bar never stuck. */
+html{overflow:auto!important;background:#0c0f0d!important;min-height:100%}
+body{overflow:visible!important;background:#0c0f0d!important;min-height:100%}
+.scPage{padding:0 16px 48px;color:#cfd9d2;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
+/* ---------- the bar (bar.tsx) ---------- */
+/* Recover stage space through outer gaps, not smaller type/targets; phone spacing is overridden below. */
+.scBar{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:var(--vg-4) var(--vg-16);padding:var(--vg-4) 0;background:#0c0f0dee;border-bottom:1px solid #22302a}
+.scBarHead{display:flex;align-items:center;gap:1rem;min-width:0}
+.scBar h1{margin:0;font:400 1.3rem/1 "Michroma",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8fe39a;white-space:nowrap}
+/* Capitals only. The lift centers the face's capitals in this 1-high line box; a descender (the g of
+   "Vigil") hangs below the box, and the title-ink probe reads it there. */
+/* The display face draws its ink below the middle of its line box, so once the face has loaded the title is
+   lifted to its ink by the shared helper (the bar's data-display-ready and the title's .displayLift; the number and its
+   derivation are in ../fonts/display.css); a fallback face is never moved. Its content area is 5 em tall, so
+   the lifted (positioned) title would sit over the next row's buttons and take their clicks: it takes none (it is
+   not a control). */
+.scBar[data-display-ready] h1{pointer-events:none}
+.scBarMore{display:contents}
+.scBar nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--vg-4)}
+.scBar button,.scBar select{font:500 .78rem/1 ui-monospace,Menlo,monospace;background:transparent;color:#cfd9d2;border:1px solid #33443c;border-radius:999px;padding:var(--vg-6) var(--vg-10);cursor:pointer}
+.scBar button.on{background:#cfd9d2;color:#0c0f0d}
+.scMoreToggle{display:none}
+/* The panel button is as wide as its longest label (switches.ts panelLabelChars; a ch is a character in this face) */
+.scBar .scPanel{width:calc(var(--chars) * 1ch + 2 * var(--vg-10) + 2px);white-space:nowrap;text-align:center}
+.scEffects label{display:flex;align-items:center;gap:var(--vg-4);font:500 .72rem/1 ui-monospace,Menlo,monospace;color:#8a9a91}
+.scEffects input[type=range]{width:5rem}
+.scStats{font:500 .72rem/1.4 ui-monospace,Menlo,monospace;color:#8fe39a;padding:var(--vg-4);white-space:nowrap}
+/* The meters' own line, always one row: each meter keeps its place and its width, whatever it reads */
+.scMeters{flex-basis:100%;display:flex;flex-wrap:nowrap;gap:var(--vg-20);min-width:0;overflow:hidden}
+.scMeters [data-meter="page"]{min-width:44ch}
+.scMeters [data-meter="portrait"]{min-width:62ch}
+/* The rig's words in the bar's face, like the meters, and where the rig came from in words, not only on hover */
+.scRigLabel,.scRigNote{font:500 .72rem/1.4 ui-monospace,Menlo,monospace;padding:var(--vg-4);white-space:nowrap}
+.scRigLabel{color:#8fe39a}
+.scRigNote{color:#8a9a91}
+/* Below 1200 px the frame and phase groups stay and the rest waits behind "more" */
+@media (max-width:1199px){
+  .scMoreToggle{display:inline-block}
+  .scBar:not(.scMore) .scBarMore{display:none}
+}
+/* On a phone the bar is a column of rows, one per group. Each group's row WRAPS (it scrolled sideways under a fade, which cut its last control in half at
+   the right edge: the gate's clipped-at-edge), every control is at least 44 x 44 px, and the padding is on the 2 px
+   scale (8 x 12, it was 7.2 x 11.2). Wrapped 44 px rows of the frames and the phases would be five rows, over the
+   bar's 25 % cap (bar-share), so on a phone the Frames row waits behind "more" with the rest (choosing a frame folds
+   "more" away again); the closed bar is the title row and the phases. The open bar scrolls within the top half
+   of the screen (it was 75 %): wrapped, its rows are taller, and the render panel's card holds the bottom 40 %. The
+   meters stack, one per line, each holding two lines whatever it reads, so a reading that wraps moves nothing. */
+@media (max-width:640px){
+  .scBar{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--vg-6);padding:var(--vg-8) 0}
+  .scBar.scMore{max-height:50vh;overflow-y:auto}
+  .scBarHead{justify-content:space-between;flex-wrap:wrap;gap:var(--vg-6) var(--vg-16)}
+  .scBar h1{font-size:1rem;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  .scBar button,.scBar select{padding:var(--vg-8) var(--vg-12);min-width:44px;min-height:44px}
+  .scBar select{-webkit-appearance:none;appearance:none;height:44px;padding-right:var(--vg-24);background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5'%3E%3Cpath d='M0 0h8L4 5z' fill='%23cfd9d2'/%3E%3C/svg%3E") no-repeat right var(--vg-10) center/8px 5px}
+  .scBar:not(.scMore) nav[aria-label="Frames"]{display:none}
+  .scBar nav{flex-wrap:wrap}
+  .scBar nav>*{flex:none}
+  .scEffects input[type=range]{height:44px;margin:0}
+  .scRigLabel,.scRigNote{white-space:normal;flex:1 1 100%}
+  .scMeters{flex-direction:column;gap:var(--vg-4)}
+  .scMeters [data-meter]{min-width:0;min-height:calc(2 * 1.4em + 2 * var(--vg-4));white-space:normal;overflow-wrap:anywhere}
+}
+
+/* the render panel sits over the page, not on a stage: here at the bottom right, so it never covers the sticky bar
+   (top right, where the live page puts it, it covered the panel button that steps it at 1024 px) */
+.scPage .renderPanel{top:auto;bottom:max(1rem,env(safe-area-inset-bottom))}
+
+/* ---------- the stages (StageGrid.tsx, stage.ts) ---------- */
+.scGrid{gap:28px;padding-top:24px}
+.scGrid.all{display:grid;align-items:start}
+.scGrid.single{display:flex;flex-wrap:wrap;align-items:flex-start}
+.scCard{margin:0;display:grid;gap:var(--vg-10);min-width:0;align-content:start}
+.scStages{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px}
+.scCard figcaption{max-width:min(100%,62ch);font-size:.85rem;color:#8a9a91}
+.scCard figcaption b{color:#e6ede8;font-weight:600;margin-right:.35rem}
+/* The fits line is #6e8278, 4.70:1 on the page's #0c0f0d (it was #5f7068, 3.67:1), still the
+   quietest of the caption's three lines */
+.scCard figcaption span{display:block;font:400 .72rem/1.4 ui-monospace,Menlo,monospace;color:#6e8278}
+.scStage{position:relative;flex:none;overflow:hidden;border-radius:12px;box-shadow:0 0 0 1px #000,0 18px 40px -22px #000}
+/* A stage is its device's screen (the size container vigil-stage) */
+.scScreen{position:absolute;left:0;top:0;transform-origin:0 0;background:radial-gradient(circle at 50% 15%,#071a13 0,#020806 55%,#000 100%);container:vigil-stage/size}
+.scScreen .shell{width:100%;height:100%}
+
+/* A panel or frame that fails to draw says so in its own place; the notice's look is in frames.css (.vigilFault), shared with the live page */

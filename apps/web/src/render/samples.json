@@ -1,0 +1,192 @@
+[
+  {
+    "renderId": "gateway-events",
+    "kind": "bar.v1",
+    "status": "complete",
+    "ttlMs": null,
+    "data": {
+      "title": "Gateway events, last 15 min",
+      "unit": "events",
+      "series": [
+        {
+          "label": "gateway.stt",
+          "values": [14]
+        },
+        {
+          "label": "gateway.owner-capacity",
+          "values": [6]
+        },
+        {
+          "label": "gateway.room_speakers",
+          "values": [3]
+        },
+        {
+          "label": "gateway.enrolled_gate",
+          "values": [1]
+        }
+      ]
+    }
+  },
+  {
+    "renderId": "sample-sparkline",
+    "kind": "sparkline.v1",
+    "status": "complete",
+    "ttlMs": null,
+    "data": {
+      "title": "Turns per minute",
+      "series": [
+        {
+          "label": "turns",
+          "values": [20, 22, 25, 27, 29, 30, 31, 32, 32, 32, 31, 30, 28, 26, 24, 22, 19, 17, 15, 13, 11, 10, 9, 8, 8, 8, 9, 11, 12, 14, 35, 19, 21, 24, 26, 28, 30, 31, 32, 32, 32, 31, 30, 29, 27, 25, 23, 20]
+        }
+      ]
+    }
+  },
+  {
+    "renderId": "sample-line",
+    "kind": "line.v1",
+    "status": "partial",
+    "ttlMs": null,
+    "data": {
+      "title": "First audio, ms",
+      "unit": "ms",
+      "series": [
+        {
+          "label": "p50",
+          "values": [200, 220, 250, 270, 290, 300, 310, 320, 320, 320, 310, 300, 280, 260, 240, 220, 190, 170, 150, 130, 110, 100, 90, 80, 80, 80, 90, 110, 120, 140, 350, 190, 210, 240, 260, 280, 300, 310, 320, 320, 320, 310, 300, 290, 270, 250, 230, 200]
+        },
+        {
+          "label": "p95",
+          "values": [320, 352, 400, 432, 464, 480, 496, 512, 512, 512, 496, 480, 448, 416, 384, 352, 304, 272, 240, 208, 176, 160, 144, 128, 128, 128, 144, 176, 192, 224, 560, 304, 336, 384, 416, 448, 480, 496, 512, 512, 512, 496, 480, 464, 432, 400, 368, 320]
+        }
+      ]
+    }
+  },
+  {
+    "renderId": "sample-table",
+    "kind": "table.v1",
+    "status": "complete",
+    "ttlMs": null,
+    "data": {
+      "columns": ["component", "rows", "last"],
+      "rows": [
+        ["gateway.stt", "14", "14:31"],
+        ["gateway.owner-capacity", "6", "14:22"]
+      ]
+    }
+  },
+  {
+    "renderId": "sample-heatmap",
+    "kind": "heatmap.v1",
+    "status": "complete",
+    "ttlMs": null,
+    "data": {
+      "title": "Updates by hour",
+      "unit": "updates",
+      "x_labels": ["00h", "01h", "02h", "03h", "04h", "05h", "06h", "07h", "08h", "09h", "10h", "11h", "12h", "13h", "14h", "15h", "16h", "17h", "18h", "19h", "20h", "21h", "22h", "23h"],
+      "y_labels": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+      "cells": [
+        [0, 0, 1, 3, 5, 3, 5, 7, 10, 12, 9, 11, 12, 13, 13, 9, 9, 8, 8, 7, 2, 2, 1, 2],
+        [0, 1, 3, 0, 2, 5, 7, 9, 7, 9, 11, 13, 14, 10, 10, 11, 11, 10, 5, 4, 4, 4, 3, 0],
+        [2, 0, 0, 2, 4, 7, 4, 6, 9, 11, 13, 10, 11, 12, 12, 13, 8, 7, 7, 6, 6, 1, 0, 1],
+        [0, 0, 2, 4, 1, 4, 6, 8, 11, 8, 10, 12, 13, 14, 9, 10, 10, 9, 9, 3, 3, 3, 2, 3],
+        [1, 2, 0, 1, 3, 6, 8, 5, 8, 10, 12, 14, 10, 11, 11, 12, 12, 6, 6, 5, 5, 5, 0, 0],
+        [0, 0, 0, 0, 2, 0, 2, 4, 7, 9, 6, 8, 9, 10, 10, 6, 6, 5, 5, 4, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 2, 4, 6, 4, 6, 8, 10, 11, 7, 7, 8, 8, 7, 2, 1, 1, 1, 0, 0]
+      ]
+    }
+  },
+  {
+    "renderId": "sample-unknown",
+    "kind": "pie.v1",
+    "status": "complete",
+    "ttlMs": null,
+    "data": {
+      "title": "A kind this build does not draw",
+      "series": [
+        {
+          "label": "x",
+          "values": [1]
+        }
+      ]
+    }
+  },
+  {
+    "renderId": "sample-card",
+    "kind": "card.v1",
+    "status": "complete",
+    "ttlMs": null,
+    "data": {
+      "title": "Week ahead",
+      "subtitle": "five days",
+      "summary": "Mild and dry until Thursday, then rain on Friday.",
+      "flag": { "text": "rain Fri", "state": "warn" },
+      "headline": { "value": 18, "unit": "°C", "delta": 3, "better": "up", "caption": "high today, warmer than yesterday" },
+      "blocks": [
+        {
+          "type": "forecast.v1",
+          "unit": "°C",
+          "days": [
+            { "label": "Mon", "sky": "clear", "high": 18, "low": 7 },
+            { "label": "Tue", "sky": "partly", "high": 21, "low": 9 },
+            { "label": "Wed", "sky": "cloudy", "high": 19, "low": 8 },
+            { "label": "Thu", "sky": "drizzle", "high": 15, "low": 5, "precip_pct": 40 },
+            { "label": "Fri", "sky": "rain", "high": 16, "low": 6, "precip_pct": 80 }
+          ]
+        }
+      ],
+      "note": "forecast · updated 06:00"
+    }
+  },
+  {
+    "renderId": "sample-visual",
+    "kind": "visual.v1",
+    "status": "complete",
+    "ttlMs": null,
+    "data": {
+      "title": "Latency by region",
+      "summary": "ap-south is the slowest region at 205 ms.",
+      "script": "local s = ui.state { metric = \"p95\" }\nlocal regions = { \"us-east\", \"us-west\", \"eu-west\", \"ap-south\" }\nlocal p95 = { 182, 151, 140, 205 }\nlocal p99 = { 240, 198, 210, 290 }\nreturn function()\n  local values = s.metric == \"p95\" and p95 or p99\n  return ui.column { gap = 12,\n    ui.tabs { options = { \"p95\", \"p99\" }, value = s.metric, on_change = function(v) s.metric = v end },\n    ui.chart { type = \"bar\", label = \"Latency \" .. s.metric, unit = \"ms\", x = regions,\n      series = { { name = s.metric, values = values } } },\n    ui.row { gap = 8,\n      ui.stat { label = \"slowest\", value = math.max(table.unpack(values)), unit = \"ms\", tone = \"warn\" },\n      ui.stat { label = \"regions\", value = #regions },\n    },\n  }\nend\n"
+    }
+  },
+  {
+    "renderId": "sample-file",
+    "kind": "file.v1",
+    "status": "complete",
+    "ttlMs": null,
+    "data": {
+      "title": "floor-plan.pdf",
+      "summary": "PDF, 2.1 MB, page 3",
+      "name": "floor-plan.pdf",
+      "mime": "application/pdf",
+      "size": 2200000,
+      "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+      "page": 3
+    }
+  },
+  {
+    "renderId": "sample-links",
+    "kind": "links.v1",
+    "status": "complete",
+    "ttlMs": null,
+    "data": {
+      "title": "Unread articles",
+      "summary": "One unread article.",
+      "items": [
+        { "label": "A new bridge", "detail": "Example News", "url": "https://news.example.org/bridge" }
+      ]
+    }
+  },
+  {
+    "renderId": "sample-page",
+    "kind": "page.v1",
+    "status": "complete",
+    "ttlMs": null,
+    "data": {
+      "name": "retro-weather",
+      "title": "Retro weather",
+      "summary": "Retro weather, a web page.",
+      "url": "https://example.com/"
+    }
+  }
+]

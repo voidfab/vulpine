@@ -1,0 +1,6 @@
+# Installs, builds, and the checkout of vulpine-protocol that sits beside this code.
+node_modules/
+dist/
+/vulpine-protocol/
+.env
+.env.*

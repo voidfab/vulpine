@@ -1,0 +1,589 @@
+/* Vigil's Eros register. Its colors, type, spacing and motion are its own and stay
+   inside this frame. */
+.frame-eros,
+.erosFrame {
+  --eros-void: #06070A;
+  --eros-panel: #0B0C10;
+  --eros-raised: #12141A;
+  --eros-bar: #22242C;
+  --eros-faint: #3E424C;
+  --eros-dim: #767A85;
+  --eros-muted: #8D919B;
+  --eros-soft: #B4B7C0;
+  --eros-paper: #EDEDF2;
+  --eros-paper-2: #D8D9E0;
+  --eros-accent: #7B3DFF;
+  --eros-accent-hover: #9B6BFF;
+  --eros-accent-pressed: #5C21E0;
+  --eros-accent-text: #9B6BFF;
+  --eros-state-pass: #00E06A;
+  --eros-state-held: #FFD400;
+  --eros-state-failed: #E8102A;
+  --eros-state-failed-tx: #FF4A5F;
+  --eros-font-display: 'Chakra Petch', system-ui, sans-serif;
+  --eros-font-body: 'Chakra Petch', system-ui, sans-serif;
+  --eros-font-data: 'JetBrains Mono', ui-monospace, monospace;
+  --eros-space-1: 4px;
+  --eros-space-2: 8px;
+  --eros-space-3: 12px;
+  --eros-space-4: 16px;
+  --eros-space-5: 24px;
+  --eros-space-6: 32px;
+  --eros-space-7: 48px;
+  --eros-space-8: 64px;
+  --eros-space-9: 96px;
+  --eros-space-10: 128px;
+  --eros-line: 1px solid rgba(237, 237, 242, 0.14);
+  --eros-line-strong: 1px solid rgba(237, 237, 242, 0.22);
+  --eros-crop-ink: rgba(237, 237, 242, 0.60);
+  --eros-radius: 0;
+  --eros-shadow: none;
+  --eros-dur-control: 90ms;
+  --eros-ease: linear;
+  --eros-focus-ring: 2px solid var(--eros-accent);
+  --eros-focus-offset: 3px;
+  --eros-disabled-opacity: .45;
+  --eros-reader-floor: 12rem;
+
+  /* Explicit primary-profile contract, plus bridges for the reused neutral behavior surfaces. */
+  --workspace-bg: var(--eros-void);
+  --workspace-surface: var(--eros-panel);
+  --workspace-field: var(--eros-raised);
+  --workspace-line: rgba(237, 237, 242, 0.22);
+  --workspace-text: var(--eros-paper);
+  --workspace-muted: var(--eros-muted);
+  --workspace-accent: var(--eros-accent);
+  --workspace-accent-ink: #FFFFFF;
+  --workspace-danger: var(--eros-state-failed-tx);
+  --workspace-ring: var(--eros-accent);
+  --workspace-font: var(--eros-font-body);
+  --workspace-mono: var(--eros-font-data);
+  --minimal-ground: var(--workspace-bg);
+  --minimal-paper: var(--workspace-surface);
+  --minimal-well: var(--workspace-field);
+  --minimal-ink: var(--workspace-text);
+  --minimal-quiet: var(--workspace-muted);
+  --minimal-line: var(--workspace-line);
+  --minimal-accent: var(--eros-accent-text);
+  --minimal-button: var(--workspace-accent);
+  --minimal-button-ink: var(--workspace-accent-ink);
+  --minimal-error: var(--workspace-danger);
+  --cl-ground: var(--eros-void);
+  --cl-well: var(--eros-panel);
+  --cl-hair: var(--workspace-line);
+  --cl-ink: var(--eros-paper);
+  --cl-bright: var(--eros-paper);
+  --cl-quiet: var(--eros-muted);
+  --cl-green: var(--eros-accent-text);
+  --cl-amber: var(--eros-state-held);
+  --cl-red: var(--eros-state-failed-tx);
+  --cl-blue: var(--eros-soft);
+  --cl-sans: var(--eros-font-body);
+  --cl-mono: var(--eros-font-data);
+  /* The card kit already exposes these roles. Keep its blocks/data and explicit looks intact; an unadorned
+     card inherits this frame, not :root's graphite shell. Raised planes keep small good/held text AA in plate. */
+  --panel-page: var(--eros-void);
+  --panel-ground: var(--eros-raised);
+  --panel-well: var(--eros-raised);
+  --panel-edge: var(--workspace-line);
+  --panel-hairline: var(--workspace-line);
+  --panel-ink: var(--eros-paper);
+  --panel-ink-soft: var(--eros-soft);
+  --panel-quiet: var(--eros-muted);
+  --panel-mark: var(--eros-muted);
+  --panel-mark-soft: var(--eros-bar);
+  --panel-dot: var(--eros-bar);
+  --panel-accent: var(--eros-accent-text);
+  --panel-accent-ink: var(--eros-void);
+  --panel-accent-tint: var(--eros-raised);
+  --panel-good: var(--eros-state-pass);
+  --panel-good-tint: var(--eros-raised);
+  --panel-warn: var(--eros-state-held);
+  --panel-warn-tint: var(--eros-raised);
+  --panel-bad: var(--eros-state-failed-tx);
+  --panel-bad-tint: var(--eros-raised);
+  --panel-radius: 0px;
+  --panel-well-radius: 0px;
+  --panel-mono: var(--eros-font-data);
+  --panel-sans: var(--eros-font-body);
+  --panel-shadow: none;
+  --pnl-title-font: var(--eros-font-body);
+  --pnl-title-case: none;
+  --pnl-title-track: -.01em;
+  --pnl-label-font: var(--eros-font-data);
+  --pnl-label-case: none;
+  --pnl-label-track: .04em;
+  --pnl-chip-radius: 0px;
+  --pnl-tile-radius: 0px;
+  --pnl-tile-border: var(--eros-line-strong);
+  --pnl-tile-ink: var(--eros-soft);
+  --pnl-bar-radius: 0px;
+  --pnl-dot-radius: 0px;
+  --pnl-brackets: none;
+  --pnl-led: none;
+  --pnl-scan: none;
+  --pnl-flag-open: none;
+  --pnl-flag-close: none;
+  --line: var(--workspace-line);
+  --dim: var(--eros-panel);
+  --bright: var(--eros-paper);
+  --glow: var(--eros-paper);
+  --quiet: var(--eros-muted);
+  --yellow: var(--eros-accent-text);
+  color-scheme: dark;
+  color: var(--eros-paper);
+  background: var(--eros-void);
+  font: 400 1rem/1.65 var(--eros-font-body);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+  text-shadow: none;
+}
+.frame-eros[data-mode="plate"],
+.erosFrame[data-mode="plate"] {
+  --eros-void: #EFEEE9;
+  --eros-panel: #E3E1DA;
+  --eros-raised: #FFFFFF;
+  --eros-bar: #D5D2C9;
+  --eros-paper: #0E1014;
+  --eros-paper-2: #23262C;
+  --eros-ink-soft: #3A3D44;
+  --eros-ink-muted: #6A6D74;
+  --eros-ink-dim: #7C7F86;
+  --eros-ink-faint: #C3C0B8;
+  --eros-soft: var(--eros-ink-soft);
+  /* Application small text uses canonical soft ink (AA on plate panels); the primitive muted ink stays available. */
+  --eros-muted: var(--eros-ink-soft);
+  --eros-dim: var(--eros-ink-dim);
+  --eros-faint: var(--eros-ink-faint);
+  --eros-accent: #5C21E0;
+  --eros-accent-hover: #4A16C8;
+  --eros-accent-pressed: #2B0A7C;
+  --eros-accent-text: #5C21E0;
+  --eros-state-pass: #0A7A3E;
+  --eros-state-held: #8A6A00;
+  --eros-state-failed: #C40018;
+  --eros-state-failed-tx: var(--eros-state-failed);
+  --eros-line: 1px solid rgba(14, 16, 20, 0.18);
+  --eros-line-strong: 1px solid rgba(14, 16, 20, 0.35);
+  --eros-crop-ink: rgba(14, 16, 20, 0.55);
+  --workspace-line: rgba(14, 16, 20, 0.35);
+  color-scheme: light;
+}
+.shell.frame-eros[data-frame="eros"] { position: relative; padding: 0; place-items: stretch; background-image: none; }
+.frame-eros *, .erosFrame * { box-sizing: border-box; }
+.frame-eros :is(button, input, select, textarea, summary),
+.erosFrame :is(button, input, select, textarea, summary) {
+  font-family: var(--eros-font-data);
+  font-style: normal;
+  letter-spacing: .06em;
+  text-shadow: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+.frame-eros :is(button, a, input, select, textarea, summary, [tabindex]):focus-visible,
+.erosFrame :is(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--eros-focus-ring);
+  outline-offset: var(--eros-focus-offset);
+}
+.frame-eros :is(.minimalScroller, .clScroller, .minimalSettingsBody, .minimalSettingsTabs, .minimalMemoryList):focus-visible,
+.frame-eros :is(.minimalSettings, .minimalTranscriptDialog, .minimalMemoryDialog) :focus-visible,
+.erosFrame :is(button, textarea, summary, .minimalScroller):focus-visible { outline: var(--eros-focus-ring); outline-offset: -3px; }
+.frame-eros :is(button, input, select, textarea):disabled,
+.erosFrame :is(button, input, select, textarea):disabled { opacity: var(--eros-disabled-opacity); cursor: not-allowed; }
+.frame-eros ::selection, .erosFrame ::selection { background: var(--eros-accent); color: #FFFFFF; }
+
+/* One paired horizontal stage above a dominant reader; there is no permanent three-column dashboard. */
+.erosFrame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  grid-template-rows: max-content minmax(min-content, 1fr);
+  overflow-y: auto;
+  isolation: isolate;
+}
+.erosFrame :is(h1, h2, h3, p) { margin: 0; }
+.erosFrame button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  color: var(--eros-soft);
+  background: transparent;
+  font: 400 .6875rem/1.5 var(--eros-font-data);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: color var(--eros-dur-control) var(--eros-ease), background-color var(--eros-dur-control) var(--eros-ease), border-color var(--eros-dur-control) var(--eros-ease);
+}
+.erosFrame button:hover:not(:disabled) { color: var(--eros-paper); background: var(--eros-raised); }
+.erosFrame button:active:not(:disabled) { border-color: var(--eros-accent-pressed); }
+.erosHeader { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 24px; min-width: 0; min-height: 56px; padding: max(4px, env(safe-area-inset-top)) 24px 4px; border-bottom: var(--eros-line); }
+.erosIdentity { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; min-width: 0; }
+.erosBrand { font: 700 1.375rem/1.2 var(--eros-font-display); letter-spacing: -.025em; }
+.erosPersona { color: var(--eros-muted); font: 400 .6875rem/1.5 var(--eros-font-data); letter-spacing: .06em; overflow-wrap: anywhere; }
+.erosConnection { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; color: var(--eros-muted); font: 400 .6875rem/1.5 var(--eros-font-data); text-transform: uppercase; letter-spacing: .08em; overflow-wrap: anywhere; }
+.erosConnection::before { content: '·'; color: var(--eros-muted); }
+.erosConnection[data-connected="true"]::before { content: '■'; color: var(--eros-accent-text); }
+.erosHeaderActions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.erosPanelsControl { position: relative; }
+.erosPanelsMenu { position: absolute; inset: calc(100% + 4px) 0 auto auto; z-index: 20; width: min(17rem, calc(100vw - 32px)); max-height: min(28rem, 70dvh); overflow: auto; padding: 8px; border: var(--eros-line-strong); background: var(--eros-raised); box-shadow: none; }
+.erosPanelsMenu > p { padding: 8px 12px; color: var(--eros-muted); font: 400 .6875rem/1.5 var(--eros-font-data); letter-spacing: .16em; text-transform: uppercase; }
+.erosPanelsMenu > button { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; }
+.erosPanelsMenu > button[aria-pressed="true"] { color: var(--eros-paper); background: var(--eros-panel); border-inline-start: 2px solid var(--eros-accent); }
+.erosPanelsMenu > button[aria-pressed="true"] > span { color: var(--eros-accent-text); }
+.erosPanelBatch { display: flex; flex-wrap: wrap; gap: 4px; border-top: var(--eros-line); margin-top: 8px; padding-top: 8px; }
+.erosPanelBatch > button { flex: 1 1 6rem; border: var(--eros-line); }
+.erosNav { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; gap: 4px; min-width: 0; padding-block: 12px 0; border-inline-end: var(--eros-line); background: var(--eros-void); }
+.erosNav > button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding-inline: 16px; text-align: left; text-transform: none; }
+.erosNav > button > span { flex: none; width: 12px; color: var(--eros-muted); }
+.erosNav > button[aria-current] { border-inline-start: 2px solid var(--eros-accent); background: var(--eros-raised); color: var(--eros-paper); }
+.erosNav > button[aria-current] > span { color: var(--eros-accent-text); }
+.erosWorkingProfile { display: grid; gap: 8px; margin-top: auto; padding: 24px 16px 8px; border-top: var(--eros-line); }
+.erosWorkingProfile > span { color: var(--eros-muted); font: 400 .6875rem/1.5 var(--eros-font-data); }
+.erosWorkingProfile > button { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-inline: 0; text-align: left; text-transform: none; color: var(--eros-paper); }
+.erosWorkspace { grid-column: 2; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: [heading] auto [stage] auto [observe] auto [reader] minmax(var(--eros-reader-floor), 1fr) [history] auto [dock] auto; min-width: 0; min-height: min-content; }
+.erosStage { grid-column: 1; grid-row: stage; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 0; padding: 0 32px; border-bottom: var(--eros-line-strong); background: var(--eros-panel); }
+.erosStage[data-parties="single"] { grid-template-columns: minmax(0, 1fr); }
+.erosStageHeading { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-width: 0; padding: 8px 0; border-bottom: var(--eros-line); color: var(--eros-muted); font: 400 .6875rem/1.5 var(--eros-font-data); letter-spacing: .08em; }
+.erosParty { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: start; grid-template-areas: 'identity presence' 'state presence' 'profile profile'; gap: 8px 16px; min-width: 0; min-height: 176px; padding: 16px 24px 8px 0; }
+.erosParty + .erosParty { padding-inline: 24px 0; border-inline-start: var(--eros-line); }
+.erosPartyHeading { grid-area: identity; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 4px; min-width: 0; }
+.erosPartyHeading > div { min-width: 0; }
+.erosPartyRole { color: var(--eros-muted); font: 400 .6875rem/1.5 var(--eros-font-data); letter-spacing: .08em; }
+.erosPartyHeading h2 { margin-top: 4px; font: 700 2.125rem/1.1 var(--eros-font-display); letter-spacing: -.025em; overflow-wrap: anywhere; }
+.erosPartyHeading .erosPartyHide { padding-inline: 0; text-align: left; }
+/* The well is a framed slot, a hairline box with the corner brackets over its corners. */
+.erosPresence { grid-area: presence; position: relative; min-width: 0; min-height: 96px; height: 100%; border: var(--eros-line); }
+.erosPresence::before, .erosPresence::after { position: absolute; width: 12px; height: 12px; border-style: solid; border-color: var(--eros-crop-ink); content: ''; pointer-events: none; z-index: 1; }
+.erosPresence::before { inset: -1px auto auto -1px; border-width: 2px 0 0 2px; }
+.erosPresence::after { inset: auto -1px -1px auto; border-width: 0 2px 2px 0; }
+.erosPresenceEmpty { display: grid; align-content: center; justify-items: center; gap: 4px; height: 100%; min-height: 96px; padding: 8px; text-align: center; color: var(--eros-muted); }
+.erosPresencePlaceholder { display: block; flex: none; width: 56px; height: 56px; }
+.erosPlaceholderPlane { fill: var(--eros-raised); }
+.erosPlaceholderBody { fill: var(--eros-soft); }
+.erosPlaceholderFace { fill: var(--eros-paper); }
+.erosPlaceholderCut { fill: var(--eros-panel); }
+.erosPresenceEmpty p { font: 400 .6875rem/1.5 var(--eros-font-data); overflow-wrap: anywhere; }
+.erosPartyState { grid-area: state; display: flex; align-items: baseline; gap: 8px; color: var(--eros-soft); font: 400 .6875rem/1.5 var(--eros-font-data); letter-spacing: .04em; overflow-wrap: anywhere; }
+.erosPartyState:is([data-presence-state="listening"], [data-presence-state="thinking"], [data-presence-state="speaking"]) > span { color: var(--eros-accent-text); }
+.erosPartyState[data-presence-state="needs attention"] { color: var(--eros-state-failed-tx); }
+.erosPartyProfile { grid-area: profile; min-width: 0; }
+.erosProfileFallback { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left; }
+/* Keep primary controls compact. The presence surface already names the unloaded/off state;
+   loading, permission errors and every enabled-avatar status remain readable. */
+.erosPartyProfile > .workspaceProfile { gap: 4px; font-size: .8125rem; }
+.erosPartyProfile > .workspaceProfile > .workspaceProfileIdentity { display: none; }
+.erosPartyProfile > .workspaceProfile > .workspaceProfileStatus { font: 400 .6875rem/1.5 var(--eros-font-data); }
+.erosPartyProfile > [data-workspace-profile="assistant"] > .workspaceProfileStatus[data-avatar-enabled="false"],
+.erosPartyProfile > [data-workspace-profile="user"] > .workspaceProfileStatus[data-camera-state="off"] { display: none; }
+.erosPartyProfile > .workspaceProfile > .workspaceProfileHint { font: 400 .6875rem/1.5 var(--eros-font-body); }
+.erosPartyProfile .workspaceProfileDisclosure { gap: 4px; }
+.erosPartyProfile .workspaceProfile .workspaceProfileButton { font: 400 .6875rem/1.5 var(--eros-font-data); }
+.erosPartyProfile > [data-workspace-profile="assistant"] { display: flex; flex-direction: column; }
+.erosPartyProfile > [data-workspace-profile="assistant"] > .workspaceProfileDisclosure { order: -1; }
+.erosPartyProfile > [data-workspace-profile="user"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.erosPartyProfile > [data-workspace-profile="user"] > .workspaceProfileActions { grid-column: 1; grid-row: 1; }
+.erosPartyProfile > [data-workspace-profile="user"] > .workspaceProfileActions > button { width: 100%; }
+.erosPartyProfile > [data-workspace-profile="user"] > .workspaceProfileDisclosure { display: contents; }
+.erosPartyProfile > [data-workspace-profile="user"] > .workspaceProfileDisclosure > button { grid-column: 2; grid-row: 1; justify-self: stretch; }
+.erosPartyProfile > [data-workspace-profile="user"] > :is(.workspaceProfileStatus, .workspaceProfileHint, .workspaceProfileError),
+.erosPartyProfile > [data-workspace-profile="user"] > .workspaceProfileDisclosure > .workspaceProfilePanel { grid-column: 1 / -1; }
+.erosFrame[data-mode="plate"] .workspaceProfile .workspaceProfileButton[data-primary] { background: var(--eros-raised); color: var(--eros-accent-text); }
+.erosFrame .erosPortrait { height: 100%; min-height: 96px; max-height: 160px; width: 100%; background: var(--eros-panel); box-shadow: none; }
+.erosFrame .erosPortrait :is(.portraitArt, .portraitFeed) { filter: none; opacity: 1; animation: none; transition: none; }
+.erosFrame :is(.portraitScan, .portraitStatic) { display: none; }
+.erosFrame .live2dHint { color: var(--eros-soft); font: 400 .6875rem/1.5 var(--eros-font-data); opacity: 1; }
+
+/* The existing real log owns following, late reflow, history, Copy and inline render panels. */
+/* Display-contents retains the real labeled section and its single reader; named tracks put its heading
+   above the stage without cloning any conversation controls or inventing another log. Empty tracks collapse. */
+.erosFrame .minimalConversation { display: contents; }
+.erosFrame .minimalConversationHeader { grid-column: 1; grid-row: heading; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; min-width: 0; padding: 8px 32px; border-bottom: var(--eros-line); }
+.erosFrame .minimalConversationHeader h1 { margin-inline-end: auto; font: 700 1.5rem/1.25 var(--eros-font-display); letter-spacing: -.025em; }
+.erosFrame .minimalLogActions { display: flex; flex-wrap: wrap; gap: 4px; }
+.erosFrame .minimalLogActions > button { color: var(--eros-muted); }
+.erosFrame .minimalObserve { grid-column: 1; grid-row: observe; padding: 8px 32px; border-bottom: var(--eros-line); color: var(--eros-accent-text); font: 400 .8125rem/1.6 var(--eros-font-body); overflow-wrap: anywhere; }
+.erosFrame .minimalScroller { grid-column: 1; grid-row: reader; min-width: 0; min-height: var(--eros-reader-floor); contain: size; overflow: auto; overscroll-behavior: contain; overflow-anchor: none; scroll-padding-block: 24px; scrollbar-width: thin; scrollbar-color: var(--workspace-line) var(--eros-void); }
+.erosFrame .minimalContent { min-width: 0; width: 100%; max-width: 80rem; margin-inline: auto; padding: 8px 32px 24px; }
+.erosFrame .minimalReadBar { grid-column: 1; grid-row: history; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-width: 0; padding: 4px 32px; border-top: var(--eros-line); color: var(--eros-muted); font: 400 .6875rem/1.5 var(--eros-font-data); }
+.erosFrame .minimalReadBar button { color: var(--eros-accent-text); }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clLog { gap: 0; font-family: var(--eros-font-body); }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clTurn { min-width: 0; padding: 16px 0; gap: 12px; border: 0; border-top: var(--eros-line); }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clTurn:first-child { border-top: 0; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clTurn::before { display: none; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clTurn[data-observed] { opacity: 1; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clMeta { position: static; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; width: auto; color: var(--eros-muted); font: 400 .6875rem/1.5 var(--eros-font-data); letter-spacing: .08em; text-transform: uppercase; }
+.erosFrame .clSerial { display: none; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clMeta time { margin: 0; color: var(--eros-muted); font-variant-numeric: tabular-nums; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) :is(.clLine, .clError) { min-width: 0; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clWho { overflow: visible; white-space: normal; overflow-wrap: anywhere; color: var(--eros-muted); font: 400 .6875rem/1.65 var(--eros-font-data); letter-spacing: .08em; text-transform: uppercase; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clText { min-width: 0; max-width: 80ch; font: 400 1.0625rem/1.65 var(--eros-font-body); color: var(--eros-paper); overflow-wrap: anywhere; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clUser .clText { color: var(--eros-soft); font-weight: 400; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clLive .clText { color: var(--eros-muted); font-style: normal; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clReply .clText > * { margin-block: 8px; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clReply .clText > :first-child { margin-top: 0; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clReply .clText > :last-child { margin-bottom: 0; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clText :is(h1, h2, h3) { font: 600 1.125em/1.4 var(--eros-font-body); letter-spacing: -.01em; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clText :is(ul, ol) { padding-inline-start: 24px; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clText pre { max-width: 100%; overflow: auto; padding: 12px; border: var(--eros-line); border-radius: 0; background: var(--eros-panel); font-size: .875em; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clText code { font-family: var(--eros-font-data); overflow-wrap: anywhere; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clText em { font-style: normal; text-decoration: underline; text-underline-offset: 3px; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clText table { display: block; width: 100%; max-width: 100%; overflow: auto; border-collapse: collapse; font-size: .875em; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clText :is(th, td) { padding: 8px 12px; border: var(--eros-line); text-align: left; background: var(--eros-panel); color: var(--eros-paper); }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) :is(.clChips, .clJobs, .clPanels, .clNote) { min-width: 0; margin-inline-start: 88px; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) :is(.clChip, .clJobKind, .clJobState, .clJobTime, .clPanelNote, .clAskAnswer, .clDivider, .clEnd, .clDropped, .clBadge) { font: 400 .6875rem/1.65 var(--eros-font-data); letter-spacing: .06em; text-transform: uppercase; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clChip { border: var(--eros-line); border-radius: 0; padding: 4px 8px; background: var(--eros-panel); color: var(--eros-soft); }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clChipMark { animation: none; font-family: var(--eros-font-data); }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clChip[data-state="running"] { border-color: var(--eros-accent); color: var(--eros-accent-text); }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clChip[data-state="error"] { border-color: var(--eros-state-failed); color: var(--eros-state-failed-tx); }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clJob { min-width: 0; padding: 8px 12px; border: var(--eros-line); border-radius: 0; background: var(--eros-panel); }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clJobTime { grid-column: 2 / -1; margin: 0; white-space: normal; color: var(--eros-muted); }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clJobState { white-space: normal; overflow-wrap: anywhere; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clRunning { position: static; margin: 0; padding: 16px 0; border-color: var(--workspace-line); background: var(--eros-void); box-shadow: none; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clRunning h3 { margin: 0 0 8px; color: var(--eros-muted); font: 400 .6875rem/1.65 var(--eros-font-data); letter-spacing: .16em; text-transform: uppercase; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clRunning .clJobs { margin-inline-start: 0; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clJob.clJobCompact { grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 8px; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clJobCompact .clJobTime { grid-column: 2 / -1; grid-row: 2; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clAsk { min-width: 0; margin: 0; padding: 12px; border: var(--eros-line); border-radius: 0; grid-template-columns: 72px minmax(0, 1fr); gap: 8px 16px; background: var(--eros-panel); }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clAskAnswer { grid-column: 2; }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clBadge { padding: 2px 8px; border: var(--eros-line); border-radius: 0; color: var(--eros-muted); }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clDivider { flex-wrap: wrap; gap: 8px; color: var(--eros-muted); }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clDivider::before,
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clDivider::after { background: var(--workspace-line); }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) :is(.clError, .clError .clWho) { color: var(--eros-state-failed-tx); }
+:is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .drawerEmpty { padding: 32px 0; color: var(--eros-muted); font: 400 1rem/1.65 var(--eros-font-body); letter-spacing: normal; text-transform: none; }
+.erosFrame .minimalPanelHome { min-width: 0; margin-top: 16px; }
+.erosFrame .minimalPanelHome .renderPanel { position: static; inset: auto; translate: none; transform: none; width: 100%; max-height: none; overflow: visible; }
+
+/* Talk stays beside the typed field; all real recovery actions get full rows instead of clipping either. */
+.erosFrame .minimalDock { grid-column: 1; grid-row: dock; display: grid; grid-template-columns: 80px minmax(0, 1fr); align-items: start; gap: 8px 12px; min-width: 0; padding: 16px 32px max(12px, env(safe-area-inset-bottom)); border-top: var(--eros-line-strong); background: var(--eros-panel); }
+.erosFrame .textComposer { grid-column: 2; grid-row: 1; display: grid; gap: 4px; min-width: 0; width: 100%; margin: 0; }
+.erosFrame .textComposerLabel { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.erosFrame .textComposerEntry { display: grid; grid-template-columns: minmax(0, 1fr) 80px; align-items: start; gap: 8px; }
+.erosFrame .textComposer textarea { height: 56px; min-height: 56px; max-height: min(12rem, 32dvh); resize: vertical; padding: 12px; border: var(--eros-line-strong); border-radius: 0; background: var(--eros-void); color: var(--eros-paper); font: 400 1rem/1.5 var(--eros-font-body); letter-spacing: normal; }
+.erosFrame .textComposer textarea::placeholder { color: var(--eros-muted); opacity: 1; }
+.erosFrame .textComposer button { min-height: 56px; min-width: 0; padding-inline: 8px; border: var(--eros-line-strong); border-radius: 0; font: 400 .6875rem/1.5 var(--eros-font-data); }
+.erosFrame .textComposer .textComposerHint { color: var(--eros-muted); font: 400 .6875rem/1.5 var(--eros-font-body); }
+.erosFrame .minimalVoiceActions { display: contents; }
+.erosFrame .minimalVoiceActions > button:not(.minimalPrimary) { grid-column: 1 / -1; min-height: 44px; padding: 8px 12px; border: var(--eros-line-strong); text-align: left; }
+.erosFrame .minimalPrimary { grid-column: 1; grid-row: 1; align-self: start; width: 100%; min-width: 0; min-height: 56px; padding: 8px; background: var(--eros-accent); color: #FFFFFF; }
+.erosFrame .minimalPrimary:hover:not(:disabled) { background: var(--eros-accent-hover); color: #FFFFFF; }
+.erosFrame .minimalPrimary:active:not(:disabled) { background: var(--eros-accent-pressed); }
+.erosFrame .minimalPrimary[data-recording="true"] { border-color: var(--eros-state-failed); background: var(--eros-raised); color: var(--eros-state-failed-tx); }
+.erosFrame .minimalPrimary:disabled { border: var(--eros-line); background: var(--eros-raised); color: var(--eros-muted); }
+.erosFrame[data-mode="plate"] .minimalPrimary { background: var(--eros-raised); border-color: var(--eros-accent); color: var(--eros-accent-text); }
+.erosFrame .minimalVoiceInfo { grid-column: 1 / -1; grid-row: 2; min-width: 0; color: var(--eros-muted); font: 400 .6875rem/1.5 var(--eros-font-body); }
+.erosFrame .minimalNotice { margin-top: 4px; color: var(--eros-soft); overflow-wrap: anywhere; }
+.erosFrame .minimalVoiceHint { overflow-wrap: anywhere; }
+.erosFrame .minimalError { grid-column: 1 / -1; color: var(--eros-state-failed-tx); font: 400 .875rem/1.5 var(--eros-font-body); overflow-wrap: anywhere; }
+
+/* Sibling surfaces: opaque planes, square geometry, the same two typefaces and focus language. */
+.shell.frame-eros :is(.minimalMemoryOverlay, .minimalTranscriptOverlay.transcriptDrawer.conversationDrawer, .minimalSettingsOverlay, .minimalLoadingOverlay, .herdrConfirmationOverlay) { background: var(--eros-void); color: var(--eros-paper); backdrop-filter: none; font: 400 1rem/1.65 var(--eros-font-body); text-shadow: none; }
+.shell.frame-eros :is(.minimalMemoryDialog, .minimalTranscriptDialog, .minimalSettings, .minimalLoadingDialog, .herdrConfirmationModal) { min-width: 0; border: var(--eros-line-strong); border-radius: 0; background: var(--eros-panel); color: var(--eros-paper); box-shadow: none; text-shadow: none; }
+.shell.frame-eros :is(.minimalSettings, .minimalTranscriptDialog, .minimalMemoryDialog, .minimalLoadingDialog, .herdrConfirmationModal) :is(button, input, select, summary) { min-height: 44px; border-radius: 0; background: var(--eros-raised); color: var(--eros-paper); border-color: var(--workspace-line); font: 400 .8125rem/1.5 var(--eros-font-data); letter-spacing: .04em; text-transform: none; box-shadow: none; }
+.shell.frame-eros :is(.minimalSettings, .minimalTranscriptDialog, .minimalMemoryDialog, .minimalLoadingDialog, .herdrConfirmationModal) button { min-width: 44px; padding: 8px 12px; cursor: pointer; }
+.shell.frame-eros :is(.minimalSettings, .minimalTranscriptDialog, .minimalMemoryDialog, .minimalLoadingDialog, .herdrConfirmationModal) button:hover:not(:disabled) { background: var(--eros-bar); color: var(--eros-paper); }
+.shell.frame-eros :is(.minimalMemoryHeader, .minimalSettingsHeader, .minimalLoadingDialog header, .minimalTranscriptDialog > header) { min-width: 0; flex-wrap: wrap; gap: 8px 24px; padding: 16px 24px; border-bottom: var(--eros-line); background: var(--eros-panel); }
+.shell.frame-eros :is(.minimalMemoryHeader, .minimalSettingsHeader, .minimalLoadingDialog, .minimalTranscriptDialog .drawerTitle, .herdrConfirmationModal) h2 { margin: 0; color: var(--eros-paper); font: 700 1.5rem/1.25 var(--eros-font-display); letter-spacing: -.02em; text-transform: none; }
+.shell.frame-eros :is(.minimalMemoryHeader p, .minimalMemoryMeta, .minimalMemoryCurrent, .minimalMemoryEmpty, .minimalMemoryHint, .minimalLoadingDialog p, .drawerCount, .drawerObserving) { color: var(--eros-muted); font-family: var(--eros-font-data); font-size: .6875rem; line-height: 1.65; letter-spacing: .04em; }
+.shell.frame-eros .minimalMemoryDialog { width: min(100%, 32rem); }
+.shell.frame-eros .minimalMemoryList { min-width: 0; padding: 8px; scrollbar-color: var(--workspace-line) var(--eros-panel); }
+.shell.frame-eros .minimalMemoryList .minimalMemoryOption { margin-block: 0; padding: 12px 16px; border: 0; border-bottom: var(--eros-line); border-inline-start: 2px solid transparent; background: var(--eros-panel); }
+.shell.frame-eros .minimalMemoryList .minimalMemoryOption[aria-selected="true"] { border-inline-start-color: var(--eros-accent); background: var(--eros-raised); }
+.shell.frame-eros .minimalMemoryName { color: var(--eros-paper); font: 600 1.0625rem/1.4 var(--eros-font-body); }
+.shell.frame-eros .minimalMemoryCurrent { color: var(--eros-accent-text); text-transform: uppercase; }
+.shell.frame-eros .minimalMemoryHint { margin-top: 0; padding: 12px 24px; border-top: var(--eros-line); }
+.shell.frame-eros .minimalTranscriptOverlay { --cl-sans: var(--eros-font-body); --cl-mono: var(--eros-font-data); --cl-green: var(--eros-accent-text); --cl-amber: var(--eros-state-held); --cl-blue: var(--eros-soft); }
+.shell.frame-eros .minimalTranscriptOverlay .minimalTranscriptDialog { grid-template-columns: minmax(0, 1fr); }
+.shell.frame-eros .minimalTranscriptOverlay .drawerTitle { flex-basis: 16rem; }
+.shell.frame-eros .minimalTranscriptOverlay .clScroller { min-width: 0; padding: 8px 32px 24px; scrollbar-color: var(--workspace-line) var(--eros-panel); }
+.shell.frame-eros .minimalTranscriptOverlay .clScroller > div { width: 100%; max-width: 80ch; }
+.shell.frame-eros .minimalTranscriptOverlay .drawerReadBar { gap: 8px 16px; background: var(--eros-panel); border-top: var(--eros-line); color: var(--eros-muted); font: 400 .6875rem/1.65 var(--eros-font-data); }
+.shell.frame-eros .minimalSettingsOverlay { --settings-ground: var(--eros-void); --settings-paper: var(--eros-panel); --settings-well: var(--eros-raised); --settings-ink: var(--eros-paper); --settings-quiet: var(--eros-muted); --settings-line: var(--workspace-line); --settings-accent: var(--eros-accent-text); --settings-error: var(--eros-state-failed-tx); }
+.shell.frame-eros .minimalSettings { grid-template-columns: minmax(0, 1fr); }
+.shell.frame-eros .minimalSettingsHeader button { background: transparent; }
+.shell.frame-eros .minimalSettingsTabs { gap: 0; padding-inline: 16px; border-bottom: var(--eros-line); scroll-padding-inline: 4px; }
+.shell.frame-eros .minimalSettingsTabs button { padding: 12px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: var(--eros-muted); font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; }
+.shell.frame-eros .minimalSettingsTabs button[aria-selected="true"] { border-bottom-color: var(--eros-accent); color: var(--eros-paper); background: var(--eros-raised); }
+.shell.frame-eros .minimalSettingsBody { min-width: 0; padding: 8px 32px 32px; scrollbar-color: var(--workspace-line) var(--eros-panel); }
+.shell.frame-eros .minimalSettings :is(h3, legend, .operationsSection h3) { color: var(--eros-paper); font: 600 1.0625rem/1.4 var(--eros-font-body); letter-spacing: -.01em; text-transform: none; }
+.shell.frame-eros .minimalSettings :is(.minimalSettingsField, .minimalSettingsValues, .minimalSettingsActivity, .minimalSettingsHint, .minimalSettingsIntro, .operationsHint, .opsSummary, .pluginRows, .directVerbs, .diagnosticsLog) { color: var(--eros-soft); font-family: var(--eros-font-body); letter-spacing: normal; text-transform: none; }
+.shell.frame-eros .minimalSettings :is(.minimalSettingsHint, .operationsHint, .opsSummary, .minimalSettingsValues dt, .minimalSettingsActivity time) { color: var(--eros-muted); }
+.shell.frame-eros .minimalSettings :is(.minimalSettingsError, .minimalSettingsHint[data-tone="blocked"], .operationsHint[data-tone="blocked"], [data-tone="error"]) { color: var(--eros-state-failed-tx); }
+.shell.frame-eros .minimalSettings :is(.minimalSettingsReadOnly, .minimalSettingsLog, .minimalSettingsMeter, .optionBadge, .optionLink, .opsMore, .opsMoreBody, .opsMoreSection) { border-radius: 0; background: var(--eros-raised); border-color: var(--workspace-line); color: var(--eros-soft); box-shadow: none; }
+.shell.frame-eros .minimalSettings :is(input[type="checkbox"], input[type="range"]) { accent-color: var(--eros-accent); }
+.shell.frame-eros .minimalSettings input[type="checkbox"] { min-height: 18px; }
+.shell.frame-eros .minimalSettings :is(.operationsSection, .diagnosticsSection) { min-width: 0; border: 0; border-top: var(--eros-line); padding: 24px 0; background: transparent; }
+.shell.frame-eros .minimalSettings :is(.opsModel, .opsToggle, .operationsGrid, .diagnosticsLog, .pluginRows, .directVerbs) { min-width: 0; max-width: 100%; font: 400 .875rem/1.65 var(--eros-font-body); color: var(--eros-soft); background: transparent; letter-spacing: normal; text-transform: none; }
+.shell.frame-eros .minimalSettings :is(.operationsGrid > div, .diagnosticsLog article, .pluginRows li, .directVerbs li) { background: transparent; border-color: var(--workspace-line); }
+.shell.frame-eros .minimalSettings :is(.opsModel > label > span, .opsModel span) { top: auto; padding-bottom: 0; }
+.shell.frame-eros .minimalSettings :is(input:not([type="checkbox"]):not([type="range"]), select, output) { min-width: 0; max-width: 100%; min-height: 44px; padding: 8px 12px; border: var(--eros-line-strong); border-radius: 0; background: var(--eros-raised); color: var(--eros-paper); }
+.shell.frame-eros .minimalSettings :is(input:not([type="checkbox"]):not([type="range"]), output) { height: auto; }
+.shell.frame-eros .minimalSettings :is(.operationsActions, .moodChips) { display: flex; flex-wrap: wrap; gap: 8px; }
+.shell.frame-eros .minimalSettings :is(code, .opsMoreKey, .opsMoreHolds, .optionBadge) { font: 400 .6875rem/1.65 var(--eros-font-data); letter-spacing: .04em; color: var(--eros-muted); }
+.shell.frame-eros .minimalSettings :is(.micLevel, .minimalSettingsMeter) { border-radius: 0; background: var(--eros-bar); border-color: var(--workspace-line); box-shadow: none; }
+.shell.frame-eros .minimalSettings :is(.micLevel, .minimalSettingsMeter) > span { background: var(--eros-accent); box-shadow: none; }
+.shell.frame-eros .minimalLoadingDialog { padding: 0 0 24px; }
+.shell.frame-eros .minimalLoadingDialog p { margin: 24px 24px 0; }
+.shell.frame-eros .modelDropdown { max-width: 100%; font: 400 .8125rem/1.65 var(--eros-font-data); }
+.shell.frame-eros .modelDropdown .modelDropdownButton { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-width: 0; min-height: 44px; padding: 8px 12px; border: var(--eros-line-strong); border-radius: 0; background: var(--eros-raised); color: var(--eros-paper); text-align: left; }
+.shell.frame-eros .modelDropdownButton > span { min-width: 0; padding-bottom: 0; white-space: normal; overflow-wrap: anywhere; }
+.shell.frame-eros .modelDropdown .modelDropdownMenu { position: relative; inset: auto; z-index: 2; width: 100%; min-width: 0; max-width: 100%; margin-top: 4px; padding: 8px; border: var(--eros-line-strong); border-radius: 0; background: var(--eros-raised); color: var(--eros-paper); box-shadow: none; }
+.shell.frame-eros .modelDropdown .modelDropdownSearch { width: 100%; min-height: 44px; border: var(--eros-line-strong); border-radius: 0; background: var(--eros-void); color: var(--eros-paper); font: inherit; }
+.shell.frame-eros .modelDropdownList { min-width: 0; max-height: min(16rem, 36dvh); overflow: auto; }
+.shell.frame-eros .modelDropdownList button { width: 100%; min-height: 44px; border: 0; border-inline-start: 2px solid transparent; background: var(--eros-raised); color: var(--eros-paper); text-align: left; font: inherit; overflow-wrap: anywhere; }
+.shell.frame-eros .modelDropdownList button:is(:hover, .selected) { border-inline-start-color: var(--eros-accent); background: var(--eros-panel); color: var(--eros-paper); }
+.shell.frame-eros .modelDropdownEmpty { padding: 12px; color: var(--eros-muted); font: inherit; }
+
+/* Failures, deferred loading and confirmation are part of the skin, not legacy-themed escape hatches. */
+.shell.frame-eros :is(.vigilFault, .vigilSttFault, .vigilBrowserStt, .vigilReadingPosition, .vigilToast, .vigilUpdateNeeded, .vigilCueNotice) { padding: 16px; border: var(--eros-line-strong); border-radius: 0; background: var(--eros-raised); color: var(--eros-paper); font: 400 .875rem/1.65 var(--eros-font-body); letter-spacing: normal; text-transform: none; text-shadow: none; box-shadow: none; }
+.shell.frame-eros .vigilFault { min-width: 0; gap: 12px; }
+.shell.frame-eros .vigilFault code { color: var(--eros-state-failed-tx); font: 400 .8125rem/1.65 var(--eros-font-data); overflow-wrap: anywhere; }
+.shell.frame-eros .vigilFaultOverlay { position: fixed; inset: 0; width: 100%; height: 100%; max-height: none; transform: none; translate: none; display: grid; place-content: center; justify-items: start; padding: 24px; overflow: auto; border: 0; background: var(--eros-void); }
+.shell.frame-eros :is(.vigilFault, .vigilBrowserStt, .vigilUpdateNeeded) button { min-width: 44px; min-height: 44px; padding: 8px 12px; border: var(--eros-line-strong); border-radius: 0; background: var(--eros-panel); color: var(--eros-paper); font: 400 .8125rem/1.5 var(--eros-font-data); }
+.shell.frame-eros .vigilUpdateNeededTitle { font-weight: 600; text-transform: none; letter-spacing: normal; }
+.shell.frame-eros .vigilUpdateNeededHow { color: var(--eros-soft); }
+.shell.frame-eros .vigilSttFault { color: var(--eros-state-failed-tx); }
+.shell.frame-eros .vigilCueNotice[data-cue-critical="true"] { color: var(--eros-state-failed-tx); }
+.shell.frame-eros .vigilBrowserSttBadge { border-color: var(--workspace-line); color: var(--eros-muted); font-family: var(--eros-font-data); text-transform: uppercase; }
+.shell.frame-eros :is(.cameraOnBadge, .chipTapKey) { min-height: 44px; padding: 8px 12px; border: var(--eros-line-strong); border-radius: 0; background: var(--eros-panel); color: var(--eros-paper); font: 400 .6875rem/1.65 var(--eros-font-data); text-shadow: none; box-shadow: none; letter-spacing: .06em; text-transform: uppercase; }
+.shell.frame-eros .cameraOnBadge .cameraOnDot { color: var(--eros-state-failed-tx); }
+.shell.frame-eros .herdrConfirmationModal { max-height: calc(100dvh - 32px); overflow: auto; padding: 24px; font: 400 1rem/1.65 var(--eros-font-body); letter-spacing: normal; }
+.shell.frame-eros .herdrConfirmationModal p { color: var(--eros-soft); }
+.shell.frame-eros .herdrConfirmationModal code { border: var(--eros-line); border-radius: 0; background: var(--eros-raised); color: var(--eros-paper); font-family: var(--eros-font-data); }
+.shell.frame-eros .herdrConfirmationActions { flex-wrap: wrap; }
+.shell.frame-eros .herdrConfirmationActions .approve { border-color: var(--eros-accent); background: var(--eros-accent); color: #FFFFFF; }
+.shell.frame-eros[data-mode="plate"] .herdrConfirmationActions .approve { background: var(--eros-raised); color: var(--eros-accent-text); }
+.shell.frame-eros :is(button, .softKey)[data-armed] { animation: none; box-shadow: none; text-shadow: none; }
+.frame-eros:has(> .conversationDrawer) > .erosFrame :is([role="status"], [role="alert"], .minimalVoiceInfo) { visibility: hidden; }
+
+/* Eros owns the frame of a visual response, never the facts or deliberate colours inside the response. */
+.shell.frame-eros :is(.renderPanel, .clPanel),
+.erosFrame :is(.renderPanel, .clPanel) { min-width: 0; padding: 16px; border: var(--eros-line-strong); border-radius: 0; background: var(--eros-panel); color: var(--eros-paper); font-family: var(--eros-font-body); letter-spacing: normal; box-shadow: none; }
+.shell.frame-eros :is(.renderPanel, .clPanel)::before, .shell.frame-eros :is(.renderPanel, .clPanel)::after,
+.shell.frame-eros :is(.renderPanel header, .clPanel figcaption)::before { display: none; }
+.shell.frame-eros :is(.renderPanel header, .clPanel figcaption),
+.erosFrame :is(.renderPanel header, .clPanel figcaption) { flex-wrap: wrap; color: var(--eros-paper); font: 600 1.0625rem/1.4 var(--eros-font-body); letter-spacing: -.01em; text-transform: none; }
+.shell.frame-eros .renderDismiss { min-width: 44px; min-height: 44px; padding: 8px 12px; border: var(--eros-line-strong); border-radius: 0; background: var(--eros-raised); color: var(--eros-paper); font: 400 .6875rem/1.5 var(--eros-font-data); }
+.shell.frame-eros :is(.clPanel, .minimalPanelHome) .renderBody { min-width: 0; max-width: 100%; overflow: auto; }
+.shell.frame-eros :is(.renderLabel, .renderValue) { fill: var(--eros-muted); font-family: var(--eros-font-data); }
+.shell.frame-eros .renderTrack { fill: var(--eros-bar); }
+.shell.frame-eros :is(.renderBarFill, .renderHeatCell) { fill: var(--eros-accent); }
+.shell.frame-eros .renderAxes line { stroke: var(--workspace-line); }
+.shell.frame-eros .renderLinePath:not([data-series]), .shell.frame-eros .renderLinePath[data-series="0"] { stroke: var(--eros-accent); }
+.shell.frame-eros .renderTable { font: 400 .875rem/1.5 var(--eros-font-body); }
+.shell.frame-eros .renderTable :is(th, td) { border-color: var(--workspace-line); color: var(--eros-paper); }
+.shell.frame-eros :is(.renderFallback, .renderKindTag, .clPanelStatus) { color: var(--eros-muted); font-family: var(--eros-font-data); font-size: .6875rem; }
+
+@container vigil-screen (max-width: 1099px) {
+  .erosFrame { grid-template-columns: minmax(0, 1fr); grid-template-rows: max-content minmax(min-content, 1fr) max-content; }
+  .erosHeader { padding-inline: 16px; }
+  .erosNav { grid-column: 1; grid-row: 3; flex-direction: row; gap: 0; min-height: 56px; padding: 0 8px max(0px, env(safe-area-inset-bottom)); border-inline-end: 0; border-top: var(--eros-line); }
+  .erosFrame .erosNav > button { flex: 1 1 0; min-width: 0; min-height: 56px; justify-content: center; flex-direction: column; gap: 4px; padding: 8px 4px; text-align: center; font-size: .6875rem; letter-spacing: normal; }
+  .erosNav > button[aria-current] { border-inline-start: 0; border-top: 2px solid var(--eros-accent); }
+  .erosWorkingProfile { display: none; }
+  .erosWorkspace { grid-column: 1; }
+  .erosPartyHeading h2 { font-size: 1.75rem; }
+}
+@container vigil-screen (max-width: 719px) {
+  .erosHeader { gap: 4px 12px; }
+  .erosIdentity { flex: 0 1 auto; }
+  .erosPersona { display: none; }
+  .erosHeaderActions { margin-inline-start: 0; gap: 4px; }
+  .erosConnection { margin-inline-start: auto; flex: 0 1 auto; }
+  .erosStage { padding-inline: 16px; }
+  .erosStageHeading { gap: 4px 8px; font-size: .6875rem; letter-spacing: normal; }
+  .erosStageHeading > :last-child { font-family: var(--eros-font-body); }
+  .erosParty { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 64px auto auto; grid-template-areas: 'identity' 'presence' 'state' 'profile'; gap: 4px; min-height: 0; padding: 8px 12px 4px 0; }
+  .erosParty + .erosParty { padding-inline: 12px 0; }
+  .erosPartyHeading { flex-wrap: nowrap; align-items: flex-start; gap: 4px; }
+  .erosPartyRole { letter-spacing: normal; }
+  .erosPartyHeading h2 { font-size: 1.3125rem; line-height: 1.2; }
+  .erosPartyHeading .erosPartyHide { min-width: 44px; padding-inline: 0; font-size: .6875rem; text-align: right; }
+  .erosPartyHide > span { display: none; }
+  .erosPresence, .erosPresenceEmpty, .erosFrame .erosPortrait { min-height: 64px; }
+  .erosPresenceEmpty { gap: 4px; padding: 4px 8px; }
+  .erosPresencePlaceholder { width: 48px; height: 48px; }
+  .erosPresenceEmpty p { font-family: var(--eros-font-body); }
+  .erosPartyState { gap: 4px; letter-spacing: normal; }
+  /* Static portraits keep the inactive state explicit without claiming camera/model activation. */
+  .erosParty:has(.erosPresenceEmpty) { grid-template-rows: auto auto auto auto; }
+  .erosParty:has(.workspaceProfile) .erosPartyState { display: none; }
+  .erosPresence:has(.erosPresenceEmpty), .erosPresenceEmpty { min-height: 32px; height: auto; }
+  .erosPresenceEmpty { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; padding: 8px; text-align: left; }
+
+  .erosStage[data-parties="single"] .erosParty { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: 'identity presence' 'state presence' 'profile profile'; gap: 4px 16px; padding-inline-end: 0; }
+  .erosFrame .minimalConversationHeader { gap: 4px 8px; padding: 4px 16px; }
+  .erosFrame .minimalConversationHeader h1 { font-size: 1.25rem; }
+  .erosFrame .minimalObserve { padding: 8px 16px; }
+  .erosFrame .minimalContent { padding: 0 16px 16px; }
+  .erosFrame .minimalReadBar { padding-inline: 16px; }
+  :is(.erosFrame, .frame-eros .minimalTranscriptOverlay) :is(.clLine, .clError, .clAsk) { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  :is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clTurn { gap: 8px; padding-block: 16px; }
+  :is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clText { font-size: 1rem; line-height: 1.65; }
+  :is(.erosFrame, .frame-eros .minimalTranscriptOverlay) :is(.clChips, .clJobs, .clPanels, .clNote) { margin-inline-start: 0; }
+  :is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clAskAnswer { grid-column: 1; }
+  :is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clJob.clJobCompact { grid-template-columns: auto minmax(0, 1fr); }
+  :is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clJobCompact .clJobState { grid-column: 2; grid-row: 1; text-align: right; }
+  :is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clJobCompact .clJobLabel { grid-column: 1 / -1; grid-row: 2; }
+  :is(.erosFrame, .frame-eros .minimalTranscriptOverlay) .clJobCompact .clJobTime { grid-column: 1 / -1; grid-row: 3; }
+  .erosFrame .minimalDock { grid-template-columns: 64px minmax(0, 1fr); gap: 4px 8px; padding: 12px 16px max(8px, env(safe-area-inset-bottom)); }
+  .erosFrame .textComposerEntry { grid-template-columns: minmax(0, 1fr) 56px; gap: 8px; }
+  .erosFrame .textComposer textarea { padding: 8px; }
+  .erosFrame .minimalPrimary { padding-inline: 4px; }
+}
+@container vigil-screen (max-height: 600px) {
+  /* The reader keeps a floor. Excess content scrolls the whole workspace, including enlarged controls. */
+  .erosFrame { overflow-y: auto; }
+  .erosHeader { padding-block: 4px; }
+  .erosParty { padding-block-start: 8px; }
+  .erosFrame .minimalDock { padding-block: 8px; }
+}
+@container vigil-screen (max-width: 719px) and (min-height: 500px) and (max-height: 650px) {
+  /* A normal small phone retains both profiles and an on-screen composer. Truly severe pressure still scrolls. */
+  .erosFrame { --eros-reader-floor: 6rem; }
+  .erosStageHeading { display: none; }
+  /* An unloaded thumbnail is decoration here; keep both identities and real controls, not empty boxes. */
+  .erosParty:has(.erosPresenceEmpty) { grid-template-rows: auto auto auto; grid-template-areas: 'identity' 'state' 'profile'; }
+  .erosParty:has(.erosPresenceEmpty) .erosPresence { display: none; }
+}
+@container vigil-screen (max-width: 359px) {
+  /* Names get a full line; Hide keeps its 44px target in the role row above. */
+  .erosPartyHeading { display: grid; grid-template-columns: minmax(0, 1fr) 44px; grid-template-rows: auto auto; gap: 0 4px; }
+  .erosPartyHeading > div { display: contents; }
+  .erosPartyRole { grid-column: 1; grid-row: 1; align-self: center; }
+  .erosPartyHeading h2 { grid-column: 1 / -1; grid-row: 2; }
+  .erosPartyHeading .erosPartyHide { grid-column: 2; grid-row: 1; }
+  .erosFrame .erosNav > button[aria-label="Conversation"] { flex-grow: 1.35; }
+  /* The visible Camera settings loader owns Start here. Never collapse a live/pending Stop shortcut. */
+  .erosPartyProfile > [data-workspace-profile="user"]:has(> .workspaceProfileStatus:not([data-camera-state="starting"], [data-camera-state="live"])) { grid-template-columns: minmax(0, 1fr); }
+  .erosPartyProfile > [data-workspace-profile="user"]:has(> .workspaceProfileStatus:not([data-camera-state="starting"], [data-camera-state="live"])) > .workspaceProfileActions { display: none; }
+  .erosPartyProfile > [data-workspace-profile="user"]:has(> .workspaceProfileStatus:not([data-camera-state="starting"], [data-camera-state="live"])) > .workspaceProfileDisclosure > button { grid-column: 1; }
+}
+@media (max-width: 640px) {
+  .frame-eros :is(.minimalSettingsOverlay, .minimalTranscriptOverlay.transcriptDrawer.conversationDrawer) { padding: 0; }
+  .frame-eros :is(.minimalSettings, .minimalTranscriptDialog) { width: 100%; height: 100%; border: 0; }
+  .frame-eros :is(.minimalMemoryHeader, .minimalSettingsHeader, .minimalLoadingDialog header, .minimalTranscriptDialog > header) { padding: max(12px, env(safe-area-inset-top)) 16px 12px; }
+  .frame-eros .minimalSettingsBody { padding: 8px 16px max(24px, env(safe-area-inset-bottom)); }
+  .frame-eros .minimalSettingsTabs { padding-inline: 8px; }
+  .frame-eros .minimalSettingsTabs button { padding-inline: 8px; }
+  .frame-eros .minimalSettingsField, .frame-eros .minimalSettingsValues > div { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .frame-eros .minimalTranscriptOverlay .clScroller { padding-inline: 16px; }
+  .frame-eros .minimalTranscriptOverlay :is(.clLine, .clError, .clAsk) { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .frame-eros .minimalTranscriptOverlay :is(.clChips, .clJobs, .clPanels, .clNote) { margin-inline-start: 0; }
+  .frame-eros .minimalTranscriptOverlay .clAskAnswer { grid-column: 1; }
+  .frame-eros .minimalTranscriptOverlay .clJob.clJobCompact { grid-template-columns: auto minmax(0, 1fr); }
+  .frame-eros .minimalTranscriptOverlay .clJobCompact .clJobTime { grid-column: 1 / -1; grid-row: 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame-eros *, .frame-eros *::before, .frame-eros *::after,
+  .erosFrame *, .erosFrame *::before, .erosFrame *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

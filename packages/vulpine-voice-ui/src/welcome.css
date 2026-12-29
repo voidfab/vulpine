@@ -1,0 +1,389 @@
+/* The welcome window's styles. Light and dark from the system setting; every text holds 4.5:1 on
+   its ground; buttons and the switch are 44 px tall; the only motion is a 160 ms color ease on a row's mark and
+   status, and none under reduced motion. Scoped under .welcome. */
+
+.welcome {
+  --welcome-page: #f6f5f2;
+  --welcome-card: #ffffff;
+  --welcome-edge: #d9d6cf;
+  --welcome-ink: #1d1c1a;
+  --welcome-soft: #4d4a44;
+  --welcome-on: #1f7a4a;
+  --welcome-wait: #8a5a00;
+  --welcome-off: #a3302a;
+  --welcome-accent: #24543d;
+  --welcome-accent-ink: #ffffff;
+  box-sizing: border-box;
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px 20px 20px;
+  background: var(--welcome-page);
+  color: var(--welcome-ink);
+  font: 400 14px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .welcome {
+    --welcome-page: #141413;
+    --welcome-card: #1e1d1b;
+    --welcome-edge: #34322e;
+    --welcome-ink: #f1efea;
+    --welcome-soft: #c2beb5;
+    --welcome-on: #6fd69b;
+    --welcome-wait: #f0b85a;
+    --welcome-off: #ff8e85;
+    --welcome-accent: #6fd69b;
+    --welcome-accent-ink: #0d2318;
+  }
+}
+
+.welcome * {
+  box-sizing: border-box;
+}
+
+.welcome h1 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 650;
+}
+
+.welcome p {
+  margin: 0;
+}
+
+.welcomeTop {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.welcomeEyebrow {
+  color: var(--welcome-soft);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.welcomeLead,
+.welcomePurpose,
+.welcomeEmpty {
+  color: var(--welcome-soft);
+}
+
+.welcomeRows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.welcomeRow {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr);
+  grid-template-areas: "mark text" ". actions";
+  gap: 6px 12px;
+  padding: 14px;
+  background: var(--welcome-card);
+  border: 1px solid var(--welcome-edge);
+  border-radius: 12px;
+}
+
+@media (min-width: 520px) {
+  .welcomeRow {
+    /* the actions column keeps one button's width whether a button or the badge is in it */
+    grid-template-columns: 12px minmax(0, 1fr) minmax(13rem, auto);
+    grid-template-areas: "mark text actions";
+    align-items: start;
+  }
+}
+
+.welcomeMark {
+  grid-area: mark;
+  width: 12px;
+  height: 12px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--welcome-off);
+  transition: background-color 160ms ease-out;
+}
+
+.welcomeRow[data-tone="on"] .welcomeMark {
+  background: var(--welcome-on);
+}
+
+.welcomeRow[data-tone="wait"] .welcomeMark {
+  background: var(--welcome-wait);
+}
+
+.welcomeText {
+  grid-area: text;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.welcomeHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.welcomeLabel {
+  font-weight: 650;
+}
+
+.welcomeOptional {
+  color: var(--welcome-soft);
+  font-size: 12px;
+}
+
+.welcomeStatus {
+  /* one width for every status word, so a word changing moves nothing */
+  flex: none;
+  width: 8.5em;
+  margin-left: auto;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--welcome-off);
+  transition: color 160ms ease-out;
+}
+
+.welcomeRow[data-tone="on"] .welcomeStatus {
+  color: var(--welcome-on);
+}
+
+.welcomeRow[data-tone="wait"] .welcomeStatus {
+  color: var(--welcome-wait);
+}
+
+.welcomeNote {
+  font-size: 13px;
+}
+
+.welcomeActions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (min-width: 520px) {
+  .welcomeActions {
+    justify-content: flex-end;
+  }
+}
+
+/* where a row's button was, once there is nothing to press: the same 44 px box, not a control */
+.welcomeBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 13rem;
+  padding: 0 16px;
+  border: 1px solid var(--welcome-edge);
+  border-radius: 10px;
+  color: var(--welcome-soft);
+  font-weight: 600;
+}
+
+.welcomeRow[data-tone="on"] .welcomeBadge {
+  color: var(--welcome-on);
+}
+
+.welcomeButton {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--welcome-accent);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--welcome-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.welcomeButton:focus-visible,
+.welcomeToggle:focus-visible {
+  outline: 2px solid var(--welcome-accent);
+  outline-offset: 2px;
+}
+
+.welcomeRow .welcomeButton {
+  min-width: 13rem;
+}
+
+.welcomeRow .welcomeButton[data-action],
+.welcomeDone {
+  background: var(--welcome-accent);
+  color: var(--welcome-accent-ink);
+}
+
+.welcomeError {
+  color: var(--welcome-off);
+  font-weight: 600;
+}
+
+.welcomeFoot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--welcome-edge);
+}
+
+.welcomeSummary {
+  font-weight: 650;
+}
+
+.welcome[data-welcome="all-set"] .welcomeSummary {
+  color: var(--welcome-on);
+}
+
+.welcomeFootRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.welcomeSwitch {
+  flex: 1 1 220px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--welcome-soft);
+  font-size: 13px;
+}
+
+.welcomeToggle {
+  flex: none;
+  position: relative;
+  width: 52px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.welcomeTrack {
+  position: absolute;
+  inset: 11px 2px;
+  border-radius: 11px;
+  background: var(--welcome-edge);
+}
+
+.welcomeTrack::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--welcome-card);
+}
+
+.welcomeToggle[aria-checked="true"] .welcomeTrack {
+  background: var(--welcome-accent);
+}
+
+.welcomeToggle[aria-checked="true"] .welcomeTrack::after {
+  left: auto;
+  right: 2px;
+}
+
+.welcomeToggle:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.welcomeSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.welcomeSection h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+/* The rows are numbered steps. The mark grows into a 24 px disc that carries the step's number (a
+   check once it is on); the rows after the current one are quieter and their button is drawn inert in the same box;
+   an optional current row offers Skip beside its button. */
+.welcomeRow {
+  grid-template-columns: 24px minmax(0, 1fr);
+}
+
+@media (min-width: 520px) {
+  .welcomeRow {
+    grid-template-columns: 24px minmax(0, 1fr) minmax(13rem, auto);
+  }
+}
+
+.welcomeMark[data-numbered="true"] {
+  width: 24px;
+  height: 24px;
+  margin-top: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--welcome-card);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.welcomeRow[data-step="current"] {
+  border-color: var(--welcome-accent);
+  box-shadow: 0 0 0 1px var(--welcome-accent);
+}
+
+.welcomeRow[data-step="next"] .welcomeMark,
+.welcomeRow[data-step="skipped"] .welcomeMark {
+  background: var(--welcome-edge);
+  color: var(--welcome-soft);
+}
+
+.welcomeRow[data-step="next"] .welcomeLabel,
+.welcomeRow[data-step="next"] .welcomeStatus {
+  color: var(--welcome-soft);
+}
+
+.welcomeButton:disabled {
+  cursor: default;
+  border-color: var(--welcome-edge);
+  background: transparent;
+  color: var(--welcome-soft);
+}
+
+.welcomeRow .welcomeButton[data-action]:disabled {
+  background: transparent;
+  color: var(--welcome-soft);
+}
+
+.welcomeRow .welcomeSkip {
+  min-width: 6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcomeMark,
+  .welcomeStatus {
+    transition: none;
+  }
+}

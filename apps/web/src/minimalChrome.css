@@ -1,0 +1,248 @@
+/* Minimal is a complete frontend presentation, including every overlay outside its conversation frame.
+   Keep the legacy styles scoped by opt-in frame: no game fonts, radio colors or instrument chrome leak here. */
+:root:has(.shell.frame-minimal),
+.shell.frame-minimal,
+.minimalFrame {
+  --minimal-ground: #f6f5f2;
+  --minimal-paper: #ffffff;
+  --minimal-well: #eeece7;
+  --minimal-ink: #262420;
+  --minimal-quiet: #625d55;
+  --minimal-line: #c8c1b5;
+  --minimal-accent: #a54b20;
+  --minimal-button: #2a2824;
+  --minimal-button-ink: #ffffff;
+  --minimal-error: #a12f27;
+  --cl-ground: var(--minimal-paper);
+  --cl-well: var(--minimal-well);
+  --cl-hair: var(--minimal-line);
+  --cl-ink: var(--minimal-ink);
+  --cl-bright: var(--minimal-ink);
+  --cl-quiet: var(--minimal-quiet);
+  --cl-green: var(--minimal-accent);
+  --cl-amber: #795416;
+  --cl-red: var(--minimal-error);
+  --cl-blue: #325c75;
+  --cl-mono: ui-monospace, Menlo, Consolas, monospace;
+  --cl-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:has(.shell.frame-minimal),
+  .shell.frame-minimal,
+  .minimalFrame {
+    --minimal-ground: #181715;
+    --minimal-paper: #201e1b;
+    --minimal-well: #2b2823;
+    --minimal-ink: #eeeae3;
+    --minimal-quiet: #bcb4a8;
+    --minimal-line: #514a41;
+    --minimal-accent: #edb087;
+    --minimal-button: #eeeae3;
+    --minimal-button-ink: #25221e;
+    --minimal-error: #f5a99c;
+    --cl-amber: #e1c18a;
+    --cl-blue: #acd0e4;
+    color-scheme: dark;
+  }
+}
+:root:has(.shell.frame-minimal), body:has(.shell.frame-minimal) {
+  background: var(--minimal-ground);
+  color: var(--minimal-ink);
+  font-family: var(--cl-sans);
+}
+.shell.frame-minimal {
+  /* The shell, not just the conversation child, owns typography and the legacy token bridge. */
+  --line: var(--minimal-line);
+  --dim: var(--minimal-well);
+  --bright: var(--minimal-ink);
+  --glow: var(--minimal-ink);
+  --quiet: var(--minimal-quiet);
+  --yellow: var(--minimal-accent);
+  background: var(--minimal-ground);
+  color: var(--minimal-ink);
+  font: 400 1rem/1.5 var(--cl-sans);
+  letter-spacing: normal;
+}
+.shell.frame-minimal :is(button, input, select, textarea) {
+  font-family: var(--cl-sans);
+  letter-spacing: normal;
+  text-transform: none;
+  text-shadow: none;
+}
+.shell.frame-minimal :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--minimal-accent);
+  outline-offset: 2px;
+}
+.shell.frame-minimal :is(button, .softKey)[data-armed] {
+  animation: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* Plain shared controls keep real existing settings and model-picker behavior without the old workbench. */
+.shell.frame-minimal .minimalSettings :is(.operationsSection, .diagnosticsSection) {
+  min-width: 0;
+  padding: 20px 0;
+  border: 0;
+  border-top: 1px solid var(--minimal-line);
+  background: transparent;
+  color: var(--minimal-ink);
+}
+.shell.frame-minimal .minimalSettings .operationsSection:first-child { border-top: 0; padding-top: 0; }
+.shell.frame-minimal .minimalSettings :is(h3, .operationsSection h3) {
+  margin: 0 0 12px;
+  color: var(--minimal-ink);
+  font: 600 1rem/1.4 var(--cl-sans);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.shell.frame-minimal .minimalSettings :is(.operationsHint, .opsSummary, .operationsHint code, .pluginRows small) {
+  color: var(--minimal-quiet);
+  font: 400 .875rem/1.55 var(--cl-sans);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.shell.frame-minimal .minimalSettings :is(.opsModel, .opsToggle) {
+  min-width: 0;
+  max-width: 100%;
+  margin-block: 12px;
+  color: var(--minimal-ink);
+  font: 400 .9375rem/1.5 var(--cl-sans);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.shell.frame-minimal .minimalSettings :is(.opsModel span, .opsModel>label>span) { top: auto; padding-bottom: 0; }
+.shell.frame-minimal .minimalSettings :is(input:not([type="checkbox"]):not([type="range"]), select, output) {
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--minimal-quiet);
+  border-radius: 4px;
+  background: var(--minimal-paper);
+  color: var(--minimal-ink);
+  font: 400 1rem/1.5 var(--cl-sans);
+}
+.shell.frame-minimal .minimalSettings input:is([type="checkbox"], [type="range"]) { accent-color: var(--minimal-button); }
+.shell.frame-minimal .minimalSettings :is(.operationsActions, .moodChips) { display: flex; flex-wrap: wrap; gap: 8px; }
+.shell.frame-minimal .minimalSettings :is(.operationsGrid, .diagnosticsLog, .directVerbs, .pluginRows) {
+  min-width: 0;
+  background: transparent;
+  color: var(--minimal-ink);
+  font: 400 .875rem/1.55 var(--cl-sans);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.shell.frame-minimal .minimalSettings :is(.operationsGrid>div, .diagnosticsLog article, .pluginRows li, .directVerbs li) {
+  background: transparent;
+  border-color: var(--minimal-line);
+}
+.shell.frame-minimal .minimalSettings :is(dt, .opsSummary, .diagnosticsLog time, .pluginRows time) { color: var(--minimal-quiet); }
+.shell.frame-minimal .minimalSettings :is(dd, .directVerbs strong, .diagnosticsLog article>span, .pluginRows b) { color: var(--minimal-ink); }
+.shell.frame-minimal .minimalSettings :is(.operationsHint[data-tone="blocked"], [data-tone="error"]) { color: var(--minimal-error); }
+.shell.frame-minimal .minimalSettings .micLevel { background: var(--minimal-well); border-color: var(--minimal-line); box-shadow: none; }
+.shell.frame-minimal .minimalSettings .micLevel span { background: var(--minimal-accent); box-shadow: none; }
+.shell.frame-minimal .minimalSettings :is(.opsMore, .opsMoreBody, .opsMoreSection, .optionBadge, .optionLink) {
+  background: transparent;
+  border-color: var(--minimal-line);
+  color: var(--minimal-ink);
+  font-family: var(--cl-sans);
+}
+.shell.frame-minimal .minimalSettings .optionBadge[data-state="refused"] { color: var(--minimal-error); }
+.shell.frame-minimal .minimalSettings .optionBadge[data-state="held"] { background: var(--minimal-well); color: var(--minimal-ink); }
+.shell.frame-minimal .minimalSettings .optionLink { min-height: 44px; padding: 8px 12px; border-radius: 4px; }
+.shell.frame-minimal .minimalSettings :is(.opsMoreKey, .opsMoreHolds) { font-family: var(--cl-sans); color: var(--minimal-quiet); letter-spacing: normal; text-transform: none; }
+
+/* The searchable model picker is still the same keyboard-aware component, not a second model authority. */
+.shell.frame-minimal .modelDropdown { max-width: 100%; font: 400 1rem/1.5 var(--cl-sans); }
+.shell.frame-minimal .modelDropdownButton {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--minimal-quiet);
+  border-radius: 4px;
+  background: var(--minimal-paper);
+  color: var(--minimal-ink);
+  font: inherit;
+  text-align: left;
+  text-transform: none;
+}
+.shell.frame-minimal .modelDropdownButton>span { padding-bottom: 0; }
+.shell.frame-minimal .modelDropdownMenu {
+  top: calc(100% + 4px);
+  bottom: auto;
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--minimal-line);
+  border-radius: 6px;
+  background: var(--minimal-paper);
+  color: var(--minimal-ink);
+  box-shadow: 0 12px 32px rgb(0 0 0 / .12);
+}
+.shell.frame-minimal .modelDropdownSearch { width: 100%; min-height: 44px; font: inherit; color: var(--minimal-ink); background: var(--minimal-paper); }
+.shell.frame-minimal .modelDropdownList { max-height: min(16rem, 36dvh); overflow: auto; }
+.shell.frame-minimal .modelDropdownList button { width: 100%; text-align: left; color: var(--minimal-ink); }
+.shell.frame-minimal .modelDropdownList button:is(:hover, .selected) { background: var(--minimal-well); color: var(--minimal-ink); }
+.shell.frame-minimal .modelDropdownEmpty { padding: 12px; color: var(--minimal-quiet); font: inherit; }
+
+/* Approvals preserve their exact offered actions, denial defaults and fail-closed error boundaries. */
+.shell.frame-minimal .herdrConfirmationOverlay { background: rgb(20 18 15 / .38); padding: 16px; }
+.shell.frame-minimal .herdrConfirmationModal {
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 24px;
+  border-color: var(--minimal-line);
+  border-radius: 8px;
+  background: var(--minimal-paper);
+  color: var(--minimal-ink);
+  box-shadow: 0 16px 48px rgb(0 0 0 / .12);
+  font: 400 1rem/1.55 var(--cl-sans);
+  letter-spacing: normal;
+}
+.shell.frame-minimal .herdrConfirmationModal h2 { color: var(--minimal-ink); font: 600 1.25rem/1.4 var(--cl-sans); letter-spacing: normal; }
+.shell.frame-minimal .herdrConfirmationModal p { color: var(--minimal-quiet); }
+.shell.frame-minimal .herdrConfirmationModal code { background: var(--minimal-well); color: var(--minimal-ink); border-color: var(--minimal-line); font-family: var(--cl-mono); }
+.shell.frame-minimal .herdrConfirmationActions { flex-wrap: wrap; }
+.shell.frame-minimal .herdrConfirmationActions button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--minimal-line); border-radius: 4px; background: var(--minimal-paper); color: var(--minimal-ink); font: inherit; }
+.shell.frame-minimal .herdrConfirmationActions .approve { border-color: var(--minimal-button); background: var(--minimal-button); color: var(--minimal-button-ink); }
+.shell.frame-minimal :is(.vigilFault, .vigilSttFault, .vigilBrowserStt, .vigilReadingPosition, .vigilUpdateNeeded, .vigilCueNotice) {
+  border-color: var(--minimal-line);
+  border-radius: 6px;
+  background: var(--minimal-paper);
+  color: var(--minimal-ink);
+  font: 400 .9375rem/1.5 var(--cl-sans);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.shell.frame-minimal .vigilFault { gap: 12px; padding: 20px; }
+.shell.frame-minimal .vigilFault code { color: var(--minimal-error); font-family: var(--cl-mono); }
+.shell.frame-minimal .vigilFaultOverlay { box-shadow: 0 0 0 100vmax rgb(20 18 15 / .38); max-height: calc(100dvh - 32px); overflow: auto; }
+.shell.frame-minimal :is(.vigilFault, .vigilBrowserStt, .vigilUpdateNeeded) button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--minimal-line); border-radius: 4px; background: var(--minimal-well); color: var(--minimal-ink); font: inherit; }
+.shell.frame-minimal .vigilUpdateNeededTitle { font-weight: 600; text-transform: none; letter-spacing: normal; }
+.shell.frame-minimal .vigilUpdateNeededHow { color: var(--minimal-quiet); }
+.shell.frame-minimal .vigilSttFault { color: var(--minimal-error); }
+.shell.frame-minimal .vigilBrowserSttBadge { border-color: var(--minimal-line); color: var(--minimal-quiet); font-family: var(--cl-sans); text-transform: none; }
+.shell.frame-minimal .vigilReadingPosition[data-state="paused"] { border-color: var(--minimal-line); color: var(--minimal-quiet); }
+.shell.frame-minimal .vigilCueNotice[data-cue-critical="true"] { border-color: var(--minimal-error); color: var(--minimal-error); }
+.shell.frame-minimal :is(.cameraOnBadge, .chipTapKey) { min-height: 44px; padding: 8px 12px; border-color: var(--minimal-line); border-radius: 4px; background: var(--minimal-paper); color: var(--minimal-ink); font: 500 .875rem/1.5 var(--cl-sans); letter-spacing: normal; text-transform: none; text-shadow: none; box-shadow: none; }
+.shell.frame-minimal .cameraOnBadge .cameraOnDot { color: var(--minimal-error); }
+.shell.frame-minimal .chipTapKey:hover { background: var(--minimal-well); }
+
+/* A visual response uses the same quiet container, without stripping color or meaning from its content. */
+.shell.frame-minimal .renderPanel { border-color: var(--minimal-line); border-radius: 6px; background: var(--minimal-paper); color: var(--minimal-ink); box-shadow: none; font-family: var(--cl-sans); letter-spacing: normal; }
+.shell.frame-minimal .renderPanel header { color: var(--minimal-ink); font: 500 .9375rem/1.5 var(--cl-sans); text-transform: none; }
+.shell.frame-minimal .renderDismiss { min-height: 44px; min-width: 44px; padding: 8px 12px; border-color: var(--minimal-line); border-radius: 4px; background: var(--minimal-paper); color: var(--minimal-ink); }
+.shell.frame-minimal :is(.renderLabel, .renderValue) { fill: var(--minimal-quiet); font-family: var(--cl-sans); }
+.shell.frame-minimal .renderTrack { fill: var(--minimal-well); }
+.shell.frame-minimal :is(.renderBarFill, .renderHeatCell) { fill: var(--minimal-accent); }
+.shell.frame-minimal .renderAxes line { stroke: var(--minimal-line); }
+.shell.frame-minimal .renderLinePath:not([data-series]), .shell.frame-minimal .renderLinePath[data-series="0"] { stroke: var(--minimal-accent); }
+.shell.frame-minimal .renderTable { font-family: var(--cl-sans); }
+.shell.frame-minimal .renderTable :is(th,td) { border-color: var(--minimal-line); color: var(--minimal-ink); }
+.shell.frame-minimal :is(.renderFallback, .renderKindTag) { color: var(--minimal-quiet); font-family: var(--cl-sans); }
+@media (prefers-reduced-motion: reduce) {
+  .shell.frame-minimal *, .shell.frame-minimal *::before, .shell.frame-minimal *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

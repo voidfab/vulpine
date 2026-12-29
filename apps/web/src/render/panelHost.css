@@ -1,0 +1,36 @@
+/* The render panel hosting a `card.v1`. The card is its own frame (the panel kit's shell and
+   well), so the panel drops its HUD box around it: no ground, no border, no padding; the card's own header names it
+   (the panel's title line would repeat it; the panel keeps its aria-label), and the dismiss key stays above the card
+   on a ground of its own. */
+.renderPanel[data-kind="card.v1"] {
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  letter-spacing: 0;
+}
+.renderPanel[data-kind="card.v1"] > header { justify-content: flex-end; margin-bottom: 0.4rem; }
+.renderPanel[data-kind="card.v1"] > header .renderTitle { display: none; }
+.renderPanel[data-kind="card.v1"] .renderDismiss { background: #010503ee; }
+.renderPanel[data-kind="card.v1"] .pnlCard { margin: 0 1px 1px; }
+@media (max-width: 640px) {
+  .renderPanel[data-kind="card.v1"] { width: auto; }
+}
+
+/* A named web page (`page.v1`) draws in the card's frame like a card, wider: the page needs room. */
+.renderPanel[data-kind="page.v1"] {
+  width: min(48rem, calc(100vw - 2rem));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  letter-spacing: 0;
+}
+.renderPanel[data-kind="page.v1"] > header { justify-content: flex-end; margin-bottom: 0.4rem; }
+.renderPanel[data-kind="page.v1"] > header .renderTitle { display: none; }
+.renderPanel[data-kind="page.v1"] .renderDismiss { background: #010503ee; }
+.renderPanel[data-kind="page.v1"] .pnlCard { margin: 0 1px 1px; }
+@media (max-width: 640px) {
+  .renderPanel[data-kind="page.v1"] { width: auto; }
+}

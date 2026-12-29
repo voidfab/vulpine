@@ -1,0 +1,136 @@
+/* The welcome window's Connections page, on top of welcome.css (import both). A row is the
+   welcome row (mark, text, one action); its steps open under it across the row's full width. A connector switched
+   off by choice is quiet, not red. Every text holds 4.5:1 on its ground; nothing moves but the steps opening. */
+
+.welcome .connectionRow[data-tone="quiet"] .welcomeMark {
+  background: var(--welcome-edge);
+}
+
+.welcome .connectionRow[data-tone="quiet"] .welcomeStatus {
+  color: var(--welcome-soft);
+}
+
+.welcome .connectionRow[data-tone="off"] .welcomeStatus {
+  color: var(--welcome-off);
+}
+
+.welcome .connectionWhy,
+.welcome .connectionStale {
+  color: var(--welcome-soft);
+  font-size: 13px;
+}
+
+.welcome .connectionStale {
+  color: var(--welcome-wait);
+  font-weight: 600;
+}
+
+.welcome code {
+  font: 12.5px/1.4 ui-monospace, "SF Mono", Menlo, monospace;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--welcome-page);
+  border: 1px solid var(--welcome-edge);
+  overflow-wrap: anywhere;
+}
+
+/* A row's facts, label over words on a narrow window and side by side from 560px. */
+.welcome .connectionFacts {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 2px;
+  font-size: 13px;
+}
+
+.welcome .connectionFact {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 10px;
+}
+
+@media (min-width: 560px) {
+  .welcome .connectionFact {
+    grid-template-columns: 7.5em 1fr;
+  }
+}
+
+.welcome .connectionFact dt {
+  color: var(--welcome-soft);
+  font-weight: 600;
+}
+
+.welcome .connectionFact dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.welcome .connectionTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.welcome .connectionTools code {
+  color: var(--welcome-soft);
+}
+
+.welcome .connectionHow {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--welcome-page);
+  border: 1px solid var(--welcome-edge);
+}
+
+.welcome .connectionSteps {
+  margin: 0;
+  padding-left: 22px;
+  list-style: decimal outside;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.welcome .connectionStep {
+  display: list-item;
+  overflow-wrap: anywhere;
+}
+
+.welcome .connectionStep::marker {
+  color: var(--welcome-soft);
+  font-weight: 600;
+}
+
+.welcome .connectionStep code {
+  background: var(--welcome-card);
+}
+
+.welcome .connectionSource {
+  color: var(--welcome-soft);
+  font-size: 12.5px;
+}
+
+.welcome .connectionFootRow {
+  justify-content: flex-end;
+}
+
+.welcome .connectionsNextRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px;
+  background: var(--welcome-card);
+  border: 1px solid var(--welcome-edge);
+  border-radius: 12px;
+}
+
+.welcome .connectionsNextRow .welcomeLead {
+  flex: 1 1 200px;
+}

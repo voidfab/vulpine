@@ -1,0 +1,13 @@
+{
+  "name": "Vigil",
+  "short_name": "Vigil",
+  "description": "The Vigil voice receiver for a Vulpine voice gateway.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#06100c",
+  "background_color": "#06100c",
+  "icons": [
+    { "src": "/vigil-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

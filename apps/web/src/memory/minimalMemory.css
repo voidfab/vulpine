@@ -1,0 +1,98 @@
+/* Minimal's catalog picker is a plain list. No legacy Memory selectors or media are shared. */
+.minimalMemoryOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: color-mix(in srgb, var(--minimal-ink, #282624) 28%, transparent);
+  color: var(--minimal-ink, #282624);
+  font: 400 1rem/1.5 var(--cl-sans, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  letter-spacing: normal;
+  text-shadow: none;
+}
+
+.minimalMemoryOverlay .minimalMemoryDialog {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 480px);
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--minimal-line, #d7d3cc);
+  border-radius: 12px;
+  background: var(--minimal-paper, #fffefa);
+  box-shadow: 0 16px 64px #0003;
+}
+
+.minimalMemoryOverlay .minimalMemoryHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex: none;
+  gap: 16px;
+  padding: 20px 24px 16px;
+}
+.minimalMemoryOverlay .minimalMemoryHeader > div { min-width: 0; }
+.minimalMemoryOverlay h2 { margin: 0; font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -.02em; }
+.minimalMemoryOverlay .minimalMemoryHeader p { margin: 4px 0 0; color: var(--minimal-quiet, #69645e); font-size: .875rem; }
+.minimalMemoryOverlay button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--minimal-line, #d7d3cc);
+  border-radius: 6px;
+  background: var(--minimal-paper, #fffefa);
+  color: var(--minimal-ink, #282624);
+  font: 500 .875rem/1.5 var(--cl-sans, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+}
+.minimalMemoryOverlay button:hover { background: var(--minimal-well, #eeebe5); }
+.minimalMemoryOverlay button:focus-visible { outline: 2px solid var(--minimal-accent, #ad4d22); outline-offset: -3px; }
+.minimalMemoryOverlay .minimalMemoryList {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 4px 12px;
+  scroll-padding-block: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--minimal-line, #d7d3cc) transparent;
+}
+.minimalMemoryOverlay .minimalMemoryOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-block: 4px;
+  padding: 12px;
+  border-color: transparent;
+  text-align: left;
+}
+.minimalMemoryOverlay .minimalMemoryOption[aria-selected="true"] { background: var(--minimal-well, #eeebe5); }
+.minimalMemoryOverlay .minimalMemoryIdentity { display: grid; gap: 2px; min-width: 0; }
+.minimalMemoryOverlay .minimalMemoryName { font-size: 1rem; overflow-wrap: anywhere; }
+.minimalMemoryOverlay .minimalMemoryMeta { color: var(--minimal-quiet, #69645e); font-size: .8125rem; font-weight: 400; overflow-wrap: anywhere; }
+.minimalMemoryOverlay .minimalMemoryCurrent { flex: none; color: var(--minimal-quiet, #69645e); font-size: .75rem; font-weight: 400; }
+.minimalMemoryOverlay .minimalMemoryEmpty { margin: 0; padding: 16px 24px 24px; color: var(--minimal-quiet, #69645e); overflow-wrap: anywhere; }
+.minimalMemoryOverlay .minimalMemoryHint { flex: none; margin: 12px 0 0; padding: 12px 24px 16px; border-top: 1px solid var(--minimal-line, #d7d3cc); color: var(--minimal-quiet, #69645e); font-size: .75rem; line-height: 1.5; }
+
+@media (max-width: 480px) {
+  .minimalMemoryOverlay .minimalMemoryHeader { padding: 16px; }
+  .minimalMemoryOverlay .minimalMemoryList { padding-inline: 8px; }
+  .minimalMemoryOverlay .minimalMemoryHint, .minimalMemoryOverlay .minimalMemoryEmpty { padding-inline: 16px; }
+}
+@media (max-height: 420px) {
+  .minimalMemoryOverlay .minimalMemoryDialog { overflow: auto; }
+  .minimalMemoryOverlay .minimalMemoryList { flex: none; overflow: visible; }
+  .minimalMemoryOverlay .minimalMemoryHeader { padding-block: 8px; }
+  .minimalMemoryOverlay .minimalMemoryHint { margin-top: 4px; padding-block: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .minimalMemoryOverlay *, .minimalMemoryOverlay *::before, .minimalMemoryOverlay *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

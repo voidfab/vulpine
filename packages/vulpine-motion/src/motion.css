@@ -1,0 +1,283 @@
+/* The motion effects' styles. Theme with the custom properties each block reads; nothing here needs editing. */
+
+/* ---- Counter ---- */
+.vlp-counter {
+  position: relative;
+  display: inline-block;
+  white-space: pre;
+  color: var(--vlp-counter-color);
+  font-size: var(--vlp-counter-size);
+  font-weight: var(--vlp-counter-weight);
+}
+
+/* The one real text: read aloud, found and selected. It lies unseen over the drawn digits. */
+.vlp-counter-label {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  forced-color-adjust: none;
+}
+
+.vlp-counter-face {
+  position: relative;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.vlp-counter-number {
+  unicode-bidi: isolate;
+}
+
+.vlp-counter-piece,
+.vlp-counter-digit,
+.vlp-counter-slot {
+  position: relative;
+  display: inline-block;
+}
+
+/* One turn of the wheel is one numeral high, however loose the lines around it are. */
+.vlp-counter-slot {
+  line-height: 1.15;
+  padding: calc(var(--vlp-counter-extra, 0px) / 2) calc(var(--vlp-counter-gap, 0px) / 2);
+  text-align: center;
+}
+
+.vlp-counter[data-tabular] .vlp-counter-slot {
+  font-variant-numeric: tabular-nums;
+}
+
+/* As wide as the widest numeral in whatever font is showing, without a measurement. */
+.vlp-counter[data-tabular] .vlp-counter-slot::before {
+  content: attr(data-numerals);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.vlp-counter-piece[data-rolling] .vlp-counter-ghost,
+.vlp-counter-probe {
+  visibility: hidden;
+}
+
+.vlp-counter-probe {
+  position: absolute;
+}
+
+.vlp-counter-wheel {
+  --vlp-soft: var(--vlp-counter-dissolve, 0.22em);
+  position: absolute;
+  inset: calc(-1 * var(--vlp-soft)) -0.3em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--vlp-soft), #000 calc(100% - var(--vlp-soft)), transparent);
+  mask-image: linear-gradient(transparent, #000 var(--vlp-soft), #000 calc(100% - var(--vlp-soft)), transparent);
+}
+
+.vlp-counter-cell {
+  position: absolute;
+  inset: var(--vlp-soft) 0;
+  padding-block: calc(var(--vlp-counter-extra, 0px) / 2);
+  text-align: center;
+}
+
+/* A fast numeral is smeared up and down: faint copies close enough together to run into one another. */
+.vlp-counter-wheel[data-fast] {
+  --vlp-smear: calc(var(--vlp-fast) * 0.15em);
+  --vlp-trail: color-mix(in srgb, currentColor calc(var(--vlp-fast) * 16%), transparent);
+  -webkit-text-fill-color: color-mix(in srgb, currentColor calc(100% - var(--vlp-fast) * 70%), transparent);
+  filter: blur(calc(var(--vlp-fast) * 0.022em));
+  text-shadow:
+    0 var(--vlp-smear) var(--vlp-trail),
+    0 calc(var(--vlp-smear) * 0.75) var(--vlp-trail),
+    0 calc(var(--vlp-smear) * 0.5) var(--vlp-trail),
+    0 calc(var(--vlp-smear) * 0.25) var(--vlp-trail),
+    0 calc(var(--vlp-smear) * -0.25) var(--vlp-trail),
+    0 calc(var(--vlp-smear) * -0.5) var(--vlp-trail),
+    0 calc(var(--vlp-smear) * -0.75) var(--vlp-trail),
+    0 calc(var(--vlp-smear) * -1) var(--vlp-trail);
+}
+
+/* ---- Tilt ---- */
+.vlp-tilt {
+  position: relative;
+}
+
+.vlp-tilt[data-active] {
+  z-index: 2;
+}
+
+.vlp-tilt-plane {
+  position: relative;
+  border-radius: inherit;
+}
+
+.vlp-tilt-light {
+  visibility: hidden;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: var(--vlp-corners);
+  background: radial-gradient(
+    circle at var(--vlp-gx) var(--vlp-gy),
+    rgb(var(--vlp-glare-rgb) / var(--vlp-glare)),
+    rgb(var(--vlp-glare-rgb) / calc(var(--vlp-glare) * 0.35)) 32%,
+    transparent 68%
+  );
+  /* A box shadow is drawn only outside the box, so see-through content does not show it. */
+  box-shadow: var(--vlp-sx) var(--vlp-sy) 34px -8px
+    color-mix(in srgb, var(--vlp-tilt-shadow, #000) var(--vlp-shade), transparent);
+}
+
+.vlp-tilt[data-active] .vlp-tilt-light {
+  visibility: inherit;
+}
+
+/* ---- Spotlight ---- */
+.vlp-spot {
+  --vlp-edge: var(--vlp-spot-border, color-mix(in srgb, currentColor 16%, transparent));
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--vlp-edge);
+  border-radius: 16px;
+  background: var(--vlp-spot-surface, color-mix(in srgb, currentColor 4%, transparent));
+  box-shadow: var(--vlp-spot-shadow, 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px -12px rgb(0 0 0 / 0.18));
+}
+
+.vlp-spot[data-theme="light"] {
+  --vlp-spot-surface: #fff;
+  --vlp-spot-border: #dfe2e8;
+  --vlp-spot-shadow: 0 1px 2px rgb(20 24 40 / 0.06), 0 10px 28px -14px rgb(20 24 40 / 0.2);
+  --vlp-spot-light: #3b4664;
+  color: #1c2030;
+  color-scheme: light;
+}
+
+.vlp-spot[data-theme="dark"] {
+  --vlp-spot-surface: #15171e;
+  --vlp-spot-border: #2a2e3a;
+  --vlp-spot-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -14px rgb(0 0 0 / 0.7);
+  --vlp-spot-light: #dfe6ff;
+  color: #e8eaf0;
+  color-scheme: dark;
+}
+
+/* Under the content, over the surface. An unusable color here is dropped, which leaves the text color.
+   Hidden by visibility, not display: showing it must not lay the card out again. */
+.vlp-spot-lights {
+  visibility: hidden;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  color: var(--vlp-spot-color, var(--vlp-spot-light));
+  opacity: var(--vlp-glow);
+}
+
+.vlp-spot-lights[data-lit] {
+  visibility: inherit;
+}
+
+.vlp-spot-pool,
+.vlp-spot-grain,
+.vlp-spot-rim {
+  --vlp-r: calc(var(--vlp-spot-r) * (1 + 0.22 * var(--vlp-swell)));
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.vlp-spot-pool,
+.vlp-spot-grain {
+  --vlp-pool: radial-gradient(
+    circle var(--vlp-r) at var(--vlp-x) var(--vlp-y),
+    #000 var(--vlp-spot-core),
+    rgb(0 0 0 / 0.55) calc(var(--vlp-spot-core) + (100% - var(--vlp-spot-core)) * 0.35),
+    rgb(0 0 0 / 0.16) calc(var(--vlp-spot-core) + (100% - var(--vlp-spot-core)) * 0.7),
+    transparent
+  );
+  background-color: currentColor;
+  -webkit-mask-image: var(--vlp-pool);
+  mask-image: var(--vlp-pool);
+}
+
+.vlp-spot-pool {
+  opacity: calc(var(--vlp-spot-strength) * (1 + 0.2 * var(--vlp-swell)));
+}
+
+/* The beam hangs from above the top edge and ends a little below the pointer. */
+.vlp-spot[data-shape="beam"] :is(.vlp-spot-pool, .vlp-spot-grain) {
+  --vlp-half: calc(var(--vlp-spot-half) * (1 + 0.22 * var(--vlp-swell)));
+  --vlp-pool:
+    conic-gradient(
+      from calc(180deg - var(--vlp-half)) at var(--vlp-x) -90px,
+      transparent,
+      #000 calc(var(--vlp-half) - var(--vlp-half) * var(--vlp-spot-flat)),
+      #000 calc(var(--vlp-half) + var(--vlp-half) * var(--vlp-spot-flat)),
+      transparent calc(var(--vlp-half) * 2)
+    ),
+    linear-gradient(#000, rgb(0 0 0 / 0.7) calc(max(var(--vlp-y), 0px) * 0.6), transparent calc(max(var(--vlp-y), 0px) + 90px));
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* A tile of black and white dots, made by tools/grain.ts; half its size, a dot is one pixel on a dense screen. */
+.vlp-spot-grain {
+  opacity: calc(var(--vlp-spot-grit) * 0.4);
+  background: url("data:image/png;base64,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") 0 0 / 48px;
+}
+
+/* A ring one border wide, lit close to the pointer. */
+.vlp-spot-rim {
+  inset: -1px;
+  padding: 1px;
+  opacity: calc(var(--vlp-spot-rim) * (1 + 0.4 * var(--vlp-swell)));
+  background: radial-gradient(
+    circle calc(var(--vlp-r) * 0.8) at calc(var(--vlp-x) + 1px) calc(var(--vlp-y) + 1px),
+    currentColor,
+    color-mix(in srgb, currentColor 40%, transparent) 45%,
+    transparent
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* ---- Threads ---- */
+/* Fills the nearest positioned ancestor. */
+.vlp-threads {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vlp-threads > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: var(--vlp-threads-opacity);
+}
+
+.vlp-threads[data-state="unavailable"] > canvas {
+  visibility: hidden;
+}
+
+.vlp-threads[data-state="drawing"][data-fade] > canvas {
+  animation: vlp-threads-appear 0.9s ease-out;
+}
+
+@keyframes vlp-threads-appear {
+  from {
+    opacity: 0;
+  }
+}

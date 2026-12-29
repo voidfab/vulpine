@@ -1,0 +1,12 @@
+{
+  "name": "vulpine",
+  "private": true,
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/web",
+    "vulpine-protocol/libs/gateway/gateway-protocol-ts",
+    "vulpine-protocol/libs/gateway/gateway-client-ts"
+  ]
+}

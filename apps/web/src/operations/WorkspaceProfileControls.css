@@ -1,0 +1,163 @@
+/* Shared by the primary paired profiles and their lightweight Settings instances. */
+.workspaceProfile {
+  min-width: 0;
+  display: grid;
+  gap: .625rem;
+  color: var(--workspace-text);
+  font: 400 .875rem/1.5 var(--workspace-font);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.workspaceProfile :is(p, h4) { margin: 0; }
+.workspaceProfile [hidden] { display: none !important; }
+.workspaceProfile .workspaceProfileIdentity { color: var(--workspace-text); font-weight: 600; }
+.workspaceProfile .workspaceProfileStatus { color: var(--workspace-text); font: .8125rem/1.6 var(--workspace-mono); }
+.workspaceProfile .workspaceProfileHint { color: var(--workspace-muted); font-size: .8125rem; line-height: 1.6; }
+.workspaceProfile .workspaceProfileError { color: var(--workspace-danger); font-size: .875rem; }
+.workspaceProfile :is(.workspaceProfileButton, .modelDropdown button) {
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .5rem .75rem;
+  border: 1px solid var(--workspace-line);
+  border-radius: 0;
+  background: var(--workspace-surface);
+  color: var(--workspace-text);
+  font: 500 .875rem/1.4 var(--workspace-font);
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.workspaceProfile :is(.workspaceProfileButton, .modelDropdown button):hover:not(:disabled) { border-color: var(--workspace-muted); background: var(--workspace-field); }
+.workspaceProfile .workspaceProfileButton[data-primary] { border-color: var(--workspace-accent); background: var(--workspace-accent); color: var(--workspace-accent-ink); }
+.workspaceProfile :is(button, input, select):focus-visible { outline: 2px solid var(--workspace-ring); outline-offset: -3px; }
+.workspaceProfile :is(button, input, select):disabled,
+.workspaceProfile .workspaceProfileGroup:disabled button { opacity: .6; cursor: not-allowed; }
+.workspaceProfile .workspaceProfileActions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; min-width: 0; }
+.workspaceProfile .workspaceProfileActions > * { min-width: 0; }
+.workspaceProfile .workspaceProfileDisclosure { min-width: 0; display: grid; gap: .625rem; }
+.workspaceProfile .workspaceProfileDisclosure > button { justify-self: start; }
+.workspaceProfile .workspaceProfilePanel {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  border: 1px solid var(--workspace-line);
+  background: var(--workspace-surface);
+}
+.workspaceProfile .workspaceProfileHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-width: 0;
+  padding: .625rem;
+  border-bottom: 1px solid var(--workspace-line);
+}
+.workspaceProfile .workspaceProfileHeader h4 { color: var(--workspace-text); font: 600 .875rem/1.4 var(--workspace-font); text-transform: none; letter-spacing: normal; }
+.workspaceProfile .workspaceProfileHeader button { margin-left: auto; }
+.workspaceProfile .workspaceProfileBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: .875rem;
+  min-width: 0;
+  min-height: 0;
+  max-height: min(28rem, 50dvh);
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: .75rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--workspace-line) var(--workspace-bg);
+}
+.workspaceProfile .workspaceProfileForm,
+.workspaceProfile .workspaceProfileGroup { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.workspaceProfile .workspaceProfileGroup legend { padding: 0; margin-bottom: .5rem; color: var(--workspace-text); font: 500 .875rem/1.4 var(--workspace-font); }
+.workspaceProfile .workspaceProfileField { display: grid; grid-template-columns: minmax(0, 1fr); gap: .375rem; min-width: 0; color: var(--workspace-text); }
+.workspaceProfile .workspaceProfileInput,
+.workspaceProfile .modelDropdownSearch {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .5rem;
+  border: 1px solid var(--workspace-line);
+  border-radius: 0;
+  background: var(--workspace-field);
+  color: var(--workspace-text);
+  font: inherit;
+  box-sizing: border-box;
+}
+.workspaceProfile .workspaceProfileCheck { display: flex; align-items: center; gap: .625rem; min-height: 44px; color: var(--workspace-text); cursor: pointer; }
+.workspaceProfile .workspaceProfileCheck input { width: 1rem; height: 1rem; min-height: 0; margin: 0; padding: 0; flex: none; accent-color: var(--workspace-accent); }
+/* Keep the shared picker within this disclosure's scroller rather than floating beyond a phone profile. */
+.workspaceProfile .modelDropdown { min-width: 0; width: 100%; }
+.workspaceProfile .modelDropdownButton { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: .5rem; text-align: left; }
+.workspaceProfile .modelDropdownButton > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.workspaceProfile .modelDropdownMenu { position: static; min-width: 0; width: 100%; margin-top: .5rem; padding: .5rem; border: 1px solid var(--workspace-line); border-radius: 0; background: var(--workspace-field); box-shadow: none; box-sizing: border-box; }
+.workspaceProfile .modelDropdownList { display: grid; grid-template-columns: minmax(0, 1fr); max-height: 12rem; overflow: auto; overscroll-behavior: contain; }
+.workspaceProfile .modelDropdownList button { width: 100%; text-align: left; }
+.workspaceProfile .modelDropdownEmpty { padding: .5rem; color: var(--workspace-muted); }
+@media (max-width: 400px), (max-height: 450px) {
+  .workspaceProfile .workspaceProfileBody { padding: .5rem; }
+  .workspaceProfile .workspaceProfileHeader { padding: .5rem; }
+}
+
+/* The configure surface has a viewport-sized owner; opening it never stretches a half-width party or the reader. */
+.workspaceProfileOverlay.frame-eros {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  box-sizing: border-box;
+  background: color-mix(in srgb, var(--workspace-bg) 80%, transparent);
+}
+.workspaceProfileOverlay .workspaceProfilePanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  width: min(100%, 40rem);
+  height: fit-content;
+  min-width: 0;
+  min-height: 0;
+  max-height: calc(100dvh - 32px);
+  margin: 0;
+  gap: 0;
+  border: 1px solid var(--workspace-line);
+  background: var(--workspace-surface);
+  color: var(--workspace-text);
+  font: 400 1rem/1.5 var(--workspace-font);
+}
+.workspaceProfileOverlay .workspaceProfileHeader { padding: 16px; }
+.workspaceProfileOverlay .workspaceProfileHeader h2 {
+  min-width: 0;
+  margin: 0;
+  color: var(--workspace-text);
+  font: 600 1.25rem/1.4 var(--workspace-font);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.workspaceProfileOverlay .workspaceProfileBody { max-height: none; padding: 16px; }
+.workspaceProfile :is(select.workspaceProfileInput) { appearance: none; padding-inline-end: 2rem; }
+.workspaceProfileField:has(> select) { position: relative; }
+.workspaceProfileField > .workspaceProfileSelectArrow {
+  position: absolute;
+  inset-inline-end: .75rem;
+  bottom: .75rem;
+  color: var(--workspace-muted);
+  font: 1rem/1 var(--workspace-mono);
+  pointer-events: none;
+}

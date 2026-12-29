@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "vulpi v4",
+  "canvas": { "w": 320, "h": 320 },
+  "neutral": "assets/idle.apng",
+  "mouths": [],
+  "clips": {
+    "states": {
+      "idle": { "file": "assets/idle.apng", "loop": true, "durationMs": 2000 },
+      "thinking": { "file": "assets/thinking.apng", "loop": true, "durationMs": 8000 },
+      "roam": { "file": "assets/roam.apng", "loop": true, "durationMs": 958 },
+      "working": { "file": "assets/working.apng", "loop": true, "durationMs": 1667 },
+      "sleeping": { "file": "assets/sleeping.apng", "loop": true, "durationMs": 3833 },
+      "attention": { "file": "assets/attention.apng", "loop": false, "durationMs": 3000 },
+      "notification": { "file": "assets/notification.apng", "loop": false, "durationMs": 3000 },
+      "error": { "file": "assets/error.apng", "loop": false, "durationMs": 3000 },
+      "juggling": { "file": "assets/juggling.apng", "loop": true, "durationMs": 1500 }
+    },
+    "fallbacks": { "sweeping": "working", "carrying": "working" },
+    "timings": {
+      "minDisplayMs": { "attention": 3000, "notification": 3000, "error": 3000 },
+      "autoReturnMs": { "attention": 3000, "notification": 3000, "error": 3000 }
+    },
+    "layout": { "contentBox": { "x": 4, "y": 1, "width": 311, "height": 307 }, "centerX": 160, "baselineY": 306 },
+    "reactions": {
+      "clickLeft": { "file": "assets/affection.apng", "loop": false, "durationMs": 3000 },
+      "clickRight": { "file": "assets/affection.apng", "loop": false, "durationMs": 3000 },
+      "double": { "file": "assets/attention.apng", "loop": false, "durationMs": 3000 }
+    },
+    "sleepAfterMs": 300000
+  }
+}

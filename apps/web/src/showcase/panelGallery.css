@@ -1,0 +1,38 @@
+/* The showcase's Panels view (PanelGallery.tsx). The gallery takes its look's page ground from
+   the panel kit's tokens (@voidfab/vulpine-voice-ui/panels.css), so Porcelain is shown on a light page, and runs to
+   the page's edges under the sticky bar (it undoes .scPage's gutters and keeps its own). */
+.pgGallery {
+  margin: 0 -16px -48px;
+  padding: 22px 16px 56px;
+  min-height: calc(100vh - 7rem);
+  background: var(--panel-page);
+  color: var(--panel-ink);
+  font: 400 13px/1.4 var(--panel-sans);
+}
+.pgHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 24px;
+  max-width: 1240px;
+  margin: 0 auto 22px;
+}
+.pgTitles { min-width: 0; max-width: 64ch; }
+.pgHead h2 {
+  margin: 0 0 5px;
+  font: 600 22px/1.2 var(--pnl-title-font);
+  letter-spacing: var(--pnl-title-track);
+  text-transform: var(--pnl-title-case);
+  color: var(--panel-ink);
+}
+.pgLede { margin: 0; font-size: 13px; line-height: 1.5; color: var(--panel-quiet); }
+.pgMono { font-family: var(--panel-mono); color: var(--panel-ink-soft); }
+.pgColumns { display: flex; align-items: flex-start; gap: 22px; max-width: 1240px; margin: 0 auto; }
+.pgColumn { display: flex; flex: 1 1 0; flex-direction: column; gap: 28px; min-width: 0; }
+.pgItem { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; }
+.pgCaption { display: flex; align-items: baseline; gap: 10px; font: 500 10.5px/1.3 var(--panel-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--panel-quiet); }
+.pgSerial { flex: none; color: var(--panel-ink); }
+.pgKinds { min-width: 0; overflow-wrap: anywhere; }
+.pgSays { margin: 0; padding: 0 2px; font-size: 12.5px; line-height: 1.45; color: var(--panel-quiet); }
+.pgSaysLabel { margin-right: 4px; font: 500 10.5px/1 var(--panel-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--panel-accent); }

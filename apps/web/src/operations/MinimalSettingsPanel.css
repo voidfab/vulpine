@@ -1,0 +1,160 @@
+/* A separate settings surface. It inherits Minimal's palette, never a legacy frame's modal chrome. */
+.minimalSettingsOverlay {
+  --settings-ground: var(--minimal-ground, #f5f3ef);
+  --settings-paper: var(--minimal-paper, #fffefa);
+  --settings-well: var(--minimal-well, #eeece7);
+  --settings-ink: var(--minimal-ink, #292824);
+  --settings-quiet: var(--minimal-quiet, #6b6860);
+  --settings-line: var(--minimal-line, #d9d6ce);
+  --settings-accent: var(--minimal-accent, #a34f20);
+  --settings-error: var(--minimal-error, #a02d20);
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #24211b66;
+  color: var(--settings-ink);
+  font: 400 1rem/1.5 var(--cl-sans, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+}
+
+.minimalSettings {
+  width: min(760px, 100%);
+  height: min(760px, calc(100dvh - 48px));
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--settings-line);
+  border-radius: 12px;
+  background: var(--settings-paper);
+  box-shadow: 0 16px 64px #24211b29;
+}
+
+.minimalSettings :is(h2, h3, p, ul, dl) { margin: 0; }
+.minimalSettings :is(h2, h3, legend, summary) {
+  color: var(--settings-ink);
+  font-family: var(--cl-sans, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.minimalSettings button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--settings-line);
+  border-radius: 6px;
+  background: var(--settings-paper);
+  color: var(--settings-ink);
+  font: 500 .875rem/1.4 var(--cl-sans, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+}
+.minimalSettings button:hover:not(:disabled) { background: var(--settings-well); border-color: var(--settings-quiet); }
+.minimalSettings :is(button, input, select, summary, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--settings-accent);
+  outline-offset: 2px;
+}
+.minimalSettings button:disabled,
+.minimalSettings fieldset:disabled button {
+  color: var(--settings-quiet);
+  border-style: dashed;
+  cursor: not-allowed;
+  opacity: .65;
+}
+.minimalSettings :is(input, select) {
+  min-width: 0;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--settings-line);
+  border-radius: 6px;
+  background: var(--settings-paper);
+  color: var(--settings-ink);
+  font: inherit;
+  letter-spacing: normal;
+}
+.minimalSettings :is(input, select):disabled { color: var(--settings-quiet); cursor: not-allowed; opacity: .7; }
+/* WebKit needs an explicit native button height, not only min-height; keep its native picker and arrow. */
+.minimalSettings select { appearance: menulist-button; height: 44px; }
+.minimalSettings input[type="checkbox"] { width: 18px; height: 18px; min-height: 18px; padding: 0; margin: 4px 0; accent-color: var(--settings-ink); flex: none; }
+.minimalSettings code { color: inherit; font: .8125rem/1.5 var(--cl-mono, ui-monospace, Menlo, Consolas, monospace); overflow-wrap: anywhere; }
+.minimalSettings [hidden] { display: none !important; }
+.minimalSettings :is([role="tabpanel"], fieldset, section) { min-width: 0; }
+
+.minimalSettingsHeader {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 28px 12px;
+}
+.minimalSettingsHeader h2 { font-size: 1.5rem; line-height: 1.3; font-weight: 600; }
+.minimalSettingsHeader button { margin-left: auto; background: transparent; border-color: transparent; }
+.minimalSettingsTabs { display: flex; gap: 4px; min-width: 0; overflow-x: auto; padding: 0 28px; border-bottom: 1px solid var(--settings-line); scrollbar-width: thin; }
+.minimalSettingsTabs button { flex: 1 0 auto; white-space: nowrap; border: 0; border-bottom: 2px solid transparent; border-radius: 4px 4px 0 0; padding: 12px 8px; background: transparent; color: var(--settings-quiet); }
+.minimalSettingsTabs button[aria-selected="true"] { border-bottom-color: var(--settings-ink); color: var(--settings-ink); }
+.minimalSettingsBody { min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 8px 40px 32px; scrollbar-width: thin; scrollbar-color: var(--settings-line) transparent; }
+.minimalSettingsBody > [role="tabpanel"] { max-width: 600px; margin-inline: auto; }
+.minimalSettingsSection { display: grid; gap: 16px; padding: 24px 0; }
+.minimalSettingsSection + .minimalSettingsSection { border-top: 1px solid var(--settings-line); }
+.minimalSettingsSection h3 { margin: 0; font-size: 1rem; line-height: 1.4; font-weight: 600; }
+.minimalSettingsIntro { color: var(--settings-ink); font-size: .9375rem; }
+.minimalSettingsHint { color: var(--settings-quiet); font-size: .875rem; line-height: 1.6; overflow-wrap: anywhere; }
+.minimalSettingsHint[data-tone="blocked"], .minimalSettingsError { color: var(--settings-error); }
+.minimalSettingsError { font-size: .875rem; overflow-wrap: anywhere; }
+.minimalSettingsActions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.minimalSettingsActions button[data-recording="true"] { background: var(--minimal-button, #34322d); color: var(--minimal-button-ink, #fffefa); }
+.minimalSettings .minimalSettingsTextButton { justify-self: start; padding-inline: 0; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+.minimalSettingsFields { display: grid; gap: 16px; border: 0; padding: 0; margin: 0; }
+.minimalSettingsFields legend { margin-bottom: 8px; padding: 0; font-size: .875rem; font-weight: 500; }
+.minimalSettingsField { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(0, 2fr); align-items: center; gap: 12px 24px; font-size: .875rem; }
+.minimalSettingsField input[type="number"] { width: 100px; }
+.minimalSettingsCheck { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding-block: 6px; font-size: .875rem; cursor: pointer; }
+.minimalSettingsCheck small { display: block; color: var(--settings-quiet); font-size: .8125rem; line-height: 1.6; }
+.minimalSettingsMeter { height: 6px; overflow: hidden; border-radius: 3px; background: var(--settings-well); }
+.minimalSettingsMeter span { display: block; height: 100%; background: var(--settings-quiet); }
+.minimalSettingsReadOnly { margin: 16px 0 0; padding: 12px 16px; border-radius: 6px; background: var(--settings-well); color: var(--settings-quiet); font-size: .875rem; overflow-wrap: anywhere; }
+.minimalSettingsDisclosure { border-top: 1px solid var(--settings-line); padding: 12px 0; }
+.minimalSettingsDisclosure summary { display: list-item; min-height: 44px; padding: 12px 0; font-size: .875rem; font-weight: 500; cursor: pointer; }
+.minimalSettingsDisclosure > .minimalSettingsSection { padding-top: 16px; }
+.minimalSettingsValues { display: grid; gap: 0; font-size: .875rem; }
+.minimalSettingsValues > div { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(0, 2fr); gap: 8px 24px; padding-block: 10px; border-bottom: 1px solid var(--settings-line); }
+.minimalSettingsValues dt { color: var(--settings-quiet); }
+.minimalSettingsValues dd { margin: 0; white-space: normal; overflow-wrap: anywhere; }
+.minimalSettingsActivity { list-style: none; padding: 0; }
+.minimalSettingsActivity li { display: grid; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--settings-line); font-size: .875rem; overflow-wrap: anywhere; }
+.minimalSettingsActivity li span, .minimalSettingsActivity time { color: var(--settings-quiet); }
+.minimalSettingsActivity time { font-size: .8125rem; }
+.minimalSettingsLog { max-height: 320px; overflow: auto; border: 1px solid var(--settings-line); border-radius: 6px; padding: 12px 16px; background: var(--settings-ground); }
+.minimalSettingsLog article { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--settings-line); font-size: .8125rem; overflow-wrap: anywhere; }
+.minimalSettingsLog article:last-child { border-bottom: 0; }
+.minimalSettingsLog article :is(span, code) { grid-column: 1 / -1; }
+.minimalSettingsLog time { color: var(--settings-quiet); }
+.minimalSettingsLog strong { text-align: right; font-weight: 500; }
+.minimalSettingsVisuallyHidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+@media (max-width: 600px), (max-height: 500px) {
+  .minimalSettingsOverlay { padding: 0; }
+  .minimalSettings { width: 100%; height: 100%; border-radius: 0; border: 0; }
+  .minimalSettingsHeader { padding: max(12px, env(safe-area-inset-top)) 20px 8px; }
+  .minimalSettingsTabs { padding-inline: 12px; }
+  .minimalSettingsBody { padding: 4px 24px max(24px, env(safe-area-inset-bottom)); }
+  .minimalSettingsSection { padding-block: 20px; }
+}
+@media (max-width: 400px) {
+  .minimalSettingsTabs { gap: 0; padding-inline: 8px; }
+  .minimalSettingsTabs button { padding-inline: 4px; font-size: .8125rem; }
+  .minimalSettingsField { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .minimalSettingsBody { padding-inline: 20px; }
+  .minimalSettingsValues > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}

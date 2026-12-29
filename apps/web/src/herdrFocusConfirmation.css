@@ -1,0 +1,63 @@
+.herdrConfirmationOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(0, 8, 5, 0.86);
+}
+
+.herdrConfirmationModal {
+  width: min(34rem, 92vw);
+  padding: 1.25rem;
+  color: #b8d9c4;
+  background: #010a06;
+  border: 1px solid var(--line);
+  box-shadow: 0 0 24px #000;
+}
+
+.herdrConfirmationModal h2 {
+  margin: 0 0 0.8rem;
+  color: var(--glow);
+  font-size: 1.2rem;
+}
+
+.herdrConfirmationModal p {
+  margin: 0.4rem 0;
+  color: #8cbe9a;
+}
+
+.herdrConfirmationModal code {
+  display: block;
+  margin: 1rem 0;
+  padding: 0.65rem;
+  overflow-wrap: anywhere;
+  color: #c2d3c4;
+  background: #04120d;
+  border: 1px solid #214f3d;
+}
+
+.herdrConfirmationActions {
+  display: flex;
+  gap: 0.65rem;
+  justify-content: flex-end;
+}
+
+.herdrConfirmationActions button {
+  padding: 0.5rem 0.9rem;
+  color: #9ad4a6;
+  cursor: pointer;
+  background: #04120d;
+  border: 1px solid #397a48;
+}
+
+.herdrConfirmationActions button:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 2px;
+}
+
+.herdrConfirmationActions .approve {
+  color: var(--glow);
+  border-color: var(--glow);
+}

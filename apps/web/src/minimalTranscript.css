@@ -1,0 +1,169 @@
+/* A centered reading sheet, not the legacy side drawer. Only the renderer's data/classes are shared. */
+.minimalTranscriptOverlay.transcriptDrawer.conversationDrawer {
+  --cl-ground: var(--minimal-paper, #fffefa);
+  --cl-well: var(--minimal-well, #eeebe5);
+  --cl-hair: var(--minimal-line, #d7d3cc);
+  --cl-ink: var(--minimal-ink, #282624);
+  --cl-bright: var(--minimal-ink, #282624);
+  --cl-quiet: var(--minimal-quiet, #69645e);
+  --cl-green: var(--minimal-ink, #282624);
+  --cl-amber: var(--minimal-quiet, #69645e);
+  --cl-red: var(--minimal-error, #a43729);
+  --cl-blue: var(--minimal-ink, #282624);
+  --cl-sans: inherit;
+  --cl-mono: inherit;
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  width: auto;
+  height: auto;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  border: 0;
+  background: color-mix(in srgb, var(--minimal-ink, #282624) 28%, transparent);
+  box-shadow: none;
+  color: var(--minimal-ink, #282624);
+  font: 400 1rem/1.5 var(--cl-sans, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  letter-spacing: normal;
+  text-shadow: none;
+}
+
+.minimalTranscriptOverlay .minimalTranscriptDialog {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(100%, 920px);
+  height: min(100%, 900px);
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--minimal-line, #d7d3cc);
+  border-radius: 12px;
+  background: var(--minimal-paper, #fffefa);
+  box-shadow: 0 16px 64px #0003;
+}
+.minimalTranscriptOverlay .minimalTranscriptDialog > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--minimal-line, #d7d3cc);
+  background: var(--minimal-paper, #fffefa);
+}
+.minimalTranscriptOverlay .drawerTitle { display: block; flex: 1 1 240px; min-width: 0; }
+.minimalTranscriptOverlay .drawerTitle h2 { margin: 0; color: var(--minimal-ink, #282624); font: 600 1.25rem/1.4 var(--cl-sans, "Helvetica Neue", Helvetica, Arial, sans-serif); letter-spacing: -.02em; }
+.minimalTranscriptOverlay .drawerCount, .minimalTranscriptOverlay .drawerObserving { margin: 4px 0 0; color: var(--minimal-quiet, #69645e); font: 400 .8125rem/1.5 var(--cl-sans, "Helvetica Neue", Helvetica, Arial, sans-serif); letter-spacing: normal; overflow-wrap: anywhere; }
+.minimalTranscriptOverlay .drawerActions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.minimalTranscriptOverlay .minimalTranscriptDialog button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--minimal-line, #d7d3cc);
+  border-radius: 6px;
+  background: var(--minimal-paper, #fffefa);
+  color: var(--minimal-ink, #282624);
+  font: 500 .875rem/1.4 var(--cl-sans, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+  cursor: pointer;
+}
+.minimalTranscriptOverlay .minimalTranscriptDialog button:hover { background: var(--minimal-well, #eeebe5); }
+.minimalTranscriptOverlay .minimalTranscriptDialog :is(button, .clScroller):focus-visible { outline: 2px solid var(--minimal-accent, #ad4d22); outline-offset: -3px; }
+.minimalTranscriptOverlay .clScroller {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  padding: 0 32px 24px;
+  scroll-padding-block: 24px;
+  scroll-behavior: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--minimal-line, #d7d3cc) transparent;
+  font: 400 1rem/1.6 var(--cl-sans, "Helvetica Neue", Helvetica, Arial, sans-serif);
+}
+.minimalTranscriptOverlay .clScroller > div { width: min(100%, 760px); min-width: 0; margin-inline: auto; }
+.minimalTranscriptOverlay .clLog { gap: 0; }
+.minimalTranscriptOverlay .clTurn { min-width: 0; padding: 24px 0; gap: 16px; border-top: 1px solid var(--minimal-line, #d7d3cc); }
+.minimalTranscriptOverlay .clTurn:first-child { border-top: 0; }
+.minimalTranscriptOverlay .clTurn::before { display: none; }
+.minimalTranscriptOverlay .clTurn[data-observed] { opacity: 1; }
+.minimalTranscriptOverlay .clMeta { position: static; display: flex; flex-wrap: wrap; align-items: baseline; width: auto; gap: 4px 12px; color: var(--minimal-quiet, #69645e); font: 400 .75rem/1.5 var(--cl-sans, "Helvetica Neue", Helvetica, Arial, sans-serif); letter-spacing: normal; text-transform: none; }
+.minimalTranscriptOverlay .clSerial { color: var(--minimal-quiet, #69645e); letter-spacing: normal; }
+.minimalTranscriptOverlay .clMeta time { margin: 0; font-variant-numeric: tabular-nums; }
+.minimalTranscriptOverlay .clBadge { padding: 2px 6px; border: 1px solid var(--minimal-line, #d7d3cc); border-radius: 4px; color: var(--minimal-quiet, #69645e); letter-spacing: normal; }
+.minimalTranscriptOverlay :is(.clLine, .clAsk, .clError) { min-width: 0; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.minimalTranscriptOverlay .clWho { overflow: visible; white-space: normal; overflow-wrap: anywhere; color: var(--minimal-quiet, #69645e); font: 600 .8125rem/1.5 var(--cl-sans, "Helvetica Neue", Helvetica, Arial, sans-serif); letter-spacing: normal; text-transform: none; }
+.minimalTranscriptOverlay .clText { font-size: 1.0625rem; line-height: 1.65; overflow-wrap: anywhere; }
+.minimalTranscriptOverlay .clUser .clText { font-weight: 500; }
+.minimalTranscriptOverlay .clLive .clText { color: var(--minimal-quiet, #69645e); font-weight: 400; }
+.minimalTranscriptOverlay .clReply .clText > * { margin-block: 8px; }
+.minimalTranscriptOverlay .clReply .clText > :first-child { margin-top: 0; }
+.minimalTranscriptOverlay .clReply .clText > :last-child { margin-bottom: 0; }
+.minimalTranscriptOverlay .clText :is(h1, h2, h3) { color: var(--minimal-ink, #282624); font: 600 1.125em/1.4 var(--cl-sans, "Helvetica Neue", Helvetica, Arial, sans-serif); letter-spacing: normal; }
+.minimalTranscriptOverlay .clText :is(ul, ol) { padding-left: 24px; }
+.minimalTranscriptOverlay .clText pre { max-width: 100%; overflow: auto; padding: 12px; border: 1px solid var(--minimal-line, #d7d3cc); border-radius: 4px; background: var(--minimal-well, #eeebe5); color: var(--minimal-ink, #282624); font-size: .875em; }
+.minimalTranscriptOverlay .clText code { font-family: var(--cl-mono, ui-monospace, Menlo, Consolas, monospace); overflow-wrap: anywhere; }
+.minimalTranscriptOverlay .clText table { display: block; width: 100%; max-width: 100%; overflow: auto; border-collapse: collapse; font-size: .875em; }
+.minimalTranscriptOverlay .clText :is(th, td) { padding: 8px 12px; border: 1px solid var(--minimal-line, #d7d3cc); background: var(--minimal-paper, #fffefa); color: var(--minimal-ink, #282624); text-align: left; }
+.minimalTranscriptOverlay .clText tbody tr:nth-child(even) td { background: var(--minimal-well, #eeebe5); }
+.minimalTranscriptOverlay :is(.clChips, .clJobs, .clNote, .clPanels) { min-width: 0; margin-left: 0; }
+.minimalTranscriptOverlay :is(.clChip, .clJobKind, .clJobState, .clJobTime, .clPanelNote, .clAskAnswer, .clDivider, .clEnd, .clDropped) { font: 400 .8125rem/1.5 var(--cl-sans, "Helvetica Neue", Helvetica, Arial, sans-serif); letter-spacing: normal; text-transform: none; }
+.minimalTranscriptOverlay .clChip { padding: 4px 8px; border-color: var(--minimal-line, #d7d3cc); border-radius: 4px; background: var(--minimal-well, #eeebe5); color: var(--minimal-ink, #282624); }
+.minimalTranscriptOverlay .clChipMark { animation: none; }
+.minimalTranscriptOverlay .clChip[data-state="error"] { color: var(--minimal-error, #a43729); }
+.minimalTranscriptOverlay .clJob { padding: 12px; border: 1px solid var(--minimal-line, #d7d3cc); border-radius: 4px; }
+.minimalTranscriptOverlay .clJobDetail { line-height: 1.5; }
+.minimalTranscriptOverlay .clJobTime { grid-column: 2/-1; margin: 0; color: var(--minimal-quiet, #69645e); }
+.minimalTranscriptOverlay .clRunning { position: static; margin: 0; padding: 16px 0; border-bottom: 1px solid var(--minimal-line, #d7d3cc); background: var(--minimal-paper, #fffefa); box-shadow: none; }
+.minimalTranscriptOverlay .clRunning h3 { margin: 0 0 8px; color: var(--minimal-quiet, #69645e); font: 600 .8125rem/1.5 var(--cl-sans, "Helvetica Neue", Helvetica, Arial, sans-serif); letter-spacing: normal; text-transform: none; }
+.minimalTranscriptOverlay .clRunning .clJobs { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.minimalTranscriptOverlay .clJob.clJobCompact { grid-template-columns: auto minmax(0, 1fr) auto; padding: 8px 12px; gap: 4px 8px; }
+.minimalTranscriptOverlay .clJobCompact .clJobKind { grid-column: 1; grid-row: 1; }
+.minimalTranscriptOverlay .clJobCompact .clJobLabel { grid-column: 2; grid-row: 1; font-size: .875rem; line-height: 1.5; }
+.minimalTranscriptOverlay .clJobCompact .clJobState { grid-column: 3; grid-row: 1; text-align: right; white-space: normal; overflow-wrap: anywhere; }
+.minimalTranscriptOverlay .clJobCompact .clJobTime { grid-column: 2/-1; grid-row: 2; font-size: .75rem; white-space: normal; }
+.minimalTranscriptOverlay .clAsk { margin: 0; padding: 12px; border: 1px solid var(--minimal-line, #d7d3cc); border-radius: 4px; }
+.minimalTranscriptOverlay .clAskAnswer { grid-column: 1; }
+.minimalTranscriptOverlay .clPanel { min-width: 0; padding: 16px; border-color: var(--minimal-line, #d7d3cc); border-radius: 6px; background: var(--minimal-well, #eeebe5); box-shadow: none; color: var(--minimal-ink, #282624); font-family: var(--cl-sans, "Helvetica Neue", Helvetica, Arial, sans-serif); letter-spacing: normal; }
+.minimalTranscriptOverlay .clPanel::before, .minimalTranscriptOverlay .clPanel::after, .minimalTranscriptOverlay .clPanel figcaption::before { display: none; }
+.minimalTranscriptOverlay .clPanel figcaption { flex-wrap: wrap; color: var(--minimal-ink, #282624); font-size: .875rem; letter-spacing: normal; text-transform: none; }
+.minimalTranscriptOverlay .clPanel .renderBody { min-width: 0; overflow: auto; }
+.minimalTranscriptOverlay .clDivider { flex-wrap: wrap; gap: 8px; }
+.minimalTranscriptOverlay .clDivider::before, .minimalTranscriptOverlay .clDivider::after { background: var(--minimal-line, #d7d3cc); }
+.minimalTranscriptOverlay .clDividerWhy { letter-spacing: normal; }
+.minimalTranscriptOverlay .clError, .minimalTranscriptOverlay .clError .clWho { color: var(--minimal-error, #a43729); }
+.minimalTranscriptOverlay .drawerEmpty { padding: 48px 0; color: var(--minimal-quiet, #69645e); font-size: 1rem; }
+.minimalTranscriptOverlay .drawerReadBar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; padding: 8px 24px; border-top: 1px solid var(--minimal-line, #d7d3cc); background: var(--minimal-paper, #fffefa); color: var(--minimal-quiet, #69645e); font: 400 .8125rem/1.5 var(--cl-sans, "Helvetica Neue", Helvetica, Arial, sans-serif); letter-spacing: normal; }
+
+@media (max-width: 640px) {
+  .minimalTranscriptOverlay.transcriptDrawer.conversationDrawer { padding: 0; }
+  .minimalTranscriptOverlay .minimalTranscriptDialog { width: 100%; height: 100%; border: 0; border-radius: 0; }
+  .minimalTranscriptOverlay .minimalTranscriptDialog > header { gap: 8px; padding: max(12px, env(safe-area-inset-top)) 16px 12px; }
+  .minimalTranscriptOverlay .drawerTitle { flex-basis: 100%; }
+  .minimalTranscriptOverlay .drawerActions { width: 100%; justify-content: space-between; }
+  .minimalTranscriptOverlay .clScroller { padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)); }
+  .minimalTranscriptOverlay .clTurn { padding-block: 20px; gap: 12px; }
+  .minimalTranscriptOverlay .clText { font-size: 1rem; line-height: 1.6; }
+  .minimalTranscriptOverlay .clJob { grid-template-columns: auto minmax(0, 1fr); }
+  .minimalTranscriptOverlay .clJobState { grid-column: 2; white-space: normal; }
+  .minimalTranscriptOverlay .clJobDetail, .minimalTranscriptOverlay .clJobTime { grid-column: 1/-1; }
+  .minimalTranscriptOverlay .clJob.clJobCompact { grid-template-columns: auto minmax(0, 1fr); }
+  .minimalTranscriptOverlay .clJobCompact .clJobState { grid-column: 2; }
+  .minimalTranscriptOverlay .clJobCompact .clJobLabel { grid-column: 1/-1; grid-row: 2; }
+  .minimalTranscriptOverlay .clJobCompact .clJobTime { grid-column: 1/-1; grid-row: 3; }
+  .minimalTranscriptOverlay .drawerReadBar { padding: 8px 16px max(8px, env(safe-area-inset-bottom)); }
+}
+@media (max-height: 480px) {
+  .minimalTranscriptOverlay .minimalTranscriptDialog { grid-template-rows: auto minmax(120px, 1fr) auto; overflow: auto; }
+  .minimalTranscriptOverlay .minimalTranscriptDialog > header { padding-block: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .minimalTranscriptOverlay *, .minimalTranscriptOverlay *::before, .minimalTranscriptOverlay *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

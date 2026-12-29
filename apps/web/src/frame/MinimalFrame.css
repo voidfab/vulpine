@@ -1,0 +1,148 @@
+/* Minimal is scoped to its own frame. The shell remains a fullscreen size container for the other skins.
+   Native UI type is intentional: the conversation is a reader, not another instrument display. */
+.minimalFrame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  /* Let the whole workspace scroll under pressure instead of spending the reader's last pixels on controls. */
+  grid-template-rows: auto minmax(min-content, 1fr) auto;
+  overflow-y: auto;
+  isolation: isolate;
+  background: var(--minimal-ground);
+  color: var(--minimal-ink);
+  font: 400 1rem/1.5 var(--cl-sans);
+  letter-spacing: normal;
+}
+
+.minimalFrame :is(h1, h2, h3, p) { margin: 0; }
+.minimalFrame button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--minimal-ink);
+  font: 500 .875rem/1.4 var(--cl-sans);
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+}
+.minimalFrame button:hover:not(:disabled) { background: var(--minimal-well); }
+.minimalFrame button:disabled { color: var(--minimal-quiet); cursor: not-allowed; }
+.minimalFrame :is(button, textarea, .minimalScroller):focus-visible { outline: 2px solid var(--minimal-accent); outline-offset: -3px; }
+.minimalFrame .minimalHeader {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: max(12px, env(safe-area-inset-top)) max(24px, calc((100cqw - 1040px) / 2));
+  border-bottom: 1px solid var(--minimal-line);
+}
+.minimalFrame .minimalIdentity { min-width: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+.minimalFrame .minimalBrand { color: var(--minimal-accent); font-size: 1.125rem; font-weight: 650; letter-spacing: -.025em; }
+.minimalFrame .minimalPersona { color: var(--minimal-quiet); font-size: .875rem; overflow-wrap: anywhere; }
+.minimalFrame .minimalConnection { display: flex; align-items: center; gap: 8px; margin-left: auto; color: var(--minimal-quiet); font-size: .8125rem; }
+.minimalFrame .minimalConnection i { width: 6px; height: 6px; border: 1px solid currentColor; border-radius: 50%; }
+.minimalFrame .minimalConnection[data-connected="true"] i { border-color: var(--minimal-accent); background: var(--minimal-accent); }
+.minimalFrame .minimalNav, .minimalFrame .minimalLogActions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.minimalFrame .minimalConversation { min-height: min-content; min-width: 0; display: grid; grid-template-rows: auto auto minmax(8rem, 1fr) auto; background: var(--minimal-paper); }
+.minimalFrame .minimalConversation:not(:has(>.minimalObserve)) { grid-template-rows: auto minmax(8rem, 1fr) auto; }
+.minimalFrame .minimalConversationHeader { width: min(100%, 800px); margin-inline: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 16px 32px 8px; }
+.minimalFrame .minimalConversationHeader h1 { margin-right: auto; font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -.025em; }
+.minimalFrame .minimalLogActions button { color: var(--minimal-quiet); }
+.minimalFrame .minimalObserve { width: min(100%, 800px); margin-inline: auto; padding: 8px 32px 12px; color: var(--minimal-accent); overflow-wrap: anywhere; font-size: .875rem; }
+.minimalFrame .minimalScroller { min-width: 0; min-height: 8rem; contain: size; overflow: auto; overscroll-behavior: contain; overflow-anchor: none; scroll-padding-block: 24px; scrollbar-width: thin; scrollbar-color: var(--minimal-line) transparent; }
+.minimalFrame .minimalContent { width: min(100%, 800px); margin-inline: auto; padding: 8px 32px 24px; }
+.minimalFrame .minimalReadBar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; width: min(100%, 800px); margin-inline: auto; padding: 4px 32px 8px; color: var(--minimal-quiet); font-size: .8125rem; }
+.minimalFrame .minimalReadBar button { color: var(--minimal-accent); }
+.minimalFrame .minimalDock { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 24px; border-top: 1px solid var(--minimal-line); padding: 16px max(24px, calc((100cqw - 1040px) / 2)) max(16px, env(safe-area-inset-bottom)); }
+.minimalFrame .minimalVoiceInfo { min-width: 0; }
+.minimalFrame .minimalVoiceHint { font-size: .875rem; overflow-wrap: anywhere; }
+.minimalFrame .minimalNotice { margin-top: 4px; color: var(--minimal-quiet); font-size: .8125rem; line-height: 1.5; overflow-wrap: anywhere; }
+.minimalFrame .minimalVoiceActions { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 100%; }
+.minimalFrame .minimalVoiceActions>button:not(.minimalPrimary) { border-color: var(--minimal-line); }
+.minimalFrame .minimalPrimary { min-width: 140px; min-height: 48px; background: var(--minimal-button); color: var(--minimal-button-ink); font-size: 1rem; }
+.minimalFrame .minimalPrimary:hover:not(:disabled) { background: var(--minimal-button); filter: brightness(.94); }
+.minimalFrame .minimalPrimary:disabled { background: var(--minimal-well); border-color: var(--minimal-line); color: var(--minimal-quiet); filter: none; }
+.minimalFrame .minimalError { grid-column: 1/-1; color: var(--minimal-error); font-size: .875rem; line-height: 1.5; overflow-wrap: anywhere; }
+.minimalFrame .textComposer { grid-column: 1/-1; width: min(100%, 736px); margin-inline: auto; }
+.minimalFrame .textComposer textarea { max-height: min(8rem, 24dvh); border-color: var(--minimal-line); border-radius: 6px; background: var(--minimal-paper); color: var(--minimal-ink); }
+.minimalFrame .textComposer button { border-color: var(--minimal-line); border-radius: 6px; }
+.minimalFrame .textComposerHint { color: var(--minimal-quiet); }
+
+/* Reuse the real log's turn/actions/jobs renderer, not the drawer's modal or its instrument typography. */
+.minimalFrame .clLog { display: grid; gap: 0; }
+.minimalFrame .clTurn { min-width: 0; border: 0; border-top: 1px solid var(--minimal-line); padding: 24px 0; gap: 16px; }
+.minimalFrame .clTurn:first-child { border-top: 0; }
+.minimalFrame .clTurn::before { display: none; }
+.minimalFrame .clMeta { gap: 4px 10px; color: var(--minimal-quiet); font: 400 .75rem/1.5 var(--cl-sans); letter-spacing: normal; text-transform: none; }
+.minimalFrame .clSerial { display: none; }
+.minimalFrame .clMeta time { margin: 0; color: var(--minimal-quiet); font-variant-numeric: tabular-nums; }
+.minimalFrame :is(.clLine, .clAsk, .clError) { min-width: 0; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.minimalFrame .clWho { overflow: visible; white-space: normal; overflow-wrap: anywhere; color: var(--minimal-quiet); font: 600 .8125rem/1.5 var(--cl-sans); letter-spacing: normal; text-transform: none; }
+.minimalFrame .clReply .clWho, .minimalFrame .clUser .clWho { color: var(--minimal-accent); }
+.minimalFrame .clText { font-size: 1.0625rem; line-height: 1.65; overflow-wrap: anywhere; }
+.minimalFrame .clUser .clText { font-weight: 500; }
+.minimalFrame .clReply .clText>* { margin-block: 8px; }
+.minimalFrame .clReply .clText>:first-child { margin-top: 0; }
+.minimalFrame .clReply .clText>:last-child { margin-bottom: 0; }
+.minimalFrame .clText :is(h1,h2,h3) { font-size: 1.125em; line-height: 1.4; }
+.minimalFrame .clText :is(ul,ol) { padding-left: 24px; }
+.minimalFrame .clText pre { max-width: 100%; overflow: auto; padding: 12px; background: var(--minimal-well); font-size: .875em; }
+.minimalFrame .clText code { font-family: var(--cl-mono); overflow-wrap: anywhere; }
+.minimalFrame .clText table { display: block; max-width: 100%; overflow: auto; border-collapse: collapse; font-size: .875em; }
+.minimalFrame .clText :is(th,td) { padding: 8px 12px; border: 1px solid var(--minimal-line); text-align: left; }
+.minimalFrame :is(.clChips,.clJobs,.clPanels,.clNote) { margin-left: 0; min-width: 0; }
+.minimalFrame :is(.clChip,.clJobKind,.clJobState,.clJobTime,.clPanelNote,.clAskAnswer,.clDivider,.clEnd,.clDropped) { font-family: var(--cl-sans); font-size: .8125rem; letter-spacing: normal; text-transform: none; }
+.minimalFrame .clChip { border-color: var(--minimal-line); border-radius: 4px; padding: 4px 8px; }
+.minimalFrame .clJob { border: 1px solid var(--minimal-line); border-radius: 4px; padding: 8px 12px; }
+.minimalFrame .clJobTime { grid-column: 2/-1; margin: 0; color: var(--minimal-quiet); }
+.minimalFrame .clRunning { position: static; margin: 0; padding: 12px 0; border-color: var(--minimal-line); background: var(--minimal-paper); box-shadow: none; }
+.minimalFrame .clRunning h3 { margin-bottom: 8px; color: var(--minimal-quiet); font: 600 .8125rem/1.5 var(--cl-sans); letter-spacing: normal; text-transform: none; }
+.minimalFrame .clAsk { margin: 0; padding: 12px; border-color: var(--minimal-line); }
+.minimalFrame .clAskAnswer { grid-column: 1; }
+.minimalFrame .clBadge { padding: 2px 6px; border-color: var(--minimal-line); border-radius: 4px; color: var(--minimal-quiet); letter-spacing: normal; }
+.minimalFrame .clPanel { min-width: 0; padding: 12px; border-color: var(--minimal-line); background: var(--minimal-well); color: var(--minimal-ink); font-family: var(--cl-sans); letter-spacing: normal; }
+.minimalFrame .clPanel figcaption { color: var(--minimal-ink); font-size: .875rem; text-transform: none; }
+.minimalFrame .drawerEmpty { padding: 48px 0; color: var(--minimal-quiet); font-size: 1rem; }
+.minimalFrame .minimalPanelHome { min-width: 0; margin-top: 16px; }
+.minimalFrame .minimalPanelHome .renderPanel { position: static; inset: auto; translate: none; width: 100%; max-height: none; padding: 16px; overflow: visible; border-color: var(--minimal-line); border-radius: 6px; background: var(--minimal-well); box-shadow: none; color: var(--minimal-ink); font-family: var(--cl-sans); letter-spacing: normal; }
+.minimalFrame :is(.clPanel,.minimalPanelHome) .renderBody { min-width: 0; overflow: auto; }
+.minimalFrame .minimalPanelHome .renderPanel header { color: var(--minimal-ink); text-transform: none; }
+.minimalFrame .minimalPanelHome .renderDismiss { color: var(--minimal-ink); background: var(--minimal-paper); border-color: var(--minimal-line); }
+.minimalFrame[data-read-only] .clTurn[data-observed] { opacity: 1; }
+
+@container vigil-screen (max-width: 640px) {
+  .minimalFrame .minimalHeader { gap: 4px 12px; padding: max(8px, env(safe-area-inset-top)) 16px 8px; }
+  .minimalFrame .minimalIdentity { flex: 1 1 40%; gap: 8px; }
+  .minimalFrame .minimalConnection { margin-left: 0; }
+  .minimalFrame .minimalNav { flex-basis: 100%; justify-content: flex-end; }
+  .minimalFrame .minimalConversationHeader { padding: 8px 16px 4px; }
+  .minimalFrame .minimalConversationHeader h1 { font-size: 1.125rem; }
+  .minimalFrame .minimalObserve { padding: 8px 16px; }
+  .minimalFrame .minimalContent { padding: 4px 16px 16px; }
+  .minimalFrame .minimalReadBar { padding: 4px 16px; }
+  .minimalFrame .minimalDock { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 16px max(16px, env(safe-area-inset-bottom)); }
+  .minimalFrame .minimalVoiceActions { justify-content: stretch; }
+  .minimalFrame .minimalVoiceActions>button { flex: 1 1 auto; }
+  .minimalFrame .minimalPrimary { flex-basis: 100%; }
+  .minimalFrame .clTurn { padding: 20px 0; gap: 12px; }
+  .minimalFrame .clText { font-size: 1rem; line-height: 1.6; }
+  .minimalFrame .clJob.clJobCompact { grid-template-columns: auto minmax(0,1fr); }
+  .minimalFrame .clJobCompact .clJobTime { grid-column: 1/-1; }
+}
+
+@container vigil-screen (max-height: 500px) {
+  /* A software keyboard or short landscape screen must not crop the draft or voice controls. */
+  .minimalFrame .minimalHeader { padding-block: 4px; }
+  .minimalFrame .minimalConversationHeader { padding-block: 0; }
+  .minimalFrame .minimalDock { padding-block: 8px; gap: 4px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .minimalFrame *, .minimalFrame *::before, .minimalFrame *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

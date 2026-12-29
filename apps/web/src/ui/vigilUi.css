@@ -1,0 +1,179 @@
+/* Vigil styles for our components over effect/ui/html + effect/ui/kit.
+   Inherits Vigil's neutral tokens (--minimal-*, --cl-*, --vg-*) with standalone fallbacks. */
+
+.vui-mount {
+  min-width: 0;
+}
+
+.vui-card {
+  display: grid;
+  gap: var(--vg-12, 12px);
+  padding: var(--vg-16, 16px);
+  border: 1px solid var(--minimal-line, #c8c1b5);
+  border-radius: 8px;
+  background: var(--minimal-paper, #ffffff);
+  color: var(--minimal-ink, #262420);
+  font-family: var(--cl-sans, "Helvetica Neue", Helvetica, Arial, sans-serif);
+}
+
+.vui-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vg-8, 8px);
+}
+
+.vui-card-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--minimal-ink, #262420);
+}
+
+.vui-card-description {
+  margin: 0;
+  flex: 1 1 100%;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--minimal-quiet, #625d55);
+}
+
+.vui-card-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--vg-8, 8px);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.vui-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--vg-8, 8px);
+}
+
+.vui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vg-4, 4px);
+  min-height: 24px;
+  padding: 2px 10px;
+  border: 1px solid var(--minimal-line, #c8c1b5);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.vui-badge--default {
+  background: var(--minimal-button, #2a2824);
+  border-color: var(--minimal-button, #2a2824);
+  color: var(--minimal-button-ink, #ffffff);
+}
+
+.vui-badge--secondary {
+  background: var(--minimal-well, #eeece7);
+  border-color: var(--minimal-line, #c8c1b5);
+  color: var(--minimal-ink, #262420);
+}
+
+.vui-badge--outline {
+  background: transparent;
+  border-color: var(--minimal-line, #c8c1b5);
+  color: var(--minimal-ink, #262420);
+}
+
+.vui-badge--destructive {
+  background: transparent;
+  border-color: var(--minimal-error, #a12f27);
+  color: var(--minimal-error, #a12f27);
+}
+
+.vui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vg-8, 8px);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--minimal-line, #c8c1b5);
+  border-radius: 6px;
+  font-family: var(--cl-sans, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.vui-btn--size-sm {
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+}
+
+.vui-btn--size-lg {
+  padding: 10px 18px;
+  font-size: 0.9375rem;
+}
+
+.vui-btn--size-icon {
+  padding: 8px;
+}
+
+.vui-btn--default {
+  background: var(--minimal-button, #2a2824);
+  border-color: var(--minimal-button, #2a2824);
+  color: var(--minimal-button-ink, #ffffff);
+}
+
+.vui-btn--secondary {
+  background: var(--minimal-well, #eeece7);
+  border-color: var(--minimal-line, #c8c1b5);
+  color: var(--minimal-ink, #262420);
+}
+
+.vui-btn--outline {
+  background: var(--minimal-paper, #ffffff);
+  border-color: var(--minimal-line, #c8c1b5);
+  color: var(--minimal-ink, #262420);
+}
+
+.vui-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--minimal-ink, #262420);
+}
+
+.vui-btn--destructive {
+  background: var(--minimal-error, #a12f27);
+  border-color: var(--minimal-error, #a12f27);
+  color: #ffffff;
+}
+
+.vui-btn:hover:not(:disabled):not([aria-disabled="true"]) {
+  filter: brightness(0.95);
+}
+
+.vui-btn:focus-visible {
+  outline: 2px solid var(--minimal-accent, #a54b20);
+  outline-offset: 2px;
+}
+
+.vui-btn:disabled,
+.vui-btn[data-disabled] {
+  opacity: 0.65;
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.vui-diag-meta {
+  color: var(--minimal-quiet, #625d55);
+  font-family: var(--cl-mono, ui-monospace, Menlo, Consolas, monospace);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}

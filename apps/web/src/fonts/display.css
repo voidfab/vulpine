@@ -1,0 +1,21 @@
+/* Michroma, Vigil's display face, and its one lift helper. Every page that sets the face imports this sheet (styles.css), so the face's @font-face, the number that places its ink and the
+   contract that applies it live here and nowhere else. The two text faces (VT323, Share Tech Mono) are declared in
+   styles.css.
+
+   The derivation, from the TTF's own tables (head, hhea, OS/2): a
+   1.15625 em ascent and a 0.265625 em descent, a 1.421875 em content area, around capitals 0.75 em tall that stand on
+   the baseline. A line box of any line-height centers that content area, while the capitals' middle sits
+   (1.15625 - 0.265625) / 2 - 0.75 / 2 = 0.0703125 em below its middle, whatever the line-height. --display-lift
+   moves a label up by exactly that. --display-drop, twice as much, is the padding a button adds below its label
+   (and not above) to bring the ink to the button's middle. Both are em, so each resolves at the element that uses it.
+
+   The faces are used unmodified under the SIL Open Font License 1.1 (assets/fonts/<face>/OFL.txt; the notices are in
+   public/THIRD_PARTY_NOTICES.txt).
+
+   The contract. A page whose face may still be loading (the showcase's bar, the tour) marks its root with
+   data-display-ready once useDisplayFaceReady() (fonts/useDisplayFaceReady.ts) says the face is in, and each heading
+   set in the face carries .displayLift; before that, or when only a fallback face draws, nothing moves. The overlays
+   (frames.css) set the face on every line they draw and use the two properties directly. */
+@font-face{font-family:"Michroma";src:url("../assets/fonts/michroma/Michroma-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+:root{--display-lift:-.0703125em;--display-drop:calc(-2 * var(--display-lift))}
+[data-display-ready] .displayLift{position:relative;top:var(--display-lift)}
